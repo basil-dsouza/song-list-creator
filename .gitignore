@@ -13,6 +13,7 @@ target/
 # Node.js / Frontend
 node_modules/
 dist/
+songlistcreator-appengine/src/main/resources/static/
 .env
 .env.local
 npm-debug.log*

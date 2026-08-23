@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
-@Profile("gcp")
+@Profile("!local")
 public class AppEngineSongRepository implements SongRepository {
 
     private final SongRecordRepository songRecordRepository;

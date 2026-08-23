@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Repository
-@Profile("gcp")
+@Profile("!local")
 @RequiredArgsConstructor
 public class AppEngineSetListRepository implements SetListRepository {
 

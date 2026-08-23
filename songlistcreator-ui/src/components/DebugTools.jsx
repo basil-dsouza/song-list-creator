@@ -77,26 +77,27 @@ function DebugTools() {
     }
 
     return (
-        <div className="max-w-2xl mx-auto glass-panel p-8">
-            <h2 className="text-3xl font-bold mb-6 text-red-400">Debug Tools</h2>
+        <div className="max-w-2xl mx-auto glass-panel">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-6 text-red-400">Debug Tools</h2>
+            <p className="text-xs text-red-400/60 mb-6 font-mono">⚠ Dev-only — hidden in production builds</p>
 
             <div className="space-y-6">
-                <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-bold mb-2">Seed Database</h3>
-                    <p className="text-gray-400 mb-4">Adds 20 popular pop songs to the database for testing purposes.</p>
+                <div className="bg-white/5 p-4 sm:p-6 rounded-xl border border-red-500/15">
+                    <h3 className="text-lg sm:text-xl font-bold mb-2">Seed Database</h3>
+                    <p className="text-gray-400 text-sm mb-4">Adds 20 popular pop songs to the database for testing purposes.</p>
                     <button
                         onClick={seedDatabase}
                         disabled={seeding}
-                        className={`btn-primary w-full ${seeding ? 'opacity-50 cursor-not-allowed' : ''} ${confirmSeed ? 'bg-red-600 hover:bg-red-700' : ''}`}
+                        className={`btn-primary w-full ${seeding ? 'opacity-50 cursor-not-allowed' : ''} ${confirmSeed ? '!bg-red-600 hover:!bg-red-700' : ''}`}
                     >
                         {seeding ? 'Seeding...' : confirmSeed ? 'Are you sure? Click again to CONFIRM' : 'Run Top 20 Seeder'}
                     </button>
                     {confirmSeed && <p className="text-center text-xs text-red-400 mt-2">Clicking again will add 20 songs, possibly creating duplicates.</p>}
                 </div>
 
-                <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-bold mb-2">Logs</h3>
-                    <div className="bg-black/50 p-4 rounded-lg font-mono text-xs text-green-400 h-64 overflow-y-auto">
+                <div className="bg-white/5 p-4 sm:p-6 rounded-xl border border-amber-900/15">
+                    <h3 className="text-lg sm:text-xl font-bold mb-2">Logs</h3>
+                    <div className="bg-navy-950/80 p-3 sm:p-4 rounded-lg font-mono text-xs text-green-400 h-48 sm:h-64 overflow-y-auto custom-scrollbar">
                         {logs.length === 0 ? <span className="text-gray-600">No logs yet...</span> : logs.map((log, i) => (
                             <div key={i}>{log}</div>
                         ))}
@@ -104,7 +105,7 @@ function DebugTools() {
                 </div>
 
                 <div className="flex justify-end">
-                    <Link to="/" className="text-gray-400 hover:text-white">Back to Home</Link>
+                    <Link to="/" className="text-gray-400 hover:text-amber-400 transition-colors text-sm">Back to Home</Link>
                 </div>
             </div>
         </div>

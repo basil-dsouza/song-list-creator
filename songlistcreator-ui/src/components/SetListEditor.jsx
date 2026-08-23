@@ -101,15 +101,15 @@ function SetListEditor() {
         }))
     }
 
-    if (loading) return <div className="text-center mt-10">Loading...</div>
+    if (loading) return <div className="text-center mt-10 text-amber-200/60">Loading...</div>
 
     return (
-        <div className="max-w-4xl mx-auto glass-panel p-8 text-left">
-            <h2 className="text-3xl font-bold mb-6">{id ? 'Edit Set List' : 'Create New Set List'}</h2>
+        <div className="max-w-4xl mx-auto glass-panel text-left">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-6 text-amber-50">{id ? 'Edit Set List' : 'Create New Set List'}</h2>
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                    <label className="block text-gray-300 mb-2">Set List Name</label>
+                    <label className="block text-amber-200/70 text-sm mb-2">Set List Name</label>
                     <input
                         type="text"
                         value={name}
@@ -122,8 +122,8 @@ function SetListEditor() {
                 <div className="grid md:grid-cols-2 gap-6">
                     {/* Left Column: Selection */}
                     <div>
-                        <label className="block text-gray-300 mb-2">Add Songs</label>
-                        <div className="border border-white/10 rounded-lg max-h-[500px] overflow-y-auto bg-black/20 p-2">
+                        <label className="block text-amber-200/70 text-sm mb-2">Add Songs</label>
+                        <div className="border border-amber-900/20 rounded-lg max-h-[400px] sm:max-h-[500px] overflow-y-auto bg-navy-950/40 p-2">
                             <SongSelectionList
                                 mode="select"
                                 selectedSongIds={selectedSongs.map(s => s.songId || s.id)}
@@ -134,36 +134,36 @@ function SetListEditor() {
 
                     {/* Right Column: Selected & Transposition */}
                     <div>
-                        <label className="block text-gray-300 mb-2">Selected Songs & Keys</label>
+                        <label className="block text-amber-200/70 text-sm mb-2">Selected Songs & Keys</label>
                         {selectedSongs.length === 0 ? (
-                            <div className="text-gray-500 italic p-4 border border-white/10 rounded-lg bg-black/20 h-[500px] flex items-center justify-center text-center">
+                            <div className="text-gray-500 italic p-4 border border-amber-900/15 rounded-lg bg-navy-950/40 h-[300px] sm:h-[500px] flex items-center justify-center text-center text-sm">
                                 Select songs from the list to add them here.
                             </div>
                         ) : (
-                            <div className="space-y-2 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar border border-white/10 rounded-lg bg-black/20 p-2">
+                            <div className="space-y-2 max-h-[400px] sm:max-h-[500px] overflow-y-auto pr-1 sm:pr-2 custom-scrollbar border border-amber-900/15 rounded-lg bg-navy-950/40 p-2">
                                 {selectedSongs.map((song, index) => (
-                                    <div key={song.songId || song.id} className="p-3 bg-white/5 rounded-lg border border-white/5 flex justify-between items-center group">
-                                        <div className="flex-1">
-                                            <span className="font-bold block">{index + 1}. {song.title}</span>
-                                            <span className="text-xs text-gray-400">{song.artist} • Original: {song.key}</span>
+                                    <div key={song.songId || song.id} className="p-2.5 sm:p-3 bg-white/5 rounded-lg border border-amber-900/10 flex justify-between items-center group gap-2">
+                                        <div className="flex-1 min-w-0">
+                                            <span className="font-bold block text-sm sm:text-base truncate">{index + 1}. {song.title}</span>
+                                            <span className="text-xs text-gray-400 block truncate">{song.artist} • Key: {song.key}</span>
                                         </div>
 
-                                        <div className="flex items-center gap-3">
-                                            <div className="flex items-center bg-black/40 rounded border border-white/10">
+                                        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                                            <div className="flex items-center bg-navy-950/60 rounded border border-amber-900/20">
                                                 <button
                                                     type="button"
                                                     onClick={() => updateTransposition(song.songId || song.id, -1)}
-                                                    className="px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10"
+                                                    className="px-2 py-1 text-gray-400 hover:text-amber-400 hover:bg-white/10 text-sm"
                                                 >
                                                     -
                                                 </button>
-                                                <span className={`w-8 text-center text-sm font-mono ${(song.transposition || 0) !== 0 ? 'text-indigo-400 font-bold' : 'text-gray-400'}`}>
+                                                <span className={`w-7 sm:w-8 text-center text-xs sm:text-sm font-mono ${(song.transposition || 0) !== 0 ? 'text-amber-400 font-bold' : 'text-gray-400'}`}>
                                                     {(song.transposition || 0) > 0 ? '+' : ''}{song.transposition || 0}
                                                 </span>
                                                 <button
                                                     type="button"
                                                     onClick={() => updateTransposition(song.songId || song.id, 1)}
-                                                    className="px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10"
+                                                    className="px-2 py-1 text-gray-400 hover:text-amber-400 hover:bg-white/10 text-sm"
                                                 >
                                                     +
                                                 </button>
@@ -172,7 +172,7 @@ function SetListEditor() {
                                             <button
                                                 type="button"
                                                 onClick={() => toggleSong(song)}
-                                                className="text-gray-500 hover:text-red-400 transition-colors px-2"
+                                                className="text-gray-500 hover:text-red-400 transition-colors px-1"
                                             >
                                                 ✕
                                             </button>
@@ -185,8 +185,8 @@ function SetListEditor() {
                     </div>
                 </div>
 
-                <div className="flex gap-4 pt-4 border-t border-white/10">
-                    <button type="submit" className="btn-primary flex-1">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4 border-t border-amber-900/20">
+                    <button type="submit" className="btn-primary flex-1 sm:flex-none sm:flex-1">
                         {id ? 'Update Set List' : 'Create Set List'}
                     </button>
 
@@ -194,13 +194,13 @@ function SetListEditor() {
                         <button
                             type="button"
                             onClick={handleDelete}
-                            className="px-6 py-2 bg-red-500/20 hover:bg-red-500/40 text-red-300 rounded-lg transition-all"
+                            className="px-6 py-2 bg-red-500/15 hover:bg-red-500/30 text-red-300 rounded-lg transition-all text-sm"
                         >
                             Delete
                         </button>
                     )}
 
-                    <Link to="/setlists" className="px-6 py-2 bg-gray-700/50 hover:bg-gray-700 text-gray-300 rounded-lg transition-all">
+                    <Link to="/setlists" className="px-6 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg transition-all text-center text-sm">
                         Cancel
                     </Link>
                 </div>

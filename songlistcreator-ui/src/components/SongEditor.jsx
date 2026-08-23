@@ -82,14 +82,14 @@ function SongEditor() {
         setFormData({ ...formData, [e.target.name]: e.target.value })
     }
 
-    if (loading) return <div>Loading...</div>
+    if (loading) return <div className="text-center py-10 text-amber-200/60">Loading...</div>
 
     return (
         <div className="max-w-2xl mx-auto glass-panel text-left">
-            <h2 className="text-2xl font-bold mb-6">{id ? 'Edit Song' : 'New Song'}</h2>
+            <h2 className="text-xl sm:text-2xl font-heading font-bold mb-6 text-amber-50">{id ? 'Edit Song' : 'New Song'}</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium mb-1">Title</label>
+                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Title</label>
                     <input
                         name="title"
                         value={formData.title}
@@ -100,9 +100,9 @@ function SongEditor() {
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium mb-1">Artist</label>
+                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Artist</label>
                         <input
                             name="artist"
                             value={formData.artist}
@@ -112,7 +112,7 @@ function SongEditor() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium mb-1">Key</label>
+                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Key</label>
                         <input
                             name="key"
                             value={formData.key}
@@ -124,7 +124,7 @@ function SongEditor() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium mb-1">Tags (comma separated)</label>
+                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Tags (comma separated)</label>
                     <input
                         value={tagsInput}
                         onChange={(e) => setTagsInput(e.target.value)}
@@ -134,13 +134,13 @@ function SongEditor() {
                 </div>
 
                 <div>
-                    <div className="flex justify-between items-center mb-1">
-                        <label className="block text-sm font-medium">Lyrics & Chords (ChordPro: [Am]Text)</label>
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-1">
+                        <label className="block text-sm font-medium text-amber-200/70">Lyrics & Chords (ChordPro: [Am]Text)</label>
                         <button 
                             type="button" 
                             onClick={handleFormatChords}
                             disabled={formatting}
-                            className="text-xs px-3 py-1 bg-white/10 hover:bg-white/20 rounded transition-colors disabled:opacity-50"
+                            className="text-xs px-3 py-1.5 bg-white/5 border border-amber-900/20 hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50 self-start sm:self-auto"
                             title="Convert chords pasted above lyrics into ChordPro format"
                         >
                             {formatting ? 'Formatting...' : 'Auto-Format Chords'}
@@ -150,13 +150,13 @@ function SongEditor() {
                         name="lyrics"
                         value={formData.lyrics}
                         onChange={handleChange}
-                        className="input-field font-mono h-64"
+                        className="input-field font-mono h-48 sm:h-64 staff-lines"
                         placeholder={"[C]Amazing grace how [F]sweet the sound\n[C]That saved a wretch like [G]me"}
                     />
                 </div>
 
-                <div className="flex justify-end gap-2 pt-4">
-                    <button type="button" onClick={() => navigate('/')} className="px-4 py-2 hover:text-white/80">Cancel</button>
+                <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4">
+                    <button type="button" onClick={() => navigate('/')} className="px-4 py-2 text-gray-400 hover:text-white/80 transition-colors text-sm">Cancel</button>
                     <button type="submit" className="btn-primary">Save Song</button>
                 </div>
             </form>

@@ -71,7 +71,7 @@ function SongViewer() {
             if (part.startsWith('[') && part.endsWith(']')) {
                 const chord = part.slice(1, -1);
                 return (
-                    <span key={index} className="inline-block relative w-0 overflow-visible -top-4 font-bold text-indigo-400 select-none">
+                    <span key={index} className="inline-block relative w-0 overflow-visible -top-4 font-bold text-amber-400 select-none text-sm">
                         {chord}
                     </span>
                 )
@@ -80,46 +80,49 @@ function SongViewer() {
         });
     }
 
-    if (loading || !song) return <div>Loading...</div>
+    if (loading || !song) return <div className="text-center py-10 text-amber-200/60">Loading...</div>
 
     return (
-        <div className="max-w-4xl mx-auto text-left relative">
-            <div className="mb-6 flex justify-between items-start">
-                <div>
-                    <h1 className="text-4xl font-bold mb-2">{song.title}</h1>
-                    <h2 className="text-xl text-gray-400">{song.artist} — Key: {song.key}</h2>
-                    <div className="mt-2 flex gap-2">
+        <div className="max-w-4xl mx-auto text-left relative px-1 sm:px-0">
+            {/* Header — stacks on mobile */}
+            <div className="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+                <div className="min-w-0">
+                    <h1 className="text-2xl sm:text-4xl font-heading font-bold mb-2 text-amber-50">{song.title}</h1>
+                    <h2 className="text-lg sm:text-xl text-gray-400">{song.artist} — Key: {song.key}</h2>
+                    <div className="mt-2 flex gap-2 flex-wrap">
                         {song.tags?.map(tag => (
-                            <span key={tag} className="text-xs bg-gray-700 px-2 py-1 rounded-full">{tag}</span>
+                            <span key={tag} className="text-xs bg-amber-900/30 border border-amber-800/30 px-2 py-1 rounded-full text-amber-200/80">{tag}</span>
                         ))}
                         {transpose !== 0 && (
-                            <span className="text-xs bg-indigo-900 border border-indigo-500 px-2 py-1 rounded-full text-indigo-200">
+                            <span className="text-xs bg-amber-900/40 border border-amber-500/30 px-2 py-1 rounded-full text-amber-200">
                                 Transposed {transpose > 0 ? '+' : ''}{transpose}
                             </span>
                         )}
                     </div>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex gap-2 shrink-0 flex-wrap sm:flex-nowrap">
                     <button
                         onClick={() => setShowAddModal(true)}
-                        className="px-4 py-2 bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 rounded transition-colors"
+                        className="btn-secondary text-xs sm:text-sm"
                     >
-                        + Add to Set List
+                        + Set List
                     </button>
-                    <Link to={`/edit/${id}`} className="px-4 py-2 bg-gray-700 rounded hover:bg-gray-600">Edit</Link>
-                    <button onClick={handleDelete} className="px-4 py-2 bg-red-900/50 hover:bg-red-900/80 rounded text-red-200">Delete</button>
+                    <Link to={`/edit/${id}`} className="px-3 sm:px-4 py-2 bg-white/5 border border-amber-900/20 rounded-lg hover:bg-white/10 text-sm transition-colors">Edit</Link>
+                    <button onClick={handleDelete} className="px-3 sm:px-4 py-2 bg-red-900/30 hover:bg-red-900/50 rounded-lg text-red-300 text-sm transition-colors">Delete</button>
                 </div>
             </div>
 
-            <div className="glass-panel mb-6 flex gap-4 items-center justify-center p-4">
-                <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transposition</span>
-                <button onClick={() => handleTranspose(-1)} className="px-3 py-1 bg-gray-700 rounded hover:bg-gray-600">-</button>
-                <span className="w-8 text-center">{transpose}</span>
-                <button onClick={() => handleTranspose(1)} className="px-3 py-1 bg-gray-700 rounded hover:bg-gray-600">+</button>
+            {/* Transposition controls */}
+            <div className="glass-panel mb-6 flex gap-4 items-center justify-center !p-3 sm:!p-4">
+                <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transpose</span>
+                <button onClick={() => handleTranspose(-1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">-</button>
+                <span className="w-8 text-center font-mono text-amber-400">{transpose}</span>
+                <button onClick={() => handleTranspose(1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">+</button>
             </div>
 
-            <div className="glass-panel font-mono text-lg whitespace-pre-wrap p-8 bg-black/40">
+            {/* Lyrics with staff-line background */}
+            <div className="glass-panel font-mono text-base sm:text-lg whitespace-pre-wrap p-4 sm:p-8 bg-navy-950/60 staff-lines">
                 {renderLyrics(song.lyrics)}
             </div>
 

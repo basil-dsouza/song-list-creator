@@ -42,29 +42,29 @@ function AddToSetListModal({ songId, onClose }) {
     }
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="bg-gray-900 border border-white/10 rounded-xl shadow-2xl max-w-md w-full p-6 relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div className="bg-navy-900 border border-amber-900/30 rounded-t-2xl sm:rounded-xl shadow-2xl max-w-md w-full p-5 sm:p-6 relative max-h-[85vh] sm:max-h-auto">
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 text-gray-400 hover:text-white"
+                    className="absolute top-4 right-4 text-gray-400 hover:text-amber-400 transition-colors"
                 >
                     ✕
                 </button>
 
-                <h3 className="text-xl font-bold mb-4">Add to Set List</h3>
+                <h3 className="text-lg sm:text-xl font-heading font-bold mb-4 text-amber-50">Add to Set List</h3>
 
                 {message && (
-                    <div className={`mb-4 p-3 rounded text-sm ${message.type === 'success' ? 'bg-green-500/20 text-green-200' : 'bg-red-500/20 text-red-200'}`}>
+                    <div className={`mb-4 p-3 rounded-lg text-sm ${message.type === 'success' ? 'bg-green-500/15 text-green-200 border border-green-500/20' : 'bg-red-500/15 text-red-200 border border-red-500/20'}`}>
                         {message.text}
                     </div>
                 )}
 
                 {loading ? (
-                    <div className="text-center py-8">Loading...</div>
+                    <div className="text-center py-8 text-amber-200/60">Loading...</div>
                 ) : setLists.length === 0 ? (
                     <div className="text-center py-8">
                         <p className="text-gray-400 mb-4">No set lists found.</p>
-                        <Link to="/setlists/new" className="text-indigo-400 hover:text-white">Create a Set List</Link>
+                        <Link to="/setlists/new" className="text-amber-400 hover:text-amber-300 transition-colors">Create a Set List</Link>
                     </div>
                 ) : (
                     <div className="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
@@ -73,9 +73,9 @@ function AddToSetListModal({ songId, onClose }) {
                                 key={list.id}
                                 disabled={addingTo !== null}
                                 onClick={() => handleAdd(list.id, list.name)}
-                                className="w-full text-left p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 transition-colors flex justify-between items-center group"
+                                className="w-full text-left p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-amber-900/10 transition-colors flex justify-between items-center group"
                             >
-                                <span className="font-medium group-hover:text-indigo-300 transition-colors">{list.name}</span>
+                                <span className="font-medium group-hover:text-amber-400 transition-colors">{list.name}</span>
                                 <span className="text-xs text-gray-500">{list.songIds?.length || 0} songs</span>
                             </button>
                         ))}
@@ -83,7 +83,7 @@ function AddToSetListModal({ songId, onClose }) {
                 )}
 
                 <div className="mt-6 text-center">
-                    <button onClick={onClose} className="text-gray-500 hover:text-white text-sm">Cancel</button>
+                    <button onClick={onClose} className="text-gray-500 hover:text-amber-400 text-sm transition-colors">Cancel</button>
                 </div>
             </div>
         </div>

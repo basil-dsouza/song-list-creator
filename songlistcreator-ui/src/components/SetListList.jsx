@@ -21,13 +21,13 @@ function SetListList() {
         }
     }
 
-    if (loading) return <div className="text-center mt-10">Loading...</div>
+    if (loading) return <div className="text-center mt-10 text-amber-200/60">Loading...</div>
 
     return (
-        <div className="text-left max-w-4xl mx-auto">
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="text-3xl font-bold">Your Set Lists</h2>
-                <Link to="/setlists/new" className="btn-primary">Create New Set List</Link>
+        <div className="text-left max-w-4xl mx-auto px-1 sm:px-0">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-amber-50">Your Set Lists</h2>
+                <Link to="/setlists/new" className="btn-primary text-center sm:w-auto">Create New Set List</Link>
             </div>
 
             {setLists.length === 0 ? (
@@ -36,12 +36,12 @@ function SetListList() {
                     <Link to="/setlists/new" className="btn-primary">Create your first set list</Link>
                 </div>
             ) : (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     {setLists.map(setList => (
                         <Link key={setList.id} to={`/setlists/${setList.id}`}>
                             <div className="song-card group">
-                                <h3 className="text-xl font-bold group-hover:text-indigo-400 transition-colors">{setList.name}</h3>
-                                <p className="text-gray-400">{setList.songIds?.length || 0} songs</p>
+                                <h3 className="text-lg sm:text-xl font-bold group-hover:text-amber-400 transition-colors">{setList.name}</h3>
+                                <p className="text-gray-400 text-sm">{setList.songIds?.length || 0} songs</p>
                             </div>
                         </Link>
                     ))}

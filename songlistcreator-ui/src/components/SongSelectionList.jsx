@@ -29,7 +29,7 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
         return matchesTitle || matchesTags;
     });
 
-    if (loading) return <div className="text-center py-10">Loading songs...</div>
+    if (loading) return <div className="text-center py-10 text-amber-200/60">Loading songs...</div>
 
     return (
         <div className="w-full">
@@ -43,9 +43,9 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
                 />
             </div>
 
-            <div className="space-y-2 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+            <div className="space-y-2 max-h-[600px] overflow-y-auto pr-1 sm:pr-2 custom-scrollbar">
                 {filteredSongs.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500 border border-white/5 rounded-lg">
+                    <div className="text-center py-8 text-gray-500 border border-amber-900/15 rounded-lg">
                         {songs.length === 0 ? 'No songs available.' : 'No songs match your search.'}
                     </div>
                 ) : (
@@ -54,34 +54,34 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
                             key={song.id}
                             onClick={() => mode === 'select' && onSongClick && onSongClick(song)}
                             className={`
-                                group p-4 rounded-lg border transition-all cursor-pointer relative
+                                group p-3 sm:p-4 rounded-lg border transition-all cursor-pointer relative
                                 ${mode === 'select'
                                     ? (selectedSongIds.includes(song.id)
-                                        ? 'bg-indigo-600/20 border-indigo-500/50 hover:bg-indigo-600/30'
-                                        : 'bg-white/5 border-white/5 hover:bg-white/10 hover:border-white/20')
-                                    : 'bg-white/5 border-white/5 hover:bg-white/10 hover:border-white/20'
+                                        ? 'bg-amber-600/15 border-amber-500/40 hover:bg-amber-600/25'
+                                        : 'bg-white/5 border-amber-900/10 hover:bg-white/10 hover:border-amber-900/30')
+                                    : 'bg-white/5 border-amber-900/10 hover:bg-white/10 hover:border-amber-900/30'
                                 }
                             `}
                         >
-                            <div className="flex justify-between items-start">
-                                <div className="flex-1">
+                            <div className="flex justify-between items-start gap-2">
+                                <div className="flex-1 min-w-0">
                                     {mode === 'view' ? (
                                         <Link to={`/song/${song.id}`} className="block">
-                                            <h3 className="font-bold text-lg group-hover:text-indigo-400 transition-colors">{song.title}</h3>
+                                            <h3 className="font-bold text-base sm:text-lg group-hover:text-amber-400 transition-colors truncate">{song.title}</h3>
                                         </Link>
                                     ) : (
-                                        <h3 className="font-bold text-lg group-hover:text-indigo-400 transition-colors">{song.title}</h3>
+                                        <h3 className="font-bold text-base sm:text-lg group-hover:text-amber-400 transition-colors truncate">{song.title}</h3>
                                     )}
                                     <p className="text-sm text-gray-400">{song.artist || 'Unknown Artist'}</p>
 
-                                    <div className="flex gap-2 mt-2 flex-wrap">
+                                    <div className="flex gap-1.5 sm:gap-2 mt-2 flex-wrap">
                                         {song.key && (
-                                            <span className="text-xs bg-black/30 border border-white/10 px-2 py-0.5 rounded text-gray-300">
+                                            <span className="text-xs bg-navy-900/60 border border-amber-900/20 px-2 py-0.5 rounded text-amber-200/70">
                                                 Key: {song.key}
                                             </span>
                                         )}
                                         {song.tags?.map(tag => (
-                                            <span key={tag} className="text-xs bg-indigo-500/20 text-indigo-200 px-2 py-0.5 rounded">
+                                            <span key={tag} className="text-xs bg-amber-500/15 text-amber-200 px-2 py-0.5 rounded">
                                                 {tag}
                                             </span>
                                         ))}
@@ -90,10 +90,10 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
 
                                 {mode === 'select' && (
                                     <div className={`
-                                        w-6 h-6 rounded-full border flex items-center justify-center transition-colors
+                                        w-6 h-6 rounded-full border flex items-center justify-center transition-colors shrink-0
                                         ${selectedSongIds.includes(song.id)
-                                            ? 'bg-indigo-500 border-indigo-500 text-white'
-                                            : 'border-white/30 text-transparent group-hover:border-white/50'
+                                            ? 'bg-amber-500 border-amber-500 text-navy-900'
+                                            : 'border-white/30 text-transparent group-hover:border-amber-500/50'
                                         }
                                     `}>
                                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

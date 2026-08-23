@@ -1,8 +1,8 @@
 package com.songlistcreator.appengine.repository;
 
 import com.songlistcreator.appengine.domain.SetListRecord;
-import com.songlistcreator.core.setlist.SetList;
-import com.songlistcreator.core.setlist.SetListRepository;
+import com.songlistcreator.core.domain.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetListRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;

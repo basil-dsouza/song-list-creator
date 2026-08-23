@@ -1,8 +1,8 @@
 package com.songlistcreator.appengine.domain;
 
 import com.google.cloud.spring.data.datastore.core.mapping.Entity;
-import com.songlistcreator.core.setlist.SetList;
-import com.songlistcreator.core.setlist.SetListEntry;
+import com.songlistcreator.core.domain.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetListEntry;
 import java.util.ArrayList;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

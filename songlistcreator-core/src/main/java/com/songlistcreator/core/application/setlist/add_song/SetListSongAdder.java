@@ -1,0 +1,37 @@
+package com.songlistcreator.core.application.setlist.add_song;
+
+import com.songlistcreator.core.domain.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetListEntry;
+import com.songlistcreator.core.domain.setlist.SetListRepository;
+import com.songlistcreator.core.application.song.get.SongProvider;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import java.util.ArrayList;
+import java.util.Optional;
+
+@Slf4j
+@RequiredArgsConstructor
+public class SetListSongAdder {
+    private final SetListRepository setListRepository;
+    private final SongProvider songProvider;
+
+    public Optional<SetList> addSongToSetList(Long setListId, Long songId, String userId) {
+        return setListRepository.findById(setListId)
+                .filter(sl -> sl.getUserId().equals(userId))
+                .map(setList -> {
+                    songProvider.getSong(songId).ifPresent(song -> {
+                        if (setList.getSongs() == null) {
+                            setList.setSongs(new ArrayList<>());
+                        }
+                        boolean exists = setList.getSongs().stream()
+                                .anyMatch(entry -> entry.getSongId().equals(songId));
+
+                        if (!exists) {
+                            setList.getSongs().add(new SetListEntry(songId, 0));
+                            log.info("Added Song [SongID={}] to SetList [SetListID={}, User='{}']", songId, setListId, userId);
+                        }
+                    });
+                    return setListRepository.save(setList);
+                });
+    }
+}

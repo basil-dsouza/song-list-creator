@@ -1,7 +1,17 @@
 package com.songlistcreator.appengine.controller;
 
-import com.songlistcreator.core.setlist.SetList;
-import com.songlistcreator.core.setlist.SetListService;
+import com.songlistcreator.core.domain.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetListEntry;
+import com.songlistcreator.core.application.setlist.create.SetListCreator;
+import com.songlistcreator.core.application.setlist.get.SetListProvider;
+import com.songlistcreator.core.application.setlist.list.SetListsProvider;
+import com.songlistcreator.core.application.setlist.update.SetListUpdater;
+import com.songlistcreator.core.application.setlist.delete.SetListDeleter;
+import com.songlistcreator.core.application.setlist.add_song.SetListSongAdder;
+import com.songlistcreator.core.application.setlist.remove_song.SetListSongRemover;
+import com.songlistcreator.core.application.setlist.get_songs.SetListSongsProvider;
+import com.songlistcreator.core.application.setlist.get_songs.SetListSongDTO;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,62 +19,69 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/setlists") // Keep API prefix explicit
+@RequestMapping("/api/setlists")
 @RequiredArgsConstructor
 public class SetListController {
 
-    private final SetListService setListService;
+    private final SetListCreator setListCreator;
+    private final SetListProvider setListProvider;
+    private final SetListsProvider setListsProvider;
+    private final SetListUpdater setListUpdater;
+    private final SetListDeleter setListDeleter;
+    private final SetListSongAdder setListSongAdder;
+    private final SetListSongRemover setListSongRemover;
+    private final SetListSongsProvider setListSongsProvider;
+
     private static final String DEFAULT_USER_ID = "default-user";
 
     @PostMapping
     public SetList createSetList(@RequestBody SetList setList) {
-        return setListService.createSetList(setList, DEFAULT_USER_ID);
+        return setListCreator.createSetList(setList, DEFAULT_USER_ID);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<SetList> getSetList(@PathVariable Long id) {
-        return setListService.getSetList(id)
+        return setListProvider.getSetList(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping
     public List<SetList> listSetLists() {
-        return setListService.listSetLists(DEFAULT_USER_ID);
+        return setListsProvider.listSetLists(DEFAULT_USER_ID);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteSetList(@PathVariable Long id) {
-        setListService.deleteSetList(id);
+        setListDeleter.deleteSetList(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<SetList> updateSetList(@PathVariable Long id, @RequestBody SetList setList) {
-        return setListService.updateSetList(id, setList, DEFAULT_USER_ID)
+        return setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/{id}/songs/{songId}")
     public ResponseEntity<SetList> addSong(@PathVariable Long id, @PathVariable Long songId) {
-        return setListService.addSongToSetList(id, songId, DEFAULT_USER_ID)
+        return setListSongAdder.addSongToSetList(id, songId, DEFAULT_USER_ID)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}/songs/{songId}")
     public ResponseEntity<SetList> removeSong(@PathVariable Long id, @PathVariable Long songId) {
-        return setListService.removeSongFromSetList(id, songId, DEFAULT_USER_ID)
+        return setListSongRemover.removeSongFromSetList(id, songId, DEFAULT_USER_ID)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}/songs/{songId}")
     public ResponseEntity<SetList> updateSong(@PathVariable Long id, @PathVariable Long songId,
-            @RequestBody com.songlistcreator.core.setlist.SetListEntry entry) {
-        // We only care about transposition from the body
-        return setListService.getSetList(id)
+            @RequestBody SetListEntry entry) {
+        return setListProvider.getSetList(id)
                 .filter(sl -> sl.getUserId().equals(DEFAULT_USER_ID))
                 .map(setList -> {
                     if (setList.getSongs() != null) {
@@ -72,7 +89,7 @@ public class SetListController {
                                 .filter(e -> e.getSongId().equals(songId))
                                 .findFirst()
                                 .ifPresent(e -> e.setTransposition(entry.getTransposition()));
-                        setListService.updateSetList(id, setList, DEFAULT_USER_ID);
+                        setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID);
                     }
                     return ResponseEntity.ok(setList);
                 })
@@ -80,7 +97,7 @@ public class SetListController {
     }
 
     @GetMapping("/{id}/songs")
-    public List<SetListService.SetListSongDTO> getSongsInSetList(@PathVariable Long id) {
-        return setListService.getSongsInSetList(id);
+    public List<SetListSongDTO> getSongsInSetList(@PathVariable Long id) {
+        return setListSongsProvider.getSongsInSetList(id);
     }
 }

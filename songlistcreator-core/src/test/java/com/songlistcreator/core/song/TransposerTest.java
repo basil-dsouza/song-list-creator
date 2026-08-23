@@ -1,5 +1,6 @@
 package com.songlistcreator.core.song;
 
+import com.songlistcreator.core.domain.song.Transposer;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

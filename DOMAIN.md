@@ -1,5 +1,6 @@
 # Domain Model
 
+See [Architecture](ARCHITECTURE.md) for an overview of the architectural design principles (DDD and Hexagonal Architecture) used in this project.
 ## Core Entities
 
 ### User

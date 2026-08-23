@@ -13,6 +13,7 @@ function SongEditor() {
         tags: []
     })
     const [loading, setLoading] = useState(false)
+    const [formatting, setFormatting] = useState(false)
     const [tagsInput, setTagsInput] = useState('')
 
     useEffect(() => {
@@ -60,6 +61,20 @@ function SongEditor() {
             navigate('/')
         } catch (err) {
             console.error('[SongEditor] Error saving song:', err)
+        }
+    }
+
+    const handleFormatChords = async () => {
+        if (!formData.lyrics) return;
+        try {
+            setFormatting(true);
+            const res = await axios.post('/api/songs/format', { text: formData.lyrics });
+            setFormData(prev => ({ ...prev, lyrics: res.data.formattedText }));
+        } catch (err) {
+            console.error('[SongEditor] Error formatting chords:', err);
+            alert('Failed to format chords. Please check console.');
+        } finally {
+            setFormatting(false);
         }
     }
 
@@ -119,7 +134,18 @@ function SongEditor() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium mb-1">Lyrics & Chords (ChordPro: [Am]Text)</label>
+                    <div className="flex justify-between items-center mb-1">
+                        <label className="block text-sm font-medium">Lyrics & Chords (ChordPro: [Am]Text)</label>
+                        <button 
+                            type="button" 
+                            onClick={handleFormatChords}
+                            disabled={formatting}
+                            className="text-xs px-3 py-1 bg-white/10 hover:bg-white/20 rounded transition-colors disabled:opacity-50"
+                            title="Convert chords pasted above lyrics into ChordPro format"
+                        >
+                            {formatting ? 'Formatting...' : 'Auto-Format Chords'}
+                        </button>
+                    </div>
                     <textarea
                         name="lyrics"
                         value={formData.lyrics}

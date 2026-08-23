@@ -1,4 +1,4 @@
-package com.songlistcreator.core.user;
+package com.songlistcreator.core.domain.user;
 
 import lombok.Data;
 import lombok.Builder;

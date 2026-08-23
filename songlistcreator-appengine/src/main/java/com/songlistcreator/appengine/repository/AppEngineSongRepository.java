@@ -1,8 +1,8 @@
 package com.songlistcreator.appengine.repository;
 
 import com.songlistcreator.appengine.domain.SongRecord;
-import com.songlistcreator.core.song.Song;
-import com.songlistcreator.core.song.SongRepository;
+import com.songlistcreator.core.domain.song.Song;
+import com.songlistcreator.core.domain.song.SongRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
@@ -59,6 +59,13 @@ public class AppEngineSongRepository implements SongRepository {
     @Override
     public List<Song> findByUserIdAndTag(String userId, String tag) {
         return songRecordRepository.findByUserIdAndTags(userId, tag).stream()
+                .map(SongRecord::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Song> findByIds(List<Long> ids) {
+        return ((List<SongRecord>) songRecordRepository.findAllById(ids)).stream()
                 .map(SongRecord::toDomain)
                 .collect(Collectors.toList());
     }

@@ -1,6 +1,6 @@
-package com.songlistcreator.core.song;
+package com.songlistcreator.core.domain.song;
 
-import com.songlistcreator.core.song.Song;
+import com.songlistcreator.core.domain.song.Song;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,4 +18,6 @@ public interface SongRepository {
     List<Song> findByUserIdAndArtist(String userId, String artist);
 
     List<Song> findByUserIdAndTag(String userId, String tag);
+
+    List<Song> findByIds(List<Long> ids);
 }

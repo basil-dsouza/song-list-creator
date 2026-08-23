@@ -39,7 +39,7 @@ Run everything locally using the Datastore Emulator. No GCP costs/connection nee
     ```
 2.  **Run Backend** (in a new terminal):
     ```bash
-    mvn spring-boot:run -pl songlistcreator-appengine -Dspring-boot.run.profiles=local
+    mvn spring-boot:run -pl songlistcreator-appengine "-Dspring-boot.run.profiles=local"
     ```
 3.  **Run Frontend** (in a new terminal):
     ```bash

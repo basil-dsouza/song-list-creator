@@ -1,4 +1,4 @@
-runtime: java17
+runtime: java25
 instance_class: F1
 automatic_scaling:
   min_idle_instances: 0

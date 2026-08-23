@@ -1,6 +1,6 @@
-package com.songlistcreator.core.setlist;
+package com.songlistcreator.core.domain.setlist;
 
-import com.songlistcreator.core.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetList;
 import java.util.List;
 import java.util.Optional;
 

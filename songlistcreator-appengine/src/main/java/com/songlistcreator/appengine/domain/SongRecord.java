@@ -3,7 +3,7 @@ package com.songlistcreator.appengine.domain;
 import com.google.cloud.spring.data.datastore.core.mapping.Entity;
 import com.google.cloud.spring.data.datastore.core.mapping.Field;
 import com.google.cloud.spring.data.datastore.core.mapping.Unindexed;
-import com.songlistcreator.core.song.Song;
+import com.songlistcreator.core.domain.song.Song;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

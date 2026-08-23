@@ -1,0 +1,13 @@
+package com.songlistcreator.core.application.setlist.get_songs;
+
+import com.songlistcreator.core.domain.song.Song;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class SetListSongDTO {
+    private Song song;
+    private int transposition;
+    private String transposedLyrics;
+}

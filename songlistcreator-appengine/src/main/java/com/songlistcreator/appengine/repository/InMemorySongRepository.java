@@ -1,7 +1,7 @@
 package com.songlistcreator.appengine.repository;
 
-import com.songlistcreator.core.song.Song;
-import com.songlistcreator.core.song.SongRepository;
+import com.songlistcreator.core.domain.song.Song;
+import com.songlistcreator.core.domain.song.SongRepository;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
@@ -64,6 +64,14 @@ public class InMemorySongRepository implements SongRepository {
         return store.values().stream()
                 .filter(s -> Objects.equals(s.getUserId(), userId))
                 .filter(s -> s.getTags() != null && s.getTags().contains(tag))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Song> findByIds(List<Long> ids) {
+        return ids.stream()
+                .map(store::get)
+                .filter(Objects::nonNull)
                 .collect(Collectors.toList());
     }
 }

@@ -15,8 +15,10 @@ public class WebConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 // Allow all origins for development (Vite runs on 5173 typically)
                 registry.addMapping("/**")
-                        .allowedOrigins("http://localhost:5173", "http://localhost:3000")
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
+                        .allowedOriginPatterns("*")
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD")
+                        .allowedHeaders("*")
+                        .allowCredentials(true);
             }
         };
     }

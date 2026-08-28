@@ -19,7 +19,7 @@ function App() {
 
   return (
     <Router>
-      <div className="min-h-screen text-white font-body">
+      <div className="min-h-screen text-white font-body w-full max-w-full overflow-x-hidden">
         {/* ── Navigation ── */}
         <nav className="glass-panel mb-4 sm:mb-8 !rounded-none sm:!rounded-xl">
           <div className="flex justify-between items-center">

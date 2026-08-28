@@ -47,6 +47,13 @@ function SetListList() {
                     ))}
                 </div>
             )}
+
+            <div className="mt-8 pt-6 border-t border-amber-900/20 text-center">
+                <p className="text-gray-500 text-xs sm:text-sm mb-2">Want to prepare a set list without saving it to your account?</p>
+                <Link to="/setlists/new" className="text-amber-400 hover:text-amber-300 transition-colors text-xs sm:text-sm font-medium">
+                    Create a shareable URL-only set list →
+                </Link>
+            </div>
         </div>
     )
 }

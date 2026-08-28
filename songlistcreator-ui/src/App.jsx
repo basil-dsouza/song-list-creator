@@ -85,6 +85,7 @@ function App() {
           <Route path="/song/:id" element={<SongViewer />} />
           <Route path="/setlists" element={<SetListList />} />
           <Route path="/setlists/new" element={<SetListEditor />} />
+          <Route path="/setlists/view" element={<SetListViewer />} />
           <Route path="/setlists/:id" element={<SetListViewer />} />
           <Route path="/setlists/:id/edit" element={<SetListEditor />} />
           {import.meta.env.DEV && (

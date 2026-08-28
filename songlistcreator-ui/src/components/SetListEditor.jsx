@@ -1,37 +1,71 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom'
 import axios from 'axios'
 import SongSelectionList from './SongSelectionList'
 
 function SetListEditor() {
     const { id } = useParams()
+    const [searchParams] = useSearchParams()
     const navigate = useNavigate()
+
     const [name, setName] = useState('')
     const [selectedSongs, setSelectedSongs] = useState([]) // Objects: { songId, title, key, transposition, ... }
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
         fetchData()
-    }, [id])
+    }, [id, searchParams])
 
     const fetchData = async () => {
         setLoading(true)
         try {
-            // If editing, fetch setlist details with full songs
             if (id) {
+                // Editing an existing saved set list
                 const setListResponse = await axios.get(`/api/setlists/${id}`)
                 setName(setListResponse.data.name)
 
-                // Fetch full song details which includes transposition
                 const songsResponse = await axios.get(`/api/setlists/${id}/songs`)
-                // Map the DTO response to our local structure
-                // DTO: { song: {...}, transposition: 0 }
                 const mappedSongs = songsResponse.data.map(item => ({
-                    ...item.song, // Flatten song properties (id, title, key, etc)
+                    ...item.song,
                     songId: item.song.id,
                     transposition: item.transposition
                 }))
                 setSelectedSongs(mappedSongs)
+            } else {
+                // Check if loading from query parameters (URL-based / stateless set list)
+                const nameParam = searchParams.get('name')
+                const songsParam = searchParams.get('songs')
+
+                if (nameParam) {
+                    setName(nameParam)
+                }
+
+                if (songsParam) {
+                    const entries = songsParam.split(',').map(entry => {
+                        const [songIdStr, transStr] = entry.trim().split(':')
+                        return {
+                            songId: songIdStr,
+                            transposition: parseInt(transStr || '0', 10) || 0
+                        }
+                    }).filter(e => e.songId)
+
+                    const fetched = await Promise.all(
+                        entries.map(async ({ songId, transposition }) => {
+                            try {
+                                const res = await axios.get(`/api/songs/${songId}`)
+                                return {
+                                    ...res.data,
+                                    songId: res.data.id,
+                                    transposition
+                                }
+                            } catch (err) {
+                                console.error(`Failed to load song ${songId}:`, err)
+                                return null
+                            }
+                        })
+                    )
+                    setSelectedSongs(fetched.filter(Boolean))
+                }
             }
         } catch (error) {
             console.error('Error fetching data:', error)
@@ -42,9 +76,8 @@ function SetListEditor() {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        // Map local state to SetListEntry structure expected by backend
         const songsPayload = selectedSongs.map(s => ({
-            songId: s.songId || s.id, // Fallback for safety
+            songId: s.songId || s.id,
             transposition: s.transposition || 0
         }))
 
@@ -68,6 +101,18 @@ function SetListEditor() {
         }
     }
 
+    const handleOpenAsUrl = (e) => {
+        e.preventDefault()
+        if (selectedSongs.length === 0) {
+            alert('Please select at least one song to create a URL set list.')
+            return
+        }
+
+        const setName = encodeURIComponent(name.trim() || 'Quick Set List')
+        const songsParam = selectedSongs.map(s => `${s.songId || s.id}:${s.transposition || 0}`).join(',')
+        navigate(`/setlists/view?name=${setName}&songs=${songsParam}`)
+    }
+
     const handleDelete = async () => {
         if (!window.confirm('Are you sure you want to delete this set list?')) return
         try {
@@ -86,7 +131,6 @@ function SetListEditor() {
             if (exists) {
                 return prev.filter(s => s.songId !== song.id && s.id !== song.id)
             } else {
-                // Add new song with default 0 transposition
                 return [...prev, { ...song, songId: song.id, transposition: 0 }]
             }
         })
@@ -105,7 +149,10 @@ function SetListEditor() {
 
     return (
         <div className="max-w-4xl mx-auto glass-panel text-left w-full min-w-0 max-w-full">
-            <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-4 sm:mb-6 text-amber-50">{id ? 'Edit Set List' : 'Create New Set List'}</h2>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4 sm:mb-6">
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-amber-50">{id ? 'Edit Set List' : 'Create Set List'}</h2>
+                <span className="text-xs text-amber-400/80">Save permanently or view/share instantly as a URL</span>
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 w-full min-w-0">
                 <div className="w-full min-w-0">
@@ -189,22 +236,35 @@ function SetListEditor() {
                     </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-4 border-t border-amber-900/20 w-full">
-                    <button type="submit" className="btn-primary w-full sm:flex-1">
-                        {id ? 'Update Set List' : 'Create Set List'}
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-4 border-t border-amber-900/20 w-full flex-wrap sm:flex-nowrap">
+                    <button type="submit" className="btn-primary flex-1">
+                        {id ? 'Save Changes' : 'Save to Account'}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleOpenAsUrl}
+                        disabled={selectedSongs.length === 0}
+                        className="btn-secondary flex-1 flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        title="View and share this set list as a URL without saving to the database"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                        View / Share as URL
                     </button>
 
                     {id && (
                         <button
                             type="button"
                             onClick={handleDelete}
-                            className="px-6 py-2 bg-red-500/15 hover:bg-red-500/30 text-red-300 rounded-lg transition-all text-sm w-full sm:w-auto"
+                            className="px-4 py-2 bg-red-500/15 hover:bg-red-500/30 text-red-300 rounded-lg transition-all text-sm w-full sm:w-auto"
                         >
                             Delete
                         </button>
                     )}
 
-                    <Link to="/setlists" className="px-6 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg transition-all text-center text-sm w-full sm:w-auto">
+                    <Link to="/setlists" className="px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg transition-all text-center text-sm w-full sm:w-auto">
                         Cancel
                     </Link>
                 </div>

@@ -1,0 +1,93 @@
+# SongList Creator — Roadmap
+
+This document tracks planned features, enhancements, and cleanup items for SongList Creator.
+
+---
+
+## Status Legend
+
+- **Implemented (Pending Deployment)** — Code is in place, but has not yet been deployed/verified in production.
+- **Groomed** — Detailed requirements and data model finalized; ready for implementation.
+- **Planned** — Groomed at a high level and ready to prioritize.
+- **Needs Detailed Grooming** — Requires a dedicated design/requirements session before implementation.
+- **Low Priority** — Backlog / cleanup items to revisit later.
+
+---
+
+## Roadmap Items
+
+### 1. URL-Only (Unpersisted) Set Lists
+- **Status:** Implemented (Pending Deployment)
+- **Summary:** Create and share set lists purely via URL parameters without persisting them to Datastore.
+- **Notes:**
+  - Core implementation is already done in `SetListEditor` and `SetListViewer` (`/setlists/view?name=...&songs=id:trans,...`).
+  - Needs deployment and end-to-end verification in production, plus any follow-up fixes discovered after deployment.
+
+---
+
+### 2. Toggle Chords Visibility On the Fly
+- **Status:** Groomed — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
+- **Summary:** Allow viewers of a set list (saved or URL-only) to toggle chords on or off for the entire set list for a clean lyrics-only view.
+- **Details:**
+  - Toggle lives in the `SetListViewer` sticky header (not required on `SongViewer`) and applies to the entire set list with no per-song overrides.
+  - Defaults to **Chords ON** on every open — purely in-memory UI state (no `localStorage`, URL params, or backend persistence).
+  - When hidden: strips `[...]` chord tokens, collapses chord-only lines while keeping stanza blank lines/headers, cleans leftover whitespace, and switches to tighter line spacing (consolidated into a shared `LyricsDisplay` component).
+  - *(Optional, implementing agent's judgment)* Hide `Key:` / `Transposed` badges on song cards while in lyrics-only mode.
+
+---
+
+### 3. Song Attribute: Enhanced Tag Management
+- **Status:** Groomed — see [roadmap/enhanced-tag-management.md](roadmap/enhanced-tag-management.md)
+- **Summary:** Upgrade song tagging with autocomplete chips, add multi-tag filtering to song search, and provide a Tag Management screen for bulk rename/merge/delete.
+- **Details:**
+  - Replace `SongEditor`'s comma-separated tags input with an autocomplete tag-chip input backed by `GET /api/songs/tags`, preserving the user's original casing for new tags and snapping case-insensitive matches to existing canonical tags.
+  - Add a compact **Tag Filter dropdown** next to the search bar in `SongSelectionList` (shared by Song List & Set List Editor) using **ALL selected tags (`AND`)** matching, clearly labeled in the UI.
+  - Add a **Tag Management** screen (Admin screen) listing all tags with song counts and supporting bulk rename, merge, and delete across all songs.
+
+---
+
+### 4. Song Attribute: Tempo & Time Signature
+- **Status:** Groomed — see [roadmap/tempo-and-time-signature.md](roadmap/tempo-and-time-signature.md)
+- **Summary:** Support tracking song tempo and surfacing time signature cleanly across editing and viewing flows.
+- **Details:**
+  - Add optional free-text `tempo` to `Song` / `SongRecord`, `SongEditor`, `SongViewer`, and `SetListViewer` (displayed literally as entered, hidden when empty).
+  - Add optional `timeSignature` to `SongEditor` (free text with preset suggestions: `1/2`, `2/4`, `3/4`, `6/8`, `4/4`) and `SongViewer` (hidden when empty; already displayed in `SetListViewer`).
+  - Keep `SongSelectionList` uncluttered (do not add tempo/time signature badges there), preserve untouched fields on song update, and exclude `rhythm` (see Item #8).
+
+---
+
+### 5. Song Attribute: Arranger Configs (Styles, Voices & Devices)
+- **Status:** Groomed — see [roadmap/arranger-configs.md](roadmap/arranger-configs.md)
+- **Summary:** Maintain a catalog of arranger keyboards (Styles with embedded OTS, and Voices) via bulk JSON upload, provide rich Style/Voice search, and attach one or more keyboard-specific configs to each song (with Set List & URL-only Set List support).
+- **Details:**
+  - **Catalog (Admin-managed, public read-only):** `Keyboard`, `KeyboardStyle` (with embedded `OtsEntry` supporting multi-voice `part` layers), and `Voice` entities in Cloud Datastore; primary ingestion via validated JSON bulk upload (with upsert & export) plus manual CRUD.
+  - **Song Configs & Set Lists:** Multiple `SongArrangerConfig` entries per song (managed via a modal/drawer on `SongViewer` with embedded Style/Voice Finder); two-tier Set List selection (optional default Keyboard + optional per-song config override) supported in both persisted and URL-only set lists.
+
+---
+
+### 6. Authentication, Edit Restrictions & Admin Screen
+- **Status:** Groomed — see [roadmap/auth-and-admin.md](roadmap/auth-and-admin.md)
+- **Summary:** Add Google Sign-In (stateless signed `HttpOnly` cookie), restrict write operations to allowlisted editors on the shared library, and introduce a hidden Manage screen (`/manage`).
+- **Details:**
+  - **Auth & Nav:** Google Identity Services button → backend verifies Google ID token → issues signed `HttpOnly` JWT cookie (App Engine F1 scale-to-zero friendly), plus a `local`-profile-only dev role switcher. Replaces `"Default User / Free Tier"` with the logged-in user or **Guest Mode**.
+  - **4-Tier Access Control & Audit:** Public (Guest) & unapproved signed-in users stay read-only (and can still create/view URL-only set lists); Datastore-allowlisted editors can create/edit/delete shared songs, persisted set lists, and song arranger configs (`userId` remains `"default-user"`, with `createdBy`/`modifiedBy` audit fields recording editor emails); Spring-property Admins (`app.auth.admin-emails`) get full editor + `/manage` access.
+  - **Hidden Manage Screen (`/manage`):** Not linked from the main screen; manages the editor allowlist (`allowed_users`), houses dev-only `DebugTools` (seed sample songs hidden in prod, removed from main nav) and `/api/migration/**`, plus Admin tabs for Keyboard Catalog bulk upload (Item #5), Bulk Tag Management (Item #3), and JSON Exports (Item #7).
+
+---
+
+### 7. Export Data to JSON (Songs & Set Lists)
+- **Status:** Groomed — see [roadmap/json-exports.md](roadmap/json-exports.md)
+- **Summary:** Allow admins to download separate full-table JSON backups for Songs and persisted Set Lists from the `/manage` screen.
+- **Details:**
+  - **Admin-only (`/manage` → Backups / Export tab):** Protected under `/api/admin/export/**`; not exposed on public screens.
+  - **Format:** Pretty-printed, date-stamped `.json` downloads wrapped with backup metadata (`exportedAt`, `version`, `type`, `count`).
+  - **Songs Export (`GET /api/admin/export/songs`):** Full backup of all `Song` entities and their attributes.
+  - **Set Lists Export (`GET /api/admin/export/setlists`):** Full backup of persisted `SetList` entities only (`id`, `name`, `songs: [{ songId, transposition, ... }]`) — **no embedded song contents**.
+
+---
+
+## Low Priority / Backlog
+
+### 8. Remove `rhythm` Attribute from the System
+- **Status:** Low Priority
+- **Summary:** Evaluate and remove the legacy `rhythm` field entirely from the domain model (`Song`), Datastore record (`SongRecord`), and UI (`SetListViewer`) once confirmed it is no longer needed.

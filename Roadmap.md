@@ -86,6 +86,27 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 
 ---
 
+### 9. AI-Assisted Song Metadata Suggestions (Tags, Styles & Voices)
+- **Status:** Needs Detailed Grooming
+- **Summary:** Use AI (Gemini) to suggest tags, arranger styles, and voices for songs—either via an in-app Gemini API integration or an offline workflow with an admin-only upload back to the site.
+- **Details:**
+  - *(General intention — to be groomed in detail later.)*
+  - **Option A — In-App Gemini API Integration:** Integrate the Gemini API directly into the application to generate suggested tags, styles, and voices for a song.
+  - **Option B — Offline Generation + Admin-Only Upload:** Run suggestion generation offline (e.g., against exported song/catalog data) and upload the resulting tags, styles, and voices back into the application via an admin-only flow.
+  - Design decisions to groom later include choosing between Option A, Option B, or supporting both, prompt/catalog context, review/approval UX, cost/quota handling, and admin upload format.
+
+---
+
+### 10. Song Zoom-Out (Shrink Text / Prevent Line Wrapping)
+- **Status:** Planned
+- **Summary:** Allow viewers to zoom out of a song below the default size so long chord/lyric lines fit cleanly without awkward wrapping, even if the text becomes smaller.
+- **Details:**
+  - Currently users can zoom in, but cannot zoom out past the default scale when a song's lines wrap around on narrower screens.
+  - Add the ability to scale down / zoom out song display (`SongViewer` and/or `SetListViewer`) to keep lines from wrapping when desired.
+  - Exact controls (e.g., zoom-out / zoom-in buttons, font-size stepping, or fit-to-width toggle, and whether zoom resets or persists) to be finalized prior to implementation.
+
+---
+
 ## Low Priority / Backlog
 
 ### 8. Remove `rhythm` Attribute from the System

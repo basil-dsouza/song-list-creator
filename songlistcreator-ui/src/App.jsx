@@ -7,11 +7,13 @@ import SongViewer from './components/SongViewer'
 import SetListList from './components/SetListList'
 import SetListEditor from './components/SetListEditor'
 import SetListViewer from './components/SetListViewer'
+import ArrangerCatalog from './components/ArrangerCatalog'
+import ManagePage from './components/ManagePage'
 import DebugTools from './components/DebugTools'
 
 // Configure Axios base URL — only needed for local development
 if (import.meta.env.DEV) {
-  axios.defaults.baseURL = 'http://localhost:8080';
+  axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 }
 
 function App() {
@@ -46,6 +48,7 @@ function App() {
             <div className="hidden md:flex items-center gap-4">
               <Link to="/" className="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Songs</Link>
               <Link to="/setlists" className="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Set Lists</Link>
+              <Link to="/arrangers" className="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Arrangers</Link>
               {import.meta.env.DEV && (
                 <Link to="/debug" className="hover:text-red-300 transition-colors font-mono text-xs border border-red-500/30 px-2 py-1 rounded bg-red-500/10 text-red-400">Debug</Link>
               )}
@@ -69,6 +72,7 @@ function App() {
             <div className="md:hidden mt-4 pt-4 border-t border-amber-900/20 flex flex-col gap-3">
               <Link to="/" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-amber-400 transition-colors py-2 text-sm font-medium">Songs</Link>
               <Link to="/setlists" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-amber-400 transition-colors py-2 text-sm font-medium">Set Lists</Link>
+              <Link to="/arrangers" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-amber-400 transition-colors py-2 text-sm font-medium">Arrangers</Link>
               {import.meta.env.DEV && (
                 <Link to="/debug" onClick={() => setMenuOpen(false)} className="text-red-400 hover:text-red-300 transition-colors py-2 text-xs font-mono">Debug Tools</Link>
               )}
@@ -88,6 +92,8 @@ function App() {
           <Route path="/setlists/view" element={<SetListViewer />} />
           <Route path="/setlists/:id" element={<SetListViewer />} />
           <Route path="/setlists/:id/edit" element={<SetListEditor />} />
+          <Route path="/arrangers" element={<ArrangerCatalog />} />
+          <Route path="/manage" element={<ManagePage />} />
           {import.meta.env.DEV && (
             <Route path="/debug" element={<DebugTools />} />
           )}

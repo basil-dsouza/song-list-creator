@@ -1,0 +1,309 @@
+[
+  {
+    "keyboard": {
+      "manufacturer": "Yamaha",
+      "model": "PSR-E583",
+      "series": "PSR-E",
+      "referenceUrl": null,
+      "notes": "Sample 61-key portable arranger seed data (edit locally to customize)"
+    },
+    "voices": [
+      {
+        "slotNumber": 1,
+        "bankCategory": "Piano",
+        "bankPage": null,
+        "name": "Live! Grand Piano",
+        "voiceType": "Live!",
+        "tags": ["acoustic", "warm", "ballad", "solo"],
+        "notes": "Versatile stereo grand suited for ballads and hymns"
+      },
+      {
+        "slotNumber": 14,
+        "bankCategory": "E.Piano",
+        "bankPage": null,
+        "name": "Cool! Galaxy Electric Piano",
+        "voiceType": "Cool!",
+        "tags": ["electric", "80s", "chorus", "pop"],
+        "notes": "Classic DX-style tine EP for 80s pop and worship"
+      },
+      {
+        "slotNumber": 25,
+        "bankCategory": "Organ",
+        "bankPage": null,
+        "name": "Cool! Organ",
+        "voiceType": "Cool!",
+        "tags": ["rock", "bright", "gospel"],
+        "notes": "Drawbar-style rock organ"
+      },
+      {
+        "slotNumber": 48,
+        "bankCategory": "Guitar",
+        "bankPage": null,
+        "name": "Steel Guitar",
+        "voiceType": "Regular",
+        "tags": ["acoustic", "folk", "country", "strumming"],
+        "notes": "Clean acoustic steel-string guitar"
+      },
+      {
+        "slotNumber": 72,
+        "bankCategory": "Strings",
+        "bankPage": null,
+        "name": "Live! Strings",
+        "voiceType": "Live!",
+        "tags": ["lush", "pad", "layer", "ballad"],
+        "notes": "Warm orchestral string layer for Dual/R2"
+      },
+      {
+        "slotNumber": 95,
+        "bankCategory": "Saxophone",
+        "bankPage": null,
+        "name": "Sweet! Tenor Sax",
+        "voiceType": "Sweet!",
+        "tags": ["solo", "jazz", "smooth", "lead"],
+        "notes": "Expressive tenor sax lead"
+      },
+      {
+        "slotNumber": 118,
+        "bankCategory": "Synth Pad",
+        "bankPage": null,
+        "name": "Warm Pad",
+        "voiceType": "Regular",
+        "tags": ["pad", "worship", "ambient", "layer"],
+        "notes": "Soft analog pad for sustaining chords"
+      }
+    ],
+    "styles": [
+      {
+        "slotNumber": 1,
+        "bankCategory": "Pop&Rock",
+        "bankPage": null,
+        "name": "8BeatModern",
+        "styleClass": "Standard",
+        "genre": "Pop",
+        "subGenre": "Modern Pop",
+        "timeSig": "4/4",
+        "feel": "straight",
+        "defaultBpm": 116,
+        "bpmMin": 95,
+        "bpmMax": 132,
+        "energyTags": ["upbeat", "versatile", "radio"],
+        "notes": "Go-to straight 8-beat pop groove",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Live! Grand Piano" },
+          { "slot": 1, "part": "R2", "voiceName": "Warm Pad" },
+          { "slot": 2, "part": "R1", "voiceName": "Cool! Galaxy Electric Piano" }
+        ]
+      },
+      {
+        "slotNumber": 24,
+        "bankCategory": "Pop&Rock",
+        "bankPage": null,
+        "name": "60s Guitar Pop",
+        "styleClass": "Standard",
+        "genre": "Rock",
+        "subGenre": "Classic Pop Rock",
+        "timeSig": "4/4",
+        "feel": "straight",
+        "defaultBpm": 124,
+        "bpmMin": 108,
+        "bpmMax": 144,
+        "energyTags": ["retro", "bright", "driving"],
+        "notes": "Great for upbeat classic pop-rock standards",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Cool! Organ" },
+          { "slot": 2, "part": "R1", "voiceName": "Steel Guitar" }
+        ]
+      },
+      {
+        "slotNumber": 62,
+        "bankCategory": "Ballad",
+        "bankPage": null,
+        "name": "Piano Ballad",
+        "styleClass": "Pianist",
+        "genre": "Ballad",
+        "subGenre": "Acoustic Ballad",
+        "timeSig": "4/4",
+        "feel": "straight",
+        "defaultBpm": 72,
+        "bpmMin": 58,
+        "bpmMax": 86,
+        "energyTags": ["intimate", "slow", "worship"],
+        "notes": "Sparse piano-led accompaniment for slower songs",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Live! Grand Piano" },
+          { "slot": 1, "part": "R2", "voiceName": "Live! Strings" }
+        ]
+      },
+      {
+        "slotNumber": 78,
+        "bankCategory": "Ballad",
+        "bankPage": null,
+        "name": "6/8 Modern Ballad",
+        "styleClass": "Standard",
+        "genre": "Worship & Gospel",
+        "subGenre": "6/8 Worship Ballad",
+        "timeSig": "6/8",
+        "feel": "triplet",
+        "defaultBpm": 68,
+        "bpmMin": 54,
+        "bpmMax": 84,
+        "energyTags": ["anthem", "building", "worship"],
+        "notes": "Swelling 6/8 feel with dynamic Main C/D lift",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Live! Grand Piano" },
+          { "slot": 1, "part": "R2", "voiceName": "Warm Pad" },
+          { "slot": 2, "part": "R1", "voiceName": "Cool! Galaxy Electric Piano" }
+        ]
+      },
+      {
+        "slotNumber": 115,
+        "bankCategory": "Waltz",
+        "bankPage": null,
+        "name": "Acoustic Waltz",
+        "styleClass": "Standard",
+        "genre": "Folk & Acoustic",
+        "subGenre": "Traditional Waltz",
+        "timeSig": "3/4",
+        "feel": "waltz",
+        "defaultBpm": 96,
+        "bpmMin": 76,
+        "bpmMax": 120,
+        "energyTags": ["gentle", "traditional", "hymn"],
+        "notes": "Clean 3/4 acoustic waltz for hymns and folk",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Steel Guitar" },
+          { "slot": 2, "part": "R1", "voiceName": "Live! Grand Piano" }
+        ]
+      },
+      {
+        "slotNumber": 175,
+        "bankCategory": "Country",
+        "bankPage": null,
+        "name": "Country Swing",
+        "styleClass": "Standard",
+        "genre": "Country",
+        "subGenre": "Country Swing",
+        "timeSig": "4/4",
+        "feel": "swing",
+        "defaultBpm": 132,
+        "bpmMin": 110,
+        "bpmMax": 156,
+        "energyTags": ["upbeat", "bouncy"],
+        "notes": "Walking bass groove on Main B",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Live! Grand Piano" },
+          { "slot": 2, "part": "R1", "voiceName": "Steel Guitar" }
+        ]
+      }
+    ]
+  },
+  {
+    "keyboard": {
+      "manufacturer": "Yamaha",
+      "model": "CVP-305",
+      "series": "CVP",
+      "referenceUrl": null,
+      "notes": "Sample Clavinova CVP-305 (tab/page-based navigation without slot numbers)"
+    },
+    "voices": [
+      {
+        "slotNumber": null,
+        "bankCategory": "Piano",
+        "bankPage": 1,
+        "name": "Natural! Grand Piano",
+        "voiceType": "Natural!",
+        "tags": ["concert", "warm", "solo", "classical"],
+        "notes": "Primary concert grand on page 1"
+      },
+      {
+        "slotNumber": null,
+        "bankCategory": "Strings",
+        "bankPage": 1,
+        "name": "Sweet! Strings",
+        "voiceType": "Sweet!",
+        "tags": ["orchestral", "lush", "layer"],
+        "notes": "Rich string ensemble for R2 layering"
+      },
+      {
+        "slotNumber": null,
+        "bankCategory": "Organ",
+        "bankPage": 2,
+        "name": "Jazz Organ 1",
+        "voiceType": "Cool!",
+        "tags": ["jazz", "swing", "vintage"],
+        "notes": "Warm rotary organ for jazz and standards"
+      },
+      {
+        "slotNumber": null,
+        "bankCategory": "Brass",
+        "bankPage": 1,
+        "name": "Sweet! Trumpet",
+        "voiceType": "Sweet!",
+        "tags": ["solo", "jazz", "ballad"],
+        "notes": "Smooth solo trumpet"
+      }
+    ],
+    "styles": [
+      {
+        "slotNumber": null,
+        "bankCategory": "Jazz",
+        "bankPage": 1,
+        "name": "Acoustic Jazz",
+        "styleClass": "Pro",
+        "genre": "Jazz & Swing",
+        "subGenre": "Combo Jazz",
+        "timeSig": "4/4",
+        "feel": "swing",
+        "defaultBpm": 128,
+        "bpmMin": 100,
+        "bpmMax": 168,
+        "energyTags": ["classic", "smooth", "intimate"],
+        "notes": "Ride cymbal brush/stick feel with upright walking bass",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Natural! Grand Piano" },
+          { "slot": 2, "part": "R1", "voiceName": "Jazz Organ 1" },
+          { "slot": 3, "part": "R1", "voiceName": "Sweet! Trumpet" }
+        ]
+      },
+      {
+        "slotNumber": null,
+        "bankCategory": "Ballad",
+        "bankPage": 2,
+        "name": "Orch. Pop Ballad",
+        "styleClass": "Session",
+        "genre": "Ballad",
+        "subGenre": "Orchestral Ballad",
+        "timeSig": "4/4",
+        "feel": "straight",
+        "defaultBpm": 76,
+        "bpmMin": 60,
+        "bpmMax": 92,
+        "energyTags": ["cinematic", "dramatic", "slow"],
+        "notes": "Big lush chorus with orchestral swell on Main C/D",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Natural! Grand Piano" },
+          { "slot": 1, "part": "R2", "voiceName": "Sweet! Strings" }
+        ]
+      },
+      {
+        "slotNumber": null,
+        "bankCategory": "Pianist",
+        "bankPage": 1,
+        "name": "Piano Arpeggio",
+        "styleClass": "Pianist",
+        "genre": "Pianist / FreePlay",
+        "subGenre": "Solo Piano Accompaniment",
+        "timeSig": null,
+        "feel": "free",
+        "defaultBpm": null,
+        "bpmMin": null,
+        "bpmMax": null,
+        "energyTags": ["gentle", "ambient", "intimate"],
+        "notes": "Free-play style without fixed drums",
+        "otsEntries": [
+          { "slot": 1, "part": "R1", "voiceName": "Natural! Grand Piano" }
+        ]
+      }
+    ]
+  }
+]

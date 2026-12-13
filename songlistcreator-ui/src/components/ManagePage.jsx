@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import axios from 'axios'
+import ArrangerManager from './ArrangerManager'
+import DebugTools from './DebugTools'
+
+function ManagePage() {
+    const [activeTab, setActiveTab] = useState('arrangers')
+    const [seedingArrangers, setSeedingArrangers] = useState(false)
+    const [seedResult, setSeedResult] = useState(null)
+
+    const handleSeedArrangers = async () => {
+        setSeedingArrangers(true)
+        setSeedResult(null)
+        try {
+            const res = await axios.post('/api/admin/dev/seed-arrangers')
+            setSeedResult({
+                type: 'success',
+                text: `Seeded ${res.data.keyboardsProcessed} keyboard catalog(s) from dev-seed/arranger-catalog-seed.json.`
+            })
+        } catch (err) {
+            console.error('Failed to seed arrangers:', err)
+            setSeedResult({
+                type: 'error',
+                text: err.response?.data?.message || 'Failed to seed arranger catalog (requires local profile).'
+            })
+        } finally {
+            setSeedingArrangers(false)
+        }
+    }
+
+    return (
+        <div className="max-w-5xl mx-auto px-1 sm:px-0 text-left space-y-6 pb-12">
+            <div>
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-amber-50">Manage</h2>
+                <p className="text-xs text-gray-400 mt-1">Catalog administration &amp; tools</p>
+            </div>
+
+            <div className="flex gap-2 border-b border-amber-900/30 pb-2">
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('arrangers')}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        activeTab === 'arrangers'
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                            : 'text-gray-400 hover:text-amber-200'
+                    }`}
+                >
+                    Arranger Catalog
+                </button>
+                {import.meta.env.DEV && (
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('debug')}
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                            activeTab === 'debug'
+                                ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+                                : 'text-gray-400 hover:text-red-300'
+                        }`}
+                    >
+                        Debug / Test Tools
+                    </button>
+                )}
+            </div>
+
+            {activeTab === 'arrangers' && <ArrangerManager />}
+
+            {import.meta.env.DEV && activeTab === 'debug' && (
+                <div className="space-y-6">
+                    <div className="max-w-2xl mx-auto glass-panel space-y-3">
+                        <h3 className="text-lg font-heading font-bold text-amber-200">Seed Sample Arranger Catalog</h3>
+                        <p className="text-xs text-gray-400">
+                            Loads keyboards, voices, and styles from <code className="text-amber-300">dev-seed/arranger-catalog-seed.json</code> (local profile only).
+                        </p>
+                        {seedResult && (
+                            <div className={`p-3 rounded-lg text-xs ${seedResult.type === 'success' ? 'bg-green-500/15 text-green-200 border border-green-500/30' : 'bg-red-500/15 text-red-200 border border-red-500/30'}`}>
+                                {seedResult.text}
+                            </div>
+                        )}
+                        <button
+                            type="button"
+                            onClick={handleSeedArrangers}
+                            disabled={seedingArrangers}
+                            className="btn-primary text-sm disabled:opacity-50"
+                        >
+                            {seedingArrangers ? 'Seeding Arrangers...' : 'Seed Sample Arranger Catalog'}
+                        </button>
+                    </div>
+                    <DebugTools />
+                </div>
+            )}
+        </div>
+    )
+}
+
+export default ManagePage

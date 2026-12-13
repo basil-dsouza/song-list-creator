@@ -66,7 +66,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 6. Authentication, Edit Restrictions & Admin Screen
-- **Status:** Groomed — see [roadmap/auth-and-admin.md](roadmap/auth-and-admin.md)
+- **Status:** Dev Complete — see [roadmap/auth-and-admin.md](roadmap/auth-and-admin.md)
 - **Summary:** Add Google Sign-In (stateless signed `HttpOnly` cookie), restrict write operations to allowlisted editors on the shared library, and introduce a hidden Manage screen (`/manage`).
 - **Details:**
   - **Auth & Nav:** Google Identity Services button → backend verifies Google ID token → issues signed `HttpOnly` JWT cookie (App Engine F1 scale-to-zero friendly), plus a `local`-profile-only dev role switcher. Replaces `"Default User / Free Tier"` with the logged-in user or **Guest Mode**.

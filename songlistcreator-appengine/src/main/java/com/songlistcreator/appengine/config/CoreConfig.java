@@ -50,6 +50,13 @@ import com.songlistcreator.core.application.arranger.voice.delete.VoiceDeleter;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogImporter;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogExporter;
 
+import com.songlistcreator.appengine.security.AuthProperties;
+import com.songlistcreator.core.domain.user.AllowedUserRepository;
+import com.songlistcreator.core.application.user.AllowedUserAdder;
+import com.songlistcreator.core.application.user.AllowedUserRemover;
+import com.songlistcreator.core.application.user.AllowedUsersProvider;
+import com.songlistcreator.core.application.user.UserRoleResolver;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -129,5 +136,21 @@ public class CoreConfig {
 
     @Bean public ArrangerCatalogExporter arrangerCatalogExporter(KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr) {
         return new ArrangerCatalogExporter(kr, sr, vr);
+    }
+
+    @Bean public UserRoleResolver userRoleResolver(AuthProperties authProperties, AllowedUserRepository allowedUserRepository) {
+        return new UserRoleResolver(authProperties.getAdminEmailList(), allowedUserRepository);
+    }
+
+    @Bean public AllowedUsersProvider allowedUsersProvider(AllowedUserRepository r) {
+        return new AllowedUsersProvider(r);
+    }
+
+    @Bean public AllowedUserAdder allowedUserAdder(AllowedUserRepository r) {
+        return new AllowedUserAdder(r);
+    }
+
+    @Bean public AllowedUserRemover allowedUserRemover(AllowedUserRepository r) {
+        return new AllowedUserRemover(r);
     }
 }

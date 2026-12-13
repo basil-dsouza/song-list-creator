@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
+import { useAuth } from '../context/useAuth'
 import StyleFinder from './StyleFinder'
 import VoiceFinder from './VoiceFinder'
 
 function ArrangerCatalog() {
+    const { isAuthenticated } = useAuth()
     const [keyboards, setKeyboards] = useState([])
     const [selectedKeyboardId, setSelectedKeyboardId] = useState('')
     const [styles, setStyles] = useState([])
@@ -170,13 +172,13 @@ function ArrangerCatalog() {
                         <StyleFinder
                             styles={styles}
                             loading={loadingCatalog}
-                            onToggleFavorite={handleToggleStyleFavorite}
+                            onToggleFavorite={isAuthenticated ? handleToggleStyleFavorite : undefined}
                         />
                     ) : (
                         <VoiceFinder
                             voices={voices}
                             loading={loadingCatalog}
-                            onToggleFavorite={handleToggleVoiceFavorite}
+                            onToggleFavorite={isAuthenticated ? handleToggleVoiceFavorite : undefined}
                         />
                     )}
                 </>

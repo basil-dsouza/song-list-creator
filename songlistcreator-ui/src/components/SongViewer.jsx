@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import { useAuth } from '../context/useAuth'
 import AddToSetListModal from './AddToSetListModal'
 import ArrangerConfigSummary from './ArrangerConfigSummary'
 import SongArrangerConfigModal from './SongArrangerConfigModal'
@@ -11,6 +12,7 @@ const SELECTED_KEYBOARD_STORAGE_KEY = 'slc_selected_keyboard'
 function SongViewer() {
     const { id } = useParams()
     const navigate = useNavigate()
+    const { isEditor } = useAuth()
     const [song, setSong] = useState(null)
     const [transpose, setTranspose] = useState(0)
     const [showAddModal, setShowAddModal] = useState(false)
@@ -175,16 +177,18 @@ function SongViewer() {
                     </div>
                 </div>
 
-                <div className="flex gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-                    <button
-                        onClick={() => setShowAddModal(true)}
-                        className="btn-secondary text-xs sm:text-sm"
-                    >
-                        + Set List
-                    </button>
-                    <Link to={`/edit/${id}`} className="px-3 sm:px-4 py-2 bg-white/5 border border-amber-900/20 rounded-lg hover:bg-white/10 text-sm transition-colors">Edit</Link>
-                    <button onClick={handleDelete} className="px-3 sm:px-4 py-2 bg-red-900/30 hover:bg-red-900/50 rounded-lg text-red-300 text-sm transition-colors">Delete</button>
-                </div>
+                {isEditor && (
+                    <div className="flex gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+                        <button
+                            onClick={() => setShowAddModal(true)}
+                            className="btn-secondary text-xs sm:text-sm"
+                        >
+                            + Set List
+                        </button>
+                        <Link to={`/edit/${id}`} className="px-3 sm:px-4 py-2 bg-white/5 border border-amber-900/20 rounded-lg hover:bg-white/10 text-sm transition-colors">Edit</Link>
+                        <button onClick={handleDelete} className="px-3 sm:px-4 py-2 bg-red-900/30 hover:bg-red-900/50 rounded-lg text-red-300 text-sm transition-colors">Delete</button>
+                    </div>
+                )}
             </div>
 
             {/* Arranger Configs Panel */}
@@ -207,7 +211,7 @@ function SongViewer() {
                         </select>
                     </div>
 
-                    {keyboards.length > 0 && (
+                    {isEditor && keyboards.length > 0 && (
                         <button
                             type="button"
                             onClick={() => setConfigModalState({ existingDto: null })}
@@ -232,22 +236,24 @@ function SongViewer() {
                                     <div className="flex-1 min-w-0">
                                         <ArrangerConfigSummary dto={dto} />
                                     </div>
-                                    <div className="flex gap-1.5 shrink-0">
-                                        <button
-                                            type="button"
-                                            onClick={() => setConfigModalState({ existingDto: dto })}
-                                            className="btn-secondary text-xs !py-1 !px-2.5"
-                                        >
-                                            Edit
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => handleDeleteConfig(dto)}
-                                            className="px-2.5 py-1 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs"
-                                        >
-                                            Delete
-                                        </button>
-                                    </div>
+                                    {isEditor && (
+                                        <div className="flex gap-1.5 shrink-0">
+                                            <button
+                                                type="button"
+                                                onClick={() => setConfigModalState({ existingDto: dto })}
+                                                className="btn-secondary text-xs !py-1 !px-2.5"
+                                            >
+                                                Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDeleteConfig(dto)}
+                                                className="px-2.5 py-1 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs"
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    )}
                                 </div>
                             ))}
                         </div>

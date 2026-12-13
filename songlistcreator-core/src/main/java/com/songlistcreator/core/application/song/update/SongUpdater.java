@@ -1,6 +1,7 @@
 package com.songlistcreator.core.application.song.update;
 
 import com.songlistcreator.core.application.song.tags.SongTagNormalizer;
+import com.songlistcreator.core.application.user.EmailNormalizer;
 import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,11 @@ public class SongUpdater {
     private final SongRepository songRepository;
 
     public Optional<Song> updateSong(Long id, Song song, String userId) {
+        return updateSong(id, song, userId, null);
+    }
+
+    public Optional<Song> updateSong(Long id, Song song, String userId, String actorEmail) {
+        String normalizedActor = EmailNormalizer.normalize(actorEmail);
         return songRepository.findById(id)
                 .filter(existing -> existing.getUserId().equals(userId))
                 .map(existing -> {
@@ -42,8 +48,10 @@ public class SongUpdater {
 
                     song.setCreated(existing.getCreated());
                     song.setModified(new Date());
+                    song.setCreatedBy(existing.getCreatedBy());
+                    song.setModifiedBy(normalizedActor != null ? normalizedActor : existing.getModifiedBy());
                     Song saved = songRepository.save(song);
-                    log.info("Updated Song [ID={}, Name='{}', User='{}']", saved.getId(), saved.getTitle(), userId);
+                    log.info("Updated Song [ID={}, Name='{}', User='{}', Actor='{}']", saved.getId(), saved.getTitle(), userId, normalizedActor);
                     return saved;
                 });
     }

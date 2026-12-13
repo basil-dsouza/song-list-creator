@@ -26,4 +26,6 @@ public class Song {
     private List<String> tags;
     private Date created;
     private Date modified;
+    private String createdBy;
+    private String modifiedBy;
 }

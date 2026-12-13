@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom'
 import axios from 'axios'
+import { useAuth } from '../context/useAuth'
 import SongSelectionList from './SongSelectionList'
 
 function parseUrlEntries(songsParam) {
@@ -24,6 +25,7 @@ function SetListEditor() {
     const { id } = useParams()
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
+    const { isEditor } = useAuth()
 
     const [name, setName] = useState('')
     const [keyboardId, setKeyboardId] = useState('') // '' = None/Auto
@@ -130,6 +132,10 @@ function SetListEditor() {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
+        if (!isEditor) {
+            handleOpenAsUrl(e)
+            return
+        }
         const songsPayload = selectedSongs.map(s => ({
             songId: s.songId || s.id,
             transposition: s.transposition || 0,
@@ -226,7 +232,11 @@ function SetListEditor() {
         <div className="max-w-4xl mx-auto glass-panel text-left w-full min-w-0 max-w-full">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4 sm:mb-6">
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-amber-50">{id ? 'Edit Set List' : 'Create Set List'}</h2>
-                <span className="text-xs text-amber-400/80">Save permanently or view/share instantly as a URL</span>
+                <span className="text-xs text-amber-400/80">
+                    {isEditor
+                        ? 'Save permanently or view/share instantly as a URL'
+                        : 'Build and share a set list instantly as a URL (no sign-in required)'}
+                </span>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 w-full min-w-0">
@@ -356,15 +366,17 @@ function SetListEditor() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-4 border-t border-amber-900/20 w-full flex-wrap sm:flex-nowrap">
-                    <button type="submit" className="btn-primary flex-1">
-                        {id ? 'Save Changes' : 'Save to Account'}
-                    </button>
+                    {isEditor && (
+                        <button type="submit" className="btn-primary flex-1">
+                            {id ? 'Save Changes' : 'Save to Account'}
+                        </button>
+                    )}
 
                     <button
                         type="button"
                         onClick={handleOpenAsUrl}
                         disabled={selectedSongs.length === 0}
-                        className="btn-secondary flex-1 flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        className={`${isEditor ? 'btn-secondary' : 'btn-primary'} flex-1 flex items-center justify-center gap-1.5 disabled:opacity-50`}
                         title="View and share this set list as a URL without saving to the database"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -373,7 +385,7 @@ function SetListEditor() {
                         View / Share as URL
                     </button>
 
-                    {id && (
+                    {isEditor && id && (
                         <button
                             type="button"
                             onClick={handleDelete}

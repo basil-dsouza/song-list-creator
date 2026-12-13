@@ -37,6 +37,14 @@ public class SetListRecord {
     @Field(name = "arranger_config_ids")
     private List<Long> arrangerConfigIds;
 
+    @Unindexed
+    @Field(name = "created_by")
+    private String createdBy;
+
+    @Unindexed
+    @Field(name = "modified_by")
+    private String modifiedBy;
+
     public SetList toDomain() {
         List<SetListEntry> songs = new ArrayList<>();
         if (songIds != null) {
@@ -62,6 +70,8 @@ public class SetListRecord {
                 .name(this.name)
                 .keyboardId(this.keyboardId)
                 .songs(songs)
+                .createdBy(this.createdBy)
+                .modifiedBy(this.modifiedBy)
                 .build();
     }
 
@@ -86,6 +96,8 @@ public class SetListRecord {
                 .songIds(ids)
                 .transpositions(trans)
                 .arrangerConfigIds(cfgIds)
+                .createdBy(setList.getCreatedBy())
+                .modifiedBy(setList.getModifiedBy())
                 .build();
     }
 }

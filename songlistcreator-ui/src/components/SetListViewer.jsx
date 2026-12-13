@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import ArrangerConfigSummary from './ArrangerConfigSummary'
+import { useAuth } from '../context/useAuth'
 import LyricsDisplay from './LyricsDisplay'
 
 function parseSongEntriesParam(songsParam) {
@@ -26,6 +27,7 @@ function SetListViewer() {
     const { id } = useParams()
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
+    const { isEditor } = useAuth()
 
     const [setList, setSetList] = useState(null)
     const [songs, setSongs] = useState([])
@@ -191,11 +193,10 @@ function SetListViewer() {
                         type="button"
                         onClick={() => setLyricsOnly(!lyricsOnly)}
                         aria-pressed={lyricsOnly}
-                        className={`px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors ${
-                            lyricsOnly
+                        className={`px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors ${lyricsOnly
                                 ? 'bg-amber-500/25 text-amber-200 border-amber-400/50'
                                 : 'bg-white/5 text-gray-300 border-amber-900/30 hover:bg-white/10'
-                        }`}
+                            }`}
                         title="Hide chords and arranger settings for singers"
                     >
                         Lyrics Only
@@ -215,18 +216,22 @@ function SetListViewer() {
                                 {copied ? 'Copied!' : 'Copy Link'}
                             </button>
 
-                            <button
-                                onClick={handleSavePermanent}
-                                disabled={saving || songs.length === 0}
-                                className="px-3 py-1.5 sm:px-4 sm:py-2 bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30 rounded-lg text-xs sm:text-sm font-medium transition-colors disabled:opacity-50"
-                                title="Save this set list permanently to your account"
-                            >
-                                {saving ? 'Saving...' : saveSuccess || 'Save to Account'}
-                            </button>
+                            {isEditor && (
+                                <button
+                                    onClick={handleSavePermanent}
+                                    disabled={saving || songs.length === 0}
+                                    className="px-3 py-1.5 sm:px-4 sm:py-2 bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30 rounded-lg text-xs sm:text-sm font-medium transition-colors disabled:opacity-50"
+                                    title="Save this set list permanently to your account"
+                                >
+                                    {saving ? 'Saving...' : saveSuccess || 'Save to Account'}
+                                </button>
+                            )}
                         </>
                     )}
 
-                    <Link to={editUrl} className="btn-secondary text-xs sm:text-sm">Edit List</Link>
+                    {(isStateless || isEditor) && (
+                        <Link to={editUrl} className="btn-secondary text-xs sm:text-sm">Edit List</Link>
+                    )}
                     <Link to="/setlists" className="text-gray-400 hover:text-amber-400 transition-colors text-xs sm:text-sm py-2 px-1">Set Lists</Link>
                 </div>
             </div>
@@ -273,7 +278,9 @@ function SetListViewer() {
                 {songs.length === 0 && (
                     <div className="text-center py-16 sm:py-20 text-gray-500 glass-panel">
                         <p className="text-lg sm:text-xl mb-4">This set list is empty.</p>
-                        <Link to={editUrl} className="btn-primary">Add Songs</Link>
+                        {(isStateless || isEditor) && (
+                            <Link to={editUrl} className="btn-primary">Add Songs</Link>
+                        )}
                     </div>
                 )}
             </div>

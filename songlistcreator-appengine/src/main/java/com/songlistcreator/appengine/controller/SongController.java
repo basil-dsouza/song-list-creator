@@ -12,6 +12,7 @@ import com.songlistcreator.core.application.song.format.ChordProConverter;
 import com.songlistcreator.core.application.song.tags.SongTagsProvider;
 import com.songlistcreator.core.application.song.tags.TagSummaryDTO;
 
+import com.songlistcreator.appengine.security.CurrentUserHelper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,12 +39,12 @@ public class SongController {
 
     @PostMapping
     public Song createSong(@RequestBody Song song) {
-        return songCreator.createSong(song, DEFAULT_USER_ID);
+        return songCreator.createSong(song, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Song> updateSong(@PathVariable Long id, @RequestBody Song song) {
-        return songUpdater.updateSong(id, song, DEFAULT_USER_ID)
+        return songUpdater.updateSong(id, song, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

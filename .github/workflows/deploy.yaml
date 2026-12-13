@@ -38,7 +38,7 @@ jobs:
           npm run build
 
       - name: Build Backend
-        run: mvn package -DskipTests
+        run: mvn install -DskipTests
 
       # Configure Workload Identity Federation via a credentials file.
       # OR use Service Account Key JSON stored in Secrets
@@ -46,6 +46,25 @@ jobs:
         uses: 'google-github-actions/auth@v2'
         with:
           credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Configure App Engine Environment Variables
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          APP_AUTH_JWT_SECRET: ${{ secrets.APP_AUTH_JWT_SECRET }}
+          APP_ADMIN_EMAILS: ${{ secrets.APP_ADMIN_EMAILS }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          app_yaml_path = "songlistcreator-appengine/src/main/appengine/app.yaml"
+          with open(app_yaml_path, "r", encoding="utf-8") as f:
+              content = f.read().rstrip() + "\n"
+          content += "\nenv_variables:\n"
+          for key in ("GOOGLE_CLIENT_ID", "APP_AUTH_JWT_SECRET", "APP_ADMIN_EMAILS"):
+              val = os.environ.get(key, "")
+              content += f"  {key}: {json.dumps(val)}\n"
+          with open(app_yaml_path, "w", encoding="utf-8") as f:
+              f.write(content)
+          EOF
 
       - name: 'Deploy to App Engine'
         # Using Maven plugin is often more reliable for Spring Boot apps as it handles the JAR packaging correctly

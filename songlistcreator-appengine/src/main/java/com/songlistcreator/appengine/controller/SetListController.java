@@ -12,6 +12,7 @@ import com.songlistcreator.core.application.setlist.remove_song.SetListSongRemov
 import com.songlistcreator.core.application.setlist.get_songs.SetListSongsProvider;
 import com.songlistcreator.core.application.setlist.get_songs.SetListSongDTO;
 
+import com.songlistcreator.appengine.security.CurrentUserHelper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +37,7 @@ public class SetListController {
 
     @PostMapping
     public SetList createSetList(@RequestBody SetList setList) {
-        return setListCreator.createSetList(setList, DEFAULT_USER_ID);
+        return setListCreator.createSetList(setList, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail());
     }
 
     @GetMapping("/{id}")
@@ -59,7 +60,7 @@ public class SetListController {
 
     @PutMapping("/{id}")
     public ResponseEntity<SetList> updateSetList(@PathVariable Long id, @RequestBody SetList setList) {
-        return setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID)
+        return setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -95,7 +96,7 @@ public class SetListController {
                                     e.setTransposition(entry.getTransposition());
                                     e.setArrangerConfigId(entry.getArrangerConfigId());
                                 });
-                        setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID);
+                        setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail());
                     }
                     return ResponseEntity.ok(setList);
                 })

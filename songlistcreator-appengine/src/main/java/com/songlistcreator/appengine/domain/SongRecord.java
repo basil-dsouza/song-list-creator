@@ -51,6 +51,14 @@ public class SongRecord {
     private Date created;
     private Date modified;
 
+    @Unindexed
+    @Field(name = "created_by")
+    private String createdBy;
+
+    @Unindexed
+    @Field(name = "modified_by")
+    private String modifiedBy;
+
     // Mapper method
     public Song toDomain() {
         return Song.builder()
@@ -68,6 +76,8 @@ public class SongRecord {
                 .tags(this.tags)
                 .created(this.created)
                 .modified(this.modified)
+                .createdBy(this.createdBy)
+                .modifiedBy(this.modifiedBy)
                 .build();
     }
 
@@ -87,6 +97,8 @@ public class SongRecord {
                 .tags(song.getTags())
                 .created(song.getCreated())
                 .modified(song.getModified())
+                .createdBy(song.getCreatedBy())
+                .modifiedBy(song.getModifiedBy())
                 .build();
     }
 }

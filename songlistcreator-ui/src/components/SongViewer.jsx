@@ -1,38 +1,132 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import AddToSetListModal from './AddToSetListModal'
+import ArrangerConfigSummary from './ArrangerConfigSummary'
+import SongArrangerConfigModal from './SongArrangerConfigModal'
+import LyricsDisplay from './LyricsDisplay'
+
+const SELECTED_KEYBOARD_STORAGE_KEY = 'slc_selected_keyboard'
 
 function SongViewer() {
     const { id } = useParams()
     const navigate = useNavigate()
     const [song, setSong] = useState(null)
     const [transpose, setTranspose] = useState(0)
-    const [transposedLyrics, setTransposedLyrics] = useState('')
     const [showAddModal, setShowAddModal] = useState(false)
     const [loading, setLoading] = useState(true)
 
-    useEffect(() => {
-        fetchSong(0)
+    // Arranger configs & device-remembered keyboard selection
+    const [keyboards, setKeyboards] = useState([])
+    const [configs, setConfigs] = useState([])
+    const [selectedKeyboard, setSelectedKeyboard] = useState(() => {
+        try {
+            return localStorage.getItem(SELECTED_KEYBOARD_STORAGE_KEY) || ''
+        } catch {
+            return ''
+        }
+    })
+    const [configModalState, setConfigModalState] = useState(null) // { existingDto: ... }
+
+    const loadSongAndConfigs = useCallback(async (semitones) => {
+        try {
+            const [songRes, kbRes, cfgRes] = await Promise.all([
+                axios.get(`/api/songs/${id}/transpose?semitones=${semitones}`),
+                axios.get('/api/keyboards'),
+                axios.get(`/api/songs/${id}/arranger-configs`)
+            ])
+            setSong(songRes.data)
+            setKeyboards(kbRes.data)
+            setConfigs(cfgRes.data)
+            setSelectedKeyboard(prev => {
+                if (prev === 'none') return 'none'
+                if (prev && kbRes.data.some(k => String(k.keyboard.id) === String(prev))) {
+                    return String(prev)
+                }
+                if (kbRes.data.length > 0) {
+                    const firstId = String(kbRes.data[0].keyboard.id)
+                    try { localStorage.setItem(SELECTED_KEYBOARD_STORAGE_KEY, firstId) } catch { /* ignore */ }
+                    return firstId
+                }
+                return ''
+            })
+        } catch (err) {
+            console.error(err)
+        } finally {
+            setLoading(false)
+        }
     }, [id])
 
-    const fetchSong = async (semitones) => {
+    useEffect(() => {
+        let cancelled = false
+        Promise.all([
+            axios.get(`/api/songs/${id}/transpose?semitones=0`),
+            axios.get('/api/keyboards'),
+            axios.get(`/api/songs/${id}/arranger-configs`)
+        ])
+            .then(([songRes, kbRes, cfgRes]) => {
+                if (cancelled) return
+                setSong(songRes.data)
+                setKeyboards(kbRes.data)
+                setConfigs(cfgRes.data)
+                setSelectedKeyboard(prev => {
+                    if (prev === 'none') return 'none'
+                    if (prev && kbRes.data.some(k => String(k.keyboard.id) === String(prev))) {
+                        return String(prev)
+                    }
+                    if (kbRes.data.length > 0) {
+                        const firstId = String(kbRes.data[0].keyboard.id)
+                        try { localStorage.setItem(SELECTED_KEYBOARD_STORAGE_KEY, firstId) } catch { /* ignore */ }
+                        return firstId
+                    }
+                    return ''
+                })
+            })
+            .catch(err => console.error(err))
+            .finally(() => {
+                if (!cancelled) setLoading(false)
+            })
+        return () => { cancelled = true }
+    }, [id])
+
+    const handleTranspose = async (delta) => {
+        const newSteps = transpose + delta
+        setTranspose(newSteps)
         try {
-            // If we already have the song metadata, we might just want to fetch the lyrics transposition?
-            // GET /api/songs/{id}/transpose?semitones=X returns the whole song object copy.
-            const res = await axios.get(`/api/songs/${id}/transpose?semitones=${semitones}`)
+            const res = await axios.get(`/api/songs/${id}/transpose?semitones=${newSteps}`)
             setSong(res.data)
-            setTransposedLyrics(res.data.lyrics)
-            setLoading(false)
         } catch (err) {
             console.error(err)
         }
     }
 
-    const handleTranspose = (delta) => {
-        const newSteps = transpose + delta
-        setTranspose(newSteps)
-        fetchSong(newSteps)
+    const handleKeyboardSelect = (value) => {
+        setSelectedKeyboard(value)
+        try {
+            localStorage.setItem(SELECTED_KEYBOARD_STORAGE_KEY, value)
+        } catch {
+            // ignore storage quota errors
+        }
+    }
+
+    const refreshConfigs = async () => {
+        try {
+            const res = await axios.get(`/api/songs/${id}/arranger-configs`)
+            setConfigs(res.data)
+        } catch (err) {
+            console.error('Failed to refresh arranger configs:', err)
+        }
+    }
+
+    const handleDeleteConfig = async (dto) => {
+        const label = dto.config?.label || dto.style?.name || 'this configuration'
+        if (!window.confirm(`Remove arranger config "${label}" from this song?`)) return
+        try {
+            await axios.delete(`/api/songs/${id}/arranger-configs/${dto.config.id}`)
+            await refreshConfigs()
+        } catch (err) {
+            console.error('Failed to delete arranger config:', err)
+        }
     }
 
     const handleDelete = async () => {
@@ -48,39 +142,13 @@ function SongViewer() {
         }
     }
 
-    // Render ChordPro-like display: Chords above text
-    // Since our Format is [Chord]Text, we need to parse it for display?
-    // Or just display as is?
-    // "Display songs with or without chords" -> Requirement.
-
-    // Simple renderer: Replace [Chord] with <span class="chord">Chord</span>
-    const renderLyrics = (text) => {
-        if (!text) return '';
-        // We will preserve newlines
-        return text.split('\n').map((line, i) => (
-            <div key={i} className="min-h-[1.5em] mb-1 leading-8 relative whitespace-pre-wrap">
-                {parseLine(line)}
-            </div>
-        ))
-    }
-
-    const parseLine = (line) => {
-        // Regex to find [Chord]
-        const parts = line.split(/(\[.*?\])/g);
-        return parts.map((part, index) => {
-            if (part.startsWith('[') && part.endsWith(']')) {
-                const chord = part.slice(1, -1);
-                return (
-                    <span key={index} className="inline-block relative w-0 overflow-visible -top-4 font-bold text-amber-400 select-none text-sm">
-                        {chord}
-                    </span>
-                )
-            }
-            return <span key={index}>{part}</span>
-        });
-    }
-
     if (loading || !song) return <div className="text-center py-10 text-amber-200/60">Loading...</div>
+
+    const visibleConfigs = selectedKeyboard === 'none'
+        ? []
+        : selectedKeyboard
+            ? configs.filter(c => String(c.config?.keyboardId) === String(selectedKeyboard))
+            : configs
 
     return (
         <div className="max-w-4xl mx-auto text-left relative px-1 sm:px-0">
@@ -113,6 +181,74 @@ function SongViewer() {
                 </div>
             </div>
 
+            {/* Arranger Configs Panel */}
+            <div className="glass-panel mb-6 !p-3 sm:!p-4 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Arranger</span>
+                        <select
+                            value={selectedKeyboard}
+                            onChange={(e) => handleKeyboardSelect(e.target.value)}
+                            className="input-field text-xs sm:text-sm !py-1.5 !px-2.5 w-auto min-w-[180px]"
+                            aria-label="Select arranger keyboard"
+                        >
+                            {keyboards.map(({ keyboard }) => (
+                                <option key={keyboard.id} value={keyboard.id}>
+                                    {keyboard.manufacturer ? `${keyboard.manufacturer} ` : ''}{keyboard.model}
+                                </option>
+                            ))}
+                            <option value="none">No Keyboard (Hide)</option>
+                        </select>
+                    </div>
+
+                    {keyboards.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setConfigModalState({ existingDto: null })}
+                            className="btn-secondary text-xs !py-1.5 !px-3 self-start sm:self-auto"
+                        >
+                            + Add Config
+                        </button>
+                    )}
+                </div>
+
+                {selectedKeyboard !== 'none' && (
+                    visibleConfigs.length === 0 ? (
+                        <p className="text-xs text-gray-500 italic">
+                            {keyboards.length === 0
+                                ? 'No arranger keyboards in catalog yet.'
+                                : 'No arranger config assigned for this keyboard yet.'}
+                        </p>
+                    ) : (
+                        <div className="space-y-2">
+                            {visibleConfigs.map(dto => (
+                                <div key={dto.config.id} className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                                    <div className="flex-1 min-w-0">
+                                        <ArrangerConfigSummary dto={dto} />
+                                    </div>
+                                    <div className="flex gap-1.5 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => setConfigModalState({ existingDto: dto })}
+                                            className="btn-secondary text-xs !py-1 !px-2.5"
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDeleteConfig(dto)}
+                                            className="px-2.5 py-1 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )
+                )}
+            </div>
+
             {/* Transposition controls */}
             <div className="glass-panel mb-6 flex gap-4 items-center justify-center !p-3 sm:!p-4">
                 <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transpose</span>
@@ -123,10 +259,24 @@ function SongViewer() {
 
             {/* Lyrics with staff-line background */}
             <div className="glass-panel font-mono text-base sm:text-lg whitespace-pre-wrap p-4 sm:p-8 bg-navy-950/60 staff-lines">
-                {renderLyrics(song.lyrics)}
+                <LyricsDisplay lyrics={song.lyrics} lyricsOnly={false} />
             </div>
 
             {showAddModal && <AddToSetListModal songId={song.id} onClose={() => setShowAddModal(false)} />}
+
+            {configModalState && (
+                <SongArrangerConfigModal
+                    song={song}
+                    keyboards={keyboards}
+                    initialKeyboardId={selectedKeyboard}
+                    existingConfigDto={configModalState.existingDto}
+                    onClose={() => setConfigModalState(null)}
+                    onSaved={() => {
+                        setConfigModalState(null)
+                        loadSongAndConfigs(transpose)
+                    }}
+                />
+            )}
         </div>
     )
 }

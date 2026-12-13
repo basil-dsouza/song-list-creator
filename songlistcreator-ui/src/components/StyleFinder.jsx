@@ -5,17 +5,19 @@ function StyleFinder({
     loading = false,
     onToggleFavorite,
     onSelectStyle,
-    selectedStyleId
+    selectedStyleId,
+    initialTimeSig = '',
+    initialTargetBpm = ''
 }) {
     const [searchQuery, setSearchQuery] = useState('')
     const [genreFilter, setGenreFilter] = useState('')
     const [subGenreFilter, setSubGenreFilter] = useState('')
     const [bankFilter, setBankFilter] = useState('')
-    const [timeSigFilter, setTimeSigFilter] = useState('')
+    const [timeSigFilter, setTimeSigFilter] = useState(initialTimeSig || '')
     const [feelFilter, setFeelFilter] = useState('')
     const [classFilter, setClassFilter] = useState('')
     const [tagFilter, setTagFilter] = useState('')
-    const [targetBpm, setTargetBpm] = useState('')
+    const [targetBpm, setTargetBpm] = useState(initialTargetBpm || '')
     const [favoritesOnly, setFavoritesOnly] = useState(false)
     const [expandedOtsIds, setExpandedOtsIds] = useState({})
 

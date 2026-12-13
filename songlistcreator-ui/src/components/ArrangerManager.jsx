@@ -182,7 +182,18 @@ function ArrangerManager() {
 
     const handleDeleteKeyboard = async () => {
         if (!selectedKeyboard) return
-        const msg = `Delete "${selectedKeyboard.model}" and all ${styles.length} styles and ${voices.length} voices on it?`
+        let songConfigCount = selectedSummary?.songConfigCount ?? 0
+        try {
+            const usageRes = await axios.get(`/api/admin/keyboards/${selectedKeyboard.id}/usage`)
+            songConfigCount = usageRes.data.songConfigCount ?? songConfigCount
+        } catch {
+            // fallback to summary count
+        }
+
+        const cascadeNote = songConfigCount > 0
+            ? `\n\nWARNING: ${songConfigCount} song arranger config(s) referencing this keyboard will also be cascade-deleted (the songs themselves will NOT be deleted).`
+            : ''
+        const msg = `Delete "${selectedKeyboard.model}" and all ${styles.length} styles and ${voices.length} voices on it?${cascadeNote}`
         if (!window.confirm(msg)) return
         try {
             await axios.delete(`/api/admin/keyboards/${selectedKeyboard.id}`)

@@ -4,31 +4,37 @@ import { Link } from 'react-router-dom'
 
 function AddToSetListModal({ songId, onClose }) {
     const [setLists, setSetLists] = useState([])
+    const [configs, setConfigs] = useState([])
+    const [selectedConfigId, setSelectedConfigId] = useState('') // '' = Auto, '-1' = None, '<id>' = explicit
     const [loading, setLoading] = useState(true)
     const [addingTo, setAddingTo] = useState(null)
     const [message, setMessage] = useState(null)
 
     useEffect(() => {
-        fetchSetLists()
-    }, [])
-
-    const fetchSetLists = async () => {
-        try {
-            const res = await axios.get('/api/setlists')
-            setSetLists(res.data)
-        } catch (error) {
-            console.error(error)
-        } finally {
-            setLoading(false)
-        }
-    }
+        let cancelled = false
+        Promise.all([
+            axios.get('/api/setlists'),
+            axios.get(`/api/songs/${songId}/arranger-configs`)
+        ])
+            .then(([slRes, cfgRes]) => {
+                if (cancelled) return
+                setSetLists(slRes.data)
+                setConfigs(cfgRes.data)
+            })
+            .catch(error => console.error(error))
+            .finally(() => {
+                if (!cancelled) setLoading(false)
+            })
+        return () => { cancelled = true }
+    }, [songId])
 
     const handleAdd = async (setListId, setListName) => {
         setAddingTo(setListId)
         setMessage(null)
         try {
             console.log(`[AddToSetListModal] Adding song ${songId} to setlist ${setListId}`)
-            await axios.post(`/api/setlists/${setListId}/songs/${songId}`)
+            const query = selectedConfigId !== '' ? `?arrangerConfigId=${selectedConfigId}` : ''
+            await axios.post(`/api/setlists/${setListId}/songs/${songId}${query}`)
             console.log(`[AddToSetListModal] Added song ${songId} to setlist ${setListId}`)
             setMessage({ type: 'success', text: `Added to ${setListName}!` })
             setTimeout(() => {
@@ -43,7 +49,7 @@ function AddToSetListModal({ songId, onClose }) {
 
     return (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div className="bg-navy-900 border border-amber-900/30 rounded-t-2xl sm:rounded-xl shadow-2xl max-w-md w-full p-5 sm:p-6 relative max-h-[85vh] sm:max-h-auto">
+            <div className="bg-navy-900 border border-amber-900/30 rounded-t-2xl sm:rounded-xl shadow-2xl max-w-md w-full p-5 sm:p-6 relative max-h-[85vh] sm:max-h-auto text-left">
                 <button
                     onClick={onClose}
                     className="absolute top-4 right-4 text-gray-400 hover:text-amber-400 transition-colors"
@@ -56,6 +62,25 @@ function AddToSetListModal({ songId, onClose }) {
                 {message && (
                     <div className={`mb-4 p-3 rounded-lg text-sm ${message.type === 'success' ? 'bg-green-500/15 text-green-200 border border-green-500/20' : 'bg-red-500/15 text-red-200 border border-red-500/20'}`}>
                         {message.text}
+                    </div>
+                )}
+
+                {configs.length > 0 && (
+                    <div className="mb-4">
+                        <label className="block text-xs text-amber-200/70 mb-1">Arranger Config for Set List</label>
+                        <select
+                            value={selectedConfigId}
+                            onChange={(e) => setSelectedConfigId(e.target.value)}
+                            className="input-field text-xs sm:text-sm !py-2"
+                        >
+                            <option value="">Auto (Use Set List Keyboard Default)</option>
+                            {configs.map(dto => (
+                                <option key={dto.config.id} value={dto.config.id}>
+                                    {dto.keyboardModel}: {dto.config.label || dto.style?.name || 'Custom Config'}
+                                </option>
+                            ))}
+                            <option value="-1">None (Hide Arranger Config)</option>
+                        </select>
                     </div>
                 )}
 
@@ -76,7 +101,7 @@ function AddToSetListModal({ songId, onClose }) {
                                 className="w-full text-left p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-amber-900/10 transition-colors flex justify-between items-center group"
                             >
                                 <span className="font-medium group-hover:text-amber-400 transition-colors">{list.name}</span>
-                                <span className="text-xs text-gray-500">{list.songIds?.length || 0} songs</span>
+                                <span className="text-xs text-gray-500">{list.songs?.length ?? list.songIds?.length ?? 0} songs</span>
                             </button>
                         ))}
                     </div>

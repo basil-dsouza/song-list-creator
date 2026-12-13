@@ -1,15 +1,17 @@
 package com.songlistcreator.appengine.domain;
 
 import com.google.cloud.spring.data.datastore.core.mapping.Entity;
+import com.google.cloud.spring.data.datastore.core.mapping.Field;
+import com.google.cloud.spring.data.datastore.core.mapping.Unindexed;
 import com.songlistcreator.core.domain.setlist.SetList;
 import com.songlistcreator.core.domain.setlist.SetListEntry;
-import java.util.ArrayList;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity(name = "setlists")
@@ -23,8 +25,17 @@ public class SetListRecord {
     private Long id;
     private String userId;
     private String name;
+
+    @Unindexed
+    @Field(name = "keyboard_id")
+    private Long keyboardId;
+
     private List<Long> songIds;
     private List<Integer> transpositions;
+
+    @Unindexed
+    @Field(name = "arranger_config_ids")
+    private List<Long> arrangerConfigIds;
 
     public SetList toDomain() {
         List<SetListEntry> songs = new ArrayList<>();
@@ -34,7 +45,14 @@ public class SetListRecord {
                 if (transpositions != null && i < transpositions.size()) {
                     transposition = transpositions.get(i);
                 }
-                songs.add(new SetListEntry(songIds.get(i), transposition));
+                Long arrangerConfigId = null;
+                if (arrangerConfigIds != null && i < arrangerConfigIds.size()) {
+                    Long stored = arrangerConfigIds.get(i);
+                    if (stored != null && stored != 0L) {
+                        arrangerConfigId = stored;
+                    }
+                }
+                songs.add(new SetListEntry(songIds.get(i), transposition, arrangerConfigId));
             }
         }
 
@@ -42,6 +60,7 @@ public class SetListRecord {
                 .id(this.id)
                 .userId(this.userId)
                 .name(this.name)
+                .keyboardId(this.keyboardId)
                 .songs(songs)
                 .build();
     }
@@ -49,11 +68,13 @@ public class SetListRecord {
     public static SetListRecord fromDomain(SetList setList) {
         List<Long> ids = new ArrayList<>();
         List<Integer> trans = new ArrayList<>();
+        List<Long> cfgIds = new ArrayList<>();
 
         if (setList.getSongs() != null) {
             for (SetListEntry entry : setList.getSongs()) {
                 ids.add(entry.getSongId());
                 trans.add(entry.getTransposition());
+                cfgIds.add(entry.getArrangerConfigId() == null ? 0L : entry.getArrangerConfigId());
             }
         }
 
@@ -61,8 +82,10 @@ public class SetListRecord {
                 .id(setList.getId())
                 .userId(setList.getUserId())
                 .name(setList.getName())
+                .keyboardId(setList.getKeyboardId())
                 .songIds(ids)
                 .transpositions(trans)
+                .arrangerConfigIds(cfgIds)
                 .build();
     }
 }

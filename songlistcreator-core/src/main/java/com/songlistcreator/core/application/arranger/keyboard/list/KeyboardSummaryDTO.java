@@ -14,4 +14,5 @@ public class KeyboardSummaryDTO {
     private Keyboard keyboard;
     private int styleCount;
     private int voiceCount;
+    private long songConfigCount;
 }

@@ -16,6 +16,7 @@ public class SetListUpdater {
                 .filter(sl -> sl.getUserId().equals(userId))
                 .map(existing -> {
                     existing.setName(updated.getName());
+                    existing.setKeyboardId(updated.getKeyboardId());
                     if (updated.getSongs() != null) {
                         existing.setSongs(updated.getSongs());
                     }

@@ -12,4 +12,9 @@ import lombok.NoArgsConstructor;
 public class SetListEntry {
     private Long songId;
     private int transposition; // Semitones offset (e.g., +2, -1)
+    private Long arrangerConfigId; // null = Auto, -1L = None, >0 = explicit config ID
+
+    public SetListEntry(Long songId, int transposition) {
+        this(songId, transposition, null);
+    }
 }

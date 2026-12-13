@@ -65,8 +65,11 @@ public class SetListController {
     }
 
     @PostMapping("/{id}/songs/{songId}")
-    public ResponseEntity<SetList> addSong(@PathVariable Long id, @PathVariable Long songId) {
-        return setListSongAdder.addSongToSetList(id, songId, DEFAULT_USER_ID)
+    public ResponseEntity<SetList> addSong(
+            @PathVariable Long id,
+            @PathVariable Long songId,
+            @RequestParam(required = false) Long arrangerConfigId) {
+        return setListSongAdder.addSongToSetList(id, songId, arrangerConfigId, DEFAULT_USER_ID)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -88,7 +91,10 @@ public class SetListController {
                         setList.getSongs().stream()
                                 .filter(e -> e.getSongId().equals(songId))
                                 .findFirst()
-                                .ifPresent(e -> e.setTransposition(entry.getTransposition()));
+                                .ifPresent(e -> {
+                                    e.setTransposition(entry.getTransposition());
+                                    e.setArrangerConfigId(entry.getArrangerConfigId());
+                                });
                         setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID);
                     }
                     return ResponseEntity.ok(setList);

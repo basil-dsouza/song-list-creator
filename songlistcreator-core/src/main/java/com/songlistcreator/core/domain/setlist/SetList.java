@@ -14,5 +14,6 @@ public class SetList {
     private Long id;
     private String userId; // Owner
     private String name;
+    private Long keyboardId; // Optional default keyboard for arranger configs
     private List<SetListEntry> songs;
 }

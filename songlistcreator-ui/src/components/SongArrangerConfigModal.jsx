@@ -1,0 +1,389 @@
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+import StyleFinder from './StyleFinder'
+import VoiceFinder from './VoiceFinder'
+
+function parseNumericBpm(tempoStr) {
+    if (!tempoStr) return ''
+    const match = String(tempoStr).match(/\d+/)
+    return match ? match[0] : ''
+}
+
+function SongArrangerConfigModal({
+    song,
+    keyboards = [],
+    initialKeyboardId = '',
+    existingConfigDto = null,
+    onClose,
+    onSaved
+}) {
+    const existingCfg = existingConfigDto?.config
+
+    const defaultKbId = existingCfg?.keyboardId
+        ? String(existingCfg.keyboardId)
+        : (initialKeyboardId && initialKeyboardId !== 'none'
+            ? String(initialKeyboardId)
+            : (keyboards[0]?.keyboard?.id ? String(keyboards[0].keyboard.id) : ''))
+
+    const [keyboardId, setKeyboardId] = useState(defaultKbId)
+    const [label, setLabel] = useState(existingCfg?.label || '')
+    const [isDefault, setIsDefault] = useState(existingCfg ? Boolean(existingCfg.default) : true)
+    const [selectedStyle, setSelectedStyle] = useState(existingConfigDto?.style || null)
+    const [otsSlot, setOtsSlot] = useState(existingCfg?.otsSlot ? String(existingCfg.otsSlot) : '')
+    const [voices, setVoices] = useState(
+        (existingConfigDto?.voices || []).map(v => ({
+            part: v.part || 'R1',
+            voiceId: v.voiceId || null,
+            voiceName: v.voiceName || ''
+        }))
+    )
+    const [tempo, setTempo] = useState(existingCfg?.tempo || '')
+    const [registration, setRegistration] = useState(existingCfg?.registration || '')
+    const [notes, setNotes] = useState(existingCfg?.notes || '')
+
+    const [kbStyles, setKbStyles] = useState([])
+    const [kbVoices, setKbVoices] = useState([])
+    const [loadingCatalog, setLoadingCatalog] = useState(false)
+    const [showStylePicker, setShowStylePicker] = useState(false)
+    const [showVoicePicker, setShowVoicePicker] = useState(false)
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        if (!keyboardId) return
+        let cancelled = false
+        Promise.all([
+            axios.get(`/api/keyboards/${keyboardId}/styles`),
+            axios.get(`/api/keyboards/${keyboardId}/voices`)
+        ])
+            .then(([stylesRes, voicesRes]) => {
+                if (cancelled) return
+                setKbStyles(stylesRes.data)
+                setKbVoices(voicesRes.data)
+            })
+            .catch(err => console.error('Failed to load keyboard catalog for config modal:', err))
+            .finally(() => {
+                if (!cancelled) setLoadingCatalog(false)
+            })
+        return () => { cancelled = true }
+    }, [keyboardId])
+
+    const handleKeyboardChange = (nextKbId) => {
+        setKeyboardId(nextKbId)
+        setSelectedStyle(null)
+        setOtsSlot('')
+        setVoices([])
+        setShowStylePicker(false)
+        setShowVoicePicker(false)
+        if (nextKbId) {
+            setLoadingCatalog(true)
+        }
+    }
+
+    const handleSelectStyle = (style) => {
+        setSelectedStyle(style)
+        setShowStylePicker(false)
+    }
+
+    const handleSelectVoiceFromFinder = (voice) => {
+        setVoices(prev => [...prev, {
+            part: prev.length === 0 ? 'R1' : 'R2',
+            voiceId: voice.id,
+            voiceName: voice.name
+        }])
+        setShowVoicePicker(false)
+    }
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        if (!keyboardId) {
+            setError('Please select a keyboard.')
+            return
+        }
+        setSaving(true)
+        setError(null)
+        const payload = {
+            keyboardId: Number(keyboardId),
+            label: label.trim() || null,
+            default: isDefault,
+            keyboardStyleId: selectedStyle ? selectedStyle.id : null,
+            otsSlot: otsSlot ? Number(otsSlot) : null,
+            voices: voices
+                .filter(v => v.voiceName && v.voiceName.trim())
+                .map(v => ({
+                    part: v.part?.trim() || null,
+                    voiceId: v.voiceId || null,
+                    voiceName: v.voiceName.trim()
+                })),
+            tempo: tempo.trim() || null,
+            registration: registration.trim() || null,
+            notes: notes.trim() || null
+        }
+
+        try {
+            if (existingCfg?.id) {
+                await axios.put(`/api/songs/${song.id}/arranger-configs/${existingCfg.id}`, payload)
+            } else {
+                await axios.post(`/api/songs/${song.id}/arranger-configs`, payload)
+            }
+            onSaved()
+        } catch (err) {
+            console.error('Failed to save arranger config:', err)
+            setError(err.response?.data?.error || 'Failed to save arranger configuration.')
+        } finally {
+            setSaving(false)
+        }
+    }
+
+    const initialBpm = parseNumericBpm(song?.tempo)
+
+    return (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+            <div className="bg-navy-900 border border-amber-900/30 rounded-xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto custom-scrollbar text-left space-y-5">
+                <div className="flex justify-between items-center border-b border-amber-900/20 pb-3">
+                    <div>
+                        <h3 className="text-xl font-heading font-bold text-amber-50">
+                            {existingCfg ? 'Edit Arranger Config' : 'Add Arranger Config'}
+                        </h3>
+                        <p className="text-xs text-gray-400 mt-0.5">{song?.title}</p>
+                    </div>
+                    <button type="button" onClick={onClose} className="text-gray-400 hover:text-amber-400 text-lg">✕</button>
+                </div>
+
+                {error && (
+                    <div className="p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 text-xs">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label className="block text-xs text-amber-200/70 mb-1">Keyboard *</label>
+                            <select
+                                required
+                                value={keyboardId}
+                                onChange={(e) => handleKeyboardChange(e.target.value)}
+                                className="input-field text-sm"
+                            >
+                                {keyboards.length === 0 && <option value="">No keyboards available</option>}
+                                {keyboards.map(({ keyboard }) => (
+                                    <option key={keyboard.id} value={keyboard.id}>
+                                        {keyboard.manufacturer ? `${keyboard.manufacturer} ` : ''}{keyboard.model}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs text-amber-200/70 mb-1">Config Label</label>
+                            <input
+                                value={label}
+                                onChange={(e) => setLabel(e.target.value)}
+                                className="input-field text-sm"
+                                placeholder="e.g. Full Band, Solo Piano"
+                            />
+                        </div>
+
+                        <div className="flex items-end pb-2">
+                            <label className="flex items-center gap-2 text-sm text-amber-100 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={isDefault}
+                                    onChange={(e) => setIsDefault(e.target.checked)}
+                                    className="rounded border-amber-500/40 bg-navy-950"
+                                />
+                                <span>Default for this keyboard</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    {/* Style Picker Section */}
+                    <div className="p-3.5 rounded-lg bg-white/5 border border-amber-900/20 space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span className="text-xs text-amber-200/70 block">Style</span>
+                                {selectedStyle ? (
+                                    <div className="text-sm text-amber-50 font-medium mt-0.5">
+                                        {selectedStyle.slotNumber != null ? `#${selectedStyle.slotNumber} · ` : ''}
+                                        {selectedStyle.name}
+                                        <span className="text-xs text-gray-400 ml-2">
+                                            ({selectedStyle.bankCategory}{selectedStyle.bankPage != null ? ` · Pg ${selectedStyle.bankPage}` : ''})
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <span className="text-xs text-gray-400 italic">No Style selected (Voice-only / Free play)</span>
+                                )}
+                            </div>
+                            <div className="flex gap-2">
+                                {selectedStyle && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedStyle(null)}
+                                        className="px-2.5 py-1.5 text-xs bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg"
+                                    >
+                                        Clear Style
+                                    </button>
+                                )}
+                                <button
+                                    type="button"
+                                    onClick={() => { setShowStylePicker(!showStylePicker); setShowVoicePicker(false) }}
+                                    className="btn-secondary text-xs !py-1.5"
+                                    disabled={!keyboardId}
+                                >
+                                    {showStylePicker ? 'Hide Style Finder' : (selectedStyle ? 'Change Style' : 'Find Style')}
+                                </button>
+                            </div>
+                        </div>
+
+                        {showStylePicker && (
+                            <div className="pt-2 border-t border-amber-900/20 max-h-[380px] overflow-y-auto custom-scrollbar pr-1">
+                                <StyleFinder
+                                    styles={kbStyles}
+                                    loading={loadingCatalog}
+                                    onSelectStyle={handleSelectStyle}
+                                    selectedStyleId={selectedStyle?.id}
+                                    initialTimeSig={song?.timeSignature || ''}
+                                    initialTargetBpm={initialBpm}
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    {/* OTS & Optional Fields */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label className="block text-xs text-amber-200/70 mb-1">Starting OTS Slot</label>
+                            <select
+                                value={otsSlot}
+                                onChange={(e) => setOtsSlot(e.target.value)}
+                                className="input-field text-sm"
+                            >
+                                <option value="">None</option>
+                                {[1, 2, 3, 4].map(slot => {
+                                    const entries = selectedStyle?.otsEntries?.filter(o => o.slot === slot) || []
+                                    const summary = entries.length > 0
+                                        ? ` — ${entries.map(o => o.voiceName).join(' + ')}`
+                                        : ''
+                                    return (
+                                        <option key={slot} value={slot}>
+                                            OTS {slot}{summary}
+                                        </option>
+                                    )
+                                })}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs text-amber-200/70 mb-1">Tempo Override</label>
+                            <input
+                                value={tempo}
+                                onChange={(e) => setTempo(e.target.value)}
+                                className="input-field text-sm"
+                                placeholder={song?.tempo ? `Song: ${song.tempo}` : 'e.g. 124'}
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs text-amber-200/70 mb-1">Registration / Bank</label>
+                            <input
+                                value={registration}
+                                onChange={(e) => setRegistration(e.target.value)}
+                                className="input-field text-sm"
+                                placeholder="e.g. Bank 3 / Reg 2"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Custom Voices */}
+                    <div className="p-3.5 rounded-lg bg-white/5 border border-amber-900/20 space-y-2.5">
+                        <div className="flex flex-wrap justify-between items-center gap-2">
+                            <span className="text-xs text-amber-200/70">Custom Voices (optional)</span>
+                            <div className="flex gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => { setShowVoicePicker(!showVoicePicker); setShowStylePicker(false) }}
+                                    className="btn-secondary text-xs !py-1 !px-2.5"
+                                    disabled={!keyboardId}
+                                >
+                                    {showVoicePicker ? 'Hide Voice Finder' : '+ Pick from Voice Finder'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setVoices([...voices, { part: 'R1', voiceId: null, voiceName: '' }])}
+                                    className="text-xs text-amber-400 hover:text-amber-300"
+                                >
+                                    + Add Custom Row
+                                </button>
+                            </div>
+                        </div>
+
+                        {voices.map((v, idx) => (
+                            <div key={idx} className="flex gap-2 items-center">
+                                <input
+                                    value={v.part}
+                                    onChange={(e) => {
+                                        const next = [...voices]
+                                        next[idx] = { ...next[idx], part: e.target.value }
+                                        setVoices(next)
+                                    }}
+                                    className="input-field text-xs w-24 !p-2"
+                                    placeholder="R1 / Solo"
+                                />
+                                <input
+                                    value={v.voiceName}
+                                    onChange={(e) => {
+                                        const next = [...voices]
+                                        next[idx] = { ...next[idx], voiceName: e.target.value, voiceId: null }
+                                        setVoices(next)
+                                    }}
+                                    className="input-field text-xs flex-1 !p-2"
+                                    placeholder="Voice Name"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setVoices(voices.filter((_, i) => i !== idx))}
+                                    className="text-red-400 hover:text-red-300 text-xs px-2"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                        ))}
+
+                        {showVoicePicker && (
+                            <div className="pt-2 border-t border-amber-900/20 max-h-[340px] overflow-y-auto custom-scrollbar pr-1">
+                                <VoiceFinder
+                                    voices={kbVoices}
+                                    loading={loadingCatalog}
+                                    onSelectVoice={handleSelectVoiceFromFinder}
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    <div>
+                        <label className="block text-xs text-amber-200/70 mb-1">Performance Notes</label>
+                        <textarea
+                            rows={2}
+                            value={notes}
+                            onChange={(e) => setNotes(e.target.value)}
+                            className="input-field text-sm"
+                            placeholder="e.g. Intro 2 -> Main B, Main D on Chorus, Split at F#3"
+                        />
+                    </div>
+
+                    <div className="flex justify-end gap-2 pt-3 border-t border-amber-900/20">
+                        <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-gray-400 hover:text-white">
+                            Cancel
+                        </button>
+                        <button type="submit" disabled={saving || !keyboardId} className="btn-primary text-sm disabled:opacity-50">
+                            {saving ? 'Saving...' : 'Save Config'}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    )
+}
+
+export default SongArrangerConfigModal

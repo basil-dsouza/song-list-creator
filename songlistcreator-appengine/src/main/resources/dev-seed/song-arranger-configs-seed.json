@@ -1,0 +1,91 @@
+[
+  {
+    "songTitle": "Shape of You",
+    "keyboardModel": "PSR-E583",
+    "label": "Full Band",
+    "defaultConfig": true,
+    "styleName": "8BeatModern",
+    "otsSlot": 1,
+    "voices": [
+      { "part": "R1", "voiceName": "Cool! Galaxy Electric Piano" },
+      { "part": "R2", "voiceName": "Warm Pad" }
+    ],
+    "tempo": "96",
+    "registration": "Bank 1 / Reg 1",
+    "notes": "Start on Main A with marimba-style riff; bring in Main C at chorus"
+  },
+  {
+    "songTitle": "Perfect",
+    "keyboardModel": "PSR-E583",
+    "label": "6/8 Worship Feel",
+    "defaultConfig": true,
+    "styleName": "6/8 Modern Ballad",
+    "otsSlot": 1,
+    "voices": [
+      { "part": "R1", "voiceName": "Live! Grand Piano" },
+      { "part": "R2", "voiceName": "Live! Strings" }
+    ],
+    "tempo": "63",
+    "registration": "Bank 1 / Reg 2",
+    "notes": "Piano solo intro; engage Sync Start on Main A at verse 1"
+  },
+  {
+    "songTitle": "Perfect",
+    "keyboardModel": "CVP-305",
+    "label": "Orch. Ballad",
+    "defaultConfig": true,
+    "styleName": "Orch. Pop Ballad",
+    "otsSlot": 1,
+    "voices": [
+      { "part": "R1", "voiceName": "Natural! Grand Piano" },
+      { "part": "R2", "voiceName": "Sweet! Strings" }
+    ],
+    "tempo": "64",
+    "registration": "Bank 2 / Reg 1",
+    "notes": "Use R2 Strings swell on bridge"
+  },
+  {
+    "songTitle": "Shallow",
+    "keyboardModel": "PSR-E583",
+    "label": "Acoustic Build",
+    "defaultConfig": true,
+    "styleName": "Piano Ballad",
+    "otsSlot": 2,
+    "voices": [
+      { "part": "R1", "voiceName": "Steel Guitar" },
+      { "part": "Solo", "voiceName": "Live! Grand Piano" }
+    ],
+    "tempo": "96",
+    "registration": "Bank 1 / Reg 3",
+    "notes": "Fingerpick verse on Steel Guitar; switch to Grand Piano + Main C for bridge"
+  },
+  {
+    "songTitle": "Memories",
+    "keyboardModel": "CVP-305",
+    "label": "Solo Piano",
+    "defaultConfig": true,
+    "styleName": "Piano Arpeggio",
+    "otsSlot": 1,
+    "voices": [
+      { "part": "R1", "voiceName": "Natural! Grand Piano" }
+    ],
+    "tempo": "91",
+    "registration": "Bank 2 / Reg 2",
+    "notes": "Free-play accompaniment; keep sustain light"
+  },
+  {
+    "songTitle": "Circles",
+    "keyboardModel": "PSR-E583",
+    "label": "Pop Groove",
+    "defaultConfig": true,
+    "styleName": "60s Guitar Pop",
+    "otsSlot": 2,
+    "voices": [
+      { "part": "R1", "voiceName": "Steel Guitar" },
+      { "part": "R2", "voiceName": "Cool! Organ" }
+    ],
+    "tempo": "120",
+    "registration": "Bank 1 / Reg 4",
+    "notes": "Keep Main B active through verses"
+  }
+]

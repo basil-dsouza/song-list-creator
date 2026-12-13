@@ -16,6 +16,10 @@ public class SetListSongAdder {
     private final SongProvider songProvider;
 
     public Optional<SetList> addSongToSetList(Long setListId, Long songId, String userId) {
+        return addSongToSetList(setListId, songId, null, userId);
+    }
+
+    public Optional<SetList> addSongToSetList(Long setListId, Long songId, Long arrangerConfigId, String userId) {
         return setListRepository.findById(setListId)
                 .filter(sl -> sl.getUserId().equals(userId))
                 .map(setList -> {
@@ -27,8 +31,9 @@ public class SetListSongAdder {
                                 .anyMatch(entry -> entry.getSongId().equals(songId));
 
                         if (!exists) {
-                            setList.getSongs().add(new SetListEntry(songId, 0));
-                            log.info("Added Song [SongID={}] to SetList [SetListID={}, User='{}']", songId, setListId, userId);
+                            setList.getSongs().add(new SetListEntry(songId, 0, arrangerConfigId));
+                            log.info("Added Song [SongID={}] to SetList [SetListID={}, User='{}', ArrangerConfigID={}]",
+                                    songId, setListId, userId, arrangerConfigId);
                         }
                     });
                     return setListRepository.save(setList);

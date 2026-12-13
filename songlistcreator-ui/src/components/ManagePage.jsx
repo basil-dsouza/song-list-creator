@@ -7,6 +7,8 @@ function ManagePage() {
     const [activeTab, setActiveTab] = useState('arrangers')
     const [seedingArrangers, setSeedingArrangers] = useState(false)
     const [seedResult, setSeedResult] = useState(null)
+    const [seedingSongConfigs, setSeedingSongConfigs] = useState(false)
+    const [songConfigSeedResult, setSongConfigSeedResult] = useState(null)
 
     const handleSeedArrangers = async () => {
         setSeedingArrangers(true)
@@ -25,6 +27,26 @@ function ManagePage() {
             })
         } finally {
             setSeedingArrangers(false)
+        }
+    }
+
+    const handleSeedSongConfigs = async () => {
+        setSeedingSongConfigs(true)
+        setSongConfigSeedResult(null)
+        try {
+            const res = await axios.post('/api/admin/dev/seed-song-arranger-configs')
+            setSongConfigSeedResult({
+                type: 'success',
+                text: `Created ${res.data.created} song arranger config(s) (skipped ${res.data.skipped}).`
+            })
+        } catch (err) {
+            console.error('Failed to seed song arranger configs:', err)
+            setSongConfigSeedResult({
+                type: 'error',
+                text: err.response?.data?.message || 'Failed to seed song arranger configs (requires local profile).'
+            })
+        } finally {
+            setSeedingSongConfigs(false)
         }
     }
 
@@ -83,6 +105,26 @@ function ManagePage() {
                             className="btn-primary text-sm disabled:opacity-50"
                         >
                             {seedingArrangers ? 'Seeding Arrangers...' : 'Seed Sample Arranger Catalog'}
+                        </button>
+                    </div>
+
+                    <div className="max-w-2xl mx-auto glass-panel space-y-3">
+                        <h3 className="text-lg font-heading font-bold text-amber-200">Seed Sample Song Arranger Configs</h3>
+                        <p className="text-xs text-gray-400">
+                            Links seeded songs to arranger styles &amp; voices from <code className="text-amber-300">dev-seed/song-arranger-configs-seed.json</code> (seed Songs and Arrangers first).
+                        </p>
+                        {songConfigSeedResult && (
+                            <div className={`p-3 rounded-lg text-xs ${songConfigSeedResult.type === 'success' ? 'bg-green-500/15 text-green-200 border border-green-500/30' : 'bg-red-500/15 text-red-200 border border-red-500/30'}`}>
+                                {songConfigSeedResult.text}
+                            </div>
+                        )}
+                        <button
+                            type="button"
+                            onClick={handleSeedSongConfigs}
+                            disabled={seedingSongConfigs}
+                            className="btn-primary text-sm disabled:opacity-50"
+                        >
+                            {seedingSongConfigs ? 'Seeding Song Configs...' : 'Seed Sample Song Arranger Configs'}
                         </button>
                     </div>
                     <DebugTools />

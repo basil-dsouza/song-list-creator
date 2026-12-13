@@ -1,6 +1,26 @@
 import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import ArrangerConfigSummary from './ArrangerConfigSummary'
+import LyricsDisplay from './LyricsDisplay'
+
+function parseSongEntriesParam(songsParam) {
+    if (!songsParam || !songsParam.trim()) return []
+    // Format: "101:0,102:2:5004,103:-1:none"
+    return songsParam.split(',').map(entry => {
+        const parts = entry.trim().split(':')
+        const songId = parts[0]
+        const transposition = parseInt(parts[1] || '0', 10) || 0
+        const cfgToken = parts[2]
+        let arrangerConfigId = null
+        if (cfgToken === 'none') {
+            arrangerConfigId = -1
+        } else if (cfgToken && /^\d+$/.test(cfgToken)) {
+            arrangerConfigId = parseInt(cfgToken, 10)
+        }
+        return { songId, transposition, arrangerConfigId }
+    }).filter(e => e.songId)
+}
 
 function SetListViewer() {
     const { id } = useParams()
@@ -13,88 +33,98 @@ function SetListViewer() {
     const [copied, setCopied] = useState(false)
     const [saving, setSaving] = useState(false)
     const [saveSuccess, setSaveSuccess] = useState(null)
+    const [lyricsOnly, setLyricsOnly] = useState(false)
 
     const isStateless = !id
 
     useEffect(() => {
-        if (id) {
-            fetchSavedSetListAndSongs()
-        } else {
-            fetchStatelessSetListAndSongs()
-        }
-    }, [id, searchParams])
+        let cancelled = false
 
-    const fetchSavedSetListAndSongs = async () => {
-        setLoading(true)
-        try {
-            const [setListRes, songsRes] = await Promise.all([
-                axios.get(`/api/setlists/${id}`),
-                axios.get(`/api/setlists/${id}/songs`)
-            ])
-            setSetList(setListRes.data)
-            setSongs(songsRes.data)
-        } catch (error) {
-            console.error('Error fetching setlist or songs:', error)
-        } finally {
-            setLoading(false)
-        }
-    }
-
-    const fetchStatelessSetListAndSongs = async () => {
-        setLoading(true)
-        const name = searchParams.get('name') || 'Quick Set List'
-        const songsParam = searchParams.get('songs') || ''
-
-        if (!songsParam.trim()) {
-            setSetList({ name, id: null })
-            setSongs([])
-            setLoading(false)
-            return
-        }
-
-        // songsParam format: "101:0,102:2,103:-1" or "101,102:2"
-        const songEntries = songsParam.split(',').map(entry => {
-            const [songIdStr, transStr] = entry.trim().split(':')
-            return {
-                songId: songIdStr,
-                transposition: parseInt(transStr || '0', 10) || 0
+        const load = async () => {
+            if (id) {
+                try {
+                    const [setListRes, songsRes] = await Promise.all([
+                        axios.get(`/api/setlists/${id}`),
+                        axios.get(`/api/setlists/${id}/songs`)
+                    ])
+                    if (cancelled) return
+                    setSetList(setListRes.data)
+                    setSongs(songsRes.data)
+                } catch (error) {
+                    console.error('Error fetching setlist or songs:', error)
+                } finally {
+                    if (!cancelled) setLoading(false)
+                }
+                return
             }
-        }).filter(e => e.songId)
 
-        try {
-            const fetched = await Promise.all(
-                songEntries.map(async ({ songId, transposition }) => {
+            const name = searchParams.get('name') || 'Quick Set List'
+            const keyboardParam = searchParams.get('keyboard')
+            const keyboardId = keyboardParam && /^\d+$/.test(keyboardParam) ? parseInt(keyboardParam, 10) : null
+            const songEntries = parseSongEntriesParam(searchParams.get('songs'))
+
+            if (songEntries.length === 0) {
+                if (!cancelled) {
+                    setSetList({ name, id: null, keyboardId })
+                    setSongs([])
+                    setLoading(false)
+                }
+                return
+            }
+
+            try {
+                const resolvePromise = axios.post('/api/arranger-configs/resolve', {
+                    keyboardId,
+                    entries: songEntries.map(e => ({
+                        songId: Number(e.songId),
+                        arrangerConfigId: e.arrangerConfigId
+                    }))
+                }).catch(() => ({ data: [] }))
+
+                const songPromises = songEntries.map(async ({ songId, transposition, arrangerConfigId }) => {
                     try {
                         if (transposition !== 0) {
                             const res = await axios.get(`/api/songs/${songId}/transpose?semitones=${transposition}`)
                             return {
                                 song: res.data,
                                 transposition,
+                                arrangerConfigId,
                                 transposedLyrics: res.data.lyrics
                             }
-                        } else {
-                            const res = await axios.get(`/api/songs/${songId}`)
-                            return {
-                                song: res.data,
-                                transposition: 0,
-                                transposedLyrics: res.data.lyrics
-                            }
+                        }
+                        const res = await axios.get(`/api/songs/${songId}`)
+                        return {
+                            song: res.data,
+                            transposition: 0,
+                            arrangerConfigId,
+                            transposedLyrics: res.data.lyrics
                         }
                     } catch (err) {
                         console.error(`Failed to load song ${songId}:`, err)
                         return null
                     }
                 })
-            )
 
-            setSetList({ name, id: null })
-            setSongs(fetched.filter(Boolean))
-        } catch (error) {
-            console.error('Error loading songs for stateless set list:', error)
-        } finally {
-            setLoading(false)
+                const [resolvedRes, ...fetchedSongs] = await Promise.all([resolvePromise, ...songPromises])
+                if (cancelled) return
+
+                const resolvedList = resolvedRes?.data || []
+                const merged = fetchedSongs
+                    .map((item, idx) => item ? { ...item, arrangerConfig: resolvedList[idx] || null } : null)
+                    .filter(Boolean)
+
+                setSetList({ name, id: null, keyboardId })
+                setSongs(merged)
+            } catch (error) {
+                console.error('Error loading songs for stateless set list:', error)
+            } finally {
+                if (!cancelled) setLoading(false)
+            }
         }
-    }
+
+        load()
+        return () => { cancelled = true }
+    }, [id, searchParams])
 
     const handleCopyLink = async () => {
         try {
@@ -112,9 +142,11 @@ function SetListViewer() {
         try {
             const payload = {
                 name: setList.name,
+                keyboardId: setList.keyboardId || null,
                 songs: songs.map(item => ({
                     songId: item.song.id,
-                    transposition: item.transposition || 0
+                    transposition: item.transposition || 0,
+                    arrangerConfigId: item.arrangerConfigId ?? null
                 }))
             }
             const res = await axios.post('/api/setlists', payload)
@@ -130,39 +162,12 @@ function SetListViewer() {
         }
     }
 
-    const renderLyrics = (lyrics) => {
-        if (!lyrics) return <p className="text-gray-500 italic">No lyrics provided.</p>;
-
-        return lyrics.split('\n').map((line, i) => {
-            if (line.includes('[')) {
-                const parts = line.split(/(\[[^\]]+\])/g);
-                return (
-                    <div key={i} className="leading-loose mb-1 flex flex-wrap items-baseline">
-                        {parts.map((part, j) => {
-                            if (part.startsWith('[') && part.endsWith(']')) {
-                                const chord = part.slice(1, -1);
-                                return (
-                                    <span key={j} className="text-amber-400 font-bold mr-1 relative -top-3 text-sm">
-                                        {chord}
-                                    </span>
-                                );
-                            }
-                            return <span key={j} className="whitespace-pre-wrap">{part}</span>;
-                        })}
-                    </div>
-                );
-            } else if (line.trim().startsWith('Chorus') || line.trim().startsWith('Verse') || line.trim().startsWith('Bridge')) {
-                return <h4 key={i} className="text-amber-200/60 font-bold mt-4 mb-2 uppercase text-xs tracking-wider">{line}</h4>
-            }
-            return <div key={i} className="min-h-[1.5em]">{line}</div>;
-        });
-    }
-
     if (loading) return <div className="text-center mt-10 text-amber-200/60">Loading Set List...</div>
     if (!setList) return <div className="text-center mt-10 text-gray-400">Set List not found</div>
 
+    const keyboardQuery = searchParams.get('keyboard') ? `&keyboard=${encodeURIComponent(searchParams.get('keyboard'))}` : ''
     const editUrl = isStateless
-        ? `/setlists/new?name=${encodeURIComponent(setList.name)}&songs=${searchParams.get('songs') || ''}`
+        ? `/setlists/new?name=${encodeURIComponent(setList.name)}${keyboardQuery}&songs=${searchParams.get('songs') || ''}`
         : `/setlists/${id}/edit`
 
     return (
@@ -182,6 +187,20 @@ function SetListViewer() {
                 </div>
 
                 <div className="flex gap-2 sm:gap-3 shrink-0 flex-wrap sm:flex-nowrap items-center">
+                    <button
+                        type="button"
+                        onClick={() => setLyricsOnly(!lyricsOnly)}
+                        aria-pressed={lyricsOnly}
+                        className={`px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors ${
+                            lyricsOnly
+                                ? 'bg-amber-500/25 text-amber-200 border-amber-400/50'
+                                : 'bg-white/5 text-gray-300 border-amber-900/30 hover:bg-white/10'
+                        }`}
+                        title="Hide chords and arranger settings for singers"
+                    >
+                        Lyrics Only
+                    </button>
+
                     {isStateless && (
                         <>
                             <button
@@ -214,30 +233,37 @@ function SetListViewer() {
 
             <div className="space-y-8 sm:space-y-12 pb-12 sm:pb-20">
                 {songs.map((item, index) => {
-                    const { song, transposition, transposedLyrics } = item;
-                    const actualSong = song || item;
-                    const lyricsToRender = transposedLyrics || actualSong.lyrics;
-                    const transVal = transposition || 0;
+                    const { song, transposition, transposedLyrics, arrangerConfig } = item
+                    const actualSong = song || item
+                    const lyricsToRender = transposedLyrics || actualSong.lyrics
+                    const transVal = transposition || 0
 
                     return (
-                        <div key={actualSong.id || index} className="glass-panel p-4 sm:p-8 relative">
+                        <div key={actualSong.id || index} className="glass-panel p-4 sm:p-8 relative text-left">
                             <div className="absolute top-3 right-3 sm:top-4 sm:right-4 text-amber-500/15 font-heading text-xl sm:text-2xl italic">#{index + 1}</div>
-                            <div className="border-b border-amber-900/20 pb-3 sm:pb-4 mb-4 sm:mb-6">
-                                <h3 className="text-xl sm:text-2xl font-heading font-bold text-amber-50">{actualSong.title}</h3>
-                                <p className="text-amber-400/70">{actualSong.artist}</p>
-                                <div className="flex gap-3 sm:gap-4 mt-2 text-xs text-gray-400 font-mono items-center flex-wrap">
-                                    {actualSong.key && <span>Key: {actualSong.key}</span>}
-                                    {transVal !== 0 && (
-                                        <span className={`px-2 py-0.5 rounded ${transVal > 0 ? 'bg-amber-900/30 text-amber-200' : 'bg-rose-900/30 text-rose-200'}`}>
-                                            Transposed {transVal > 0 ? '+' : ''}{transVal}
-                                        </span>
-                                    )}
-                                    {actualSong.timeSignature && <span>Time: {actualSong.timeSignature}</span>}
-                                    {actualSong.rhythm && <span>Rhythm: {actualSong.rhythm}</span>}
+                            <div className="border-b border-amber-900/20 pb-3 sm:pb-4 mb-4 sm:mb-6 space-y-2.5">
+                                <div>
+                                    <h3 className="text-xl sm:text-2xl font-heading font-bold text-amber-50">{actualSong.title}</h3>
+                                    <p className="text-amber-400/70">{actualSong.artist}</p>
+                                    <div className="flex gap-3 sm:gap-4 mt-2 text-xs text-gray-400 font-mono items-center flex-wrap">
+                                        {!lyricsOnly && actualSong.key && <span>Key: {actualSong.key}</span>}
+                                        {!lyricsOnly && transVal !== 0 && (
+                                            <span className={`px-2 py-0.5 rounded ${transVal > 0 ? 'bg-amber-900/30 text-amber-200' : 'bg-rose-900/30 text-rose-200'}`}>
+                                                Transposed {transVal > 0 ? '+' : ''}{transVal}
+                                            </span>
+                                        )}
+                                        {actualSong.timeSignature && <span>Time: {actualSong.timeSignature}</span>}
+                                        {actualSong.rhythm && <span>Rhythm: {actualSong.rhythm}</span>}
+                                    </div>
                                 </div>
+
+                                {!lyricsOnly && arrangerConfig && (
+                                    <ArrangerConfigSummary dto={arrangerConfig} compact />
+                                )}
                             </div>
+
                             <div className="font-mono text-base sm:text-lg whitespace-pre-wrap staff-lines">
-                                {renderLyrics(lyricsToRender)}
+                                <LyricsDisplay lyrics={lyricsToRender} lyricsOnly={lyricsOnly} />
                             </div>
                         </div>
                     )

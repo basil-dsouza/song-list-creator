@@ -1,8 +1,14 @@
 package com.songlistcreator.appengine.config;
 
 import com.songlistcreator.core.domain.song.SongRepository;
+import com.songlistcreator.core.domain.song.SongArrangerConfigRepository;
 import com.songlistcreator.core.domain.setlist.SetListRepository;
 import com.songlistcreator.core.domain.song.Transposer;
+
+import com.songlistcreator.core.application.song.arranger.SongArrangerConfigCreator;
+import com.songlistcreator.core.application.song.arranger.SongArrangerConfigDeleter;
+import com.songlistcreator.core.application.song.arranger.SongArrangerConfigUpdater;
+import com.songlistcreator.core.application.song.arranger.SongArrangerConfigsProvider;
 
 import com.songlistcreator.core.application.song.create.SongCreator;
 import com.songlistcreator.core.application.song.update.SongUpdater;
@@ -57,9 +63,25 @@ public class CoreConfig {
     @Bean public SongProvider songProvider(SongRepository r) { return new SongProvider(r); }
     @Bean public SongsProvider songsProvider(SongRepository r) { return new SongsProvider(r); }
     @Bean public SongSearcher songSearcher(SongRepository r) { return new SongSearcher(r); }
-    @Bean public SongDeleter songDeleter(SongRepository r) { return new SongDeleter(r); }
+    @Bean public SongDeleter songDeleter(SongRepository r, SongArrangerConfigRepository cr) { return new SongDeleter(r, cr); }
     @Bean public TransposedSongProvider transposedSongProvider(SongRepository r, Transposer t) { return new TransposedSongProvider(r, t); }
     @Bean public ChordProConverter chordProConverter() { return new ChordProConverter(); }
+
+    @Bean public SongArrangerConfigCreator songArrangerConfigCreator(
+            SongRepository sr, KeyboardRepository kr, SongArrangerConfigRepository cr) {
+        return new SongArrangerConfigCreator(sr, kr, cr);
+    }
+    @Bean public SongArrangerConfigUpdater songArrangerConfigUpdater(
+            KeyboardRepository kr, SongArrangerConfigRepository cr) {
+        return new SongArrangerConfigUpdater(kr, cr);
+    }
+    @Bean public SongArrangerConfigDeleter songArrangerConfigDeleter(SongArrangerConfigRepository cr) {
+        return new SongArrangerConfigDeleter(cr);
+    }
+    @Bean public SongArrangerConfigsProvider songArrangerConfigsProvider(
+            SongArrangerConfigRepository cr, KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr) {
+        return new SongArrangerConfigsProvider(cr, kr, sr, vr);
+    }
 
     @Bean public SetListCreator setListCreator(SetListRepository r) { return new SetListCreator(r); }
     @Bean public SetListProvider setListProvider(SetListRepository r) { return new SetListProvider(r); }
@@ -68,13 +90,22 @@ public class CoreConfig {
     @Bean public SetListDeleter setListDeleter(SetListRepository r) { return new SetListDeleter(r); }
     @Bean public SetListSongAdder setListSongAdder(SetListRepository sr, SongProvider sp) { return new SetListSongAdder(sr, sp); }
     @Bean public SetListSongRemover setListSongRemover(SetListRepository r) { return new SetListSongRemover(r); }
-    @Bean public SetListSongsProvider setListSongsProvider(SetListRepository sr, SongProvider sp) { return new SetListSongsProvider(sr, sp); }
+    @Bean public SetListSongsProvider setListSongsProvider(
+            SetListRepository sr, SongProvider sp, SongArrangerConfigsProvider acp) {
+        return new SetListSongsProvider(sr, sp, acp);
+    }
 
     @Bean public KeyboardCreator keyboardCreator(KeyboardRepository r) { return new KeyboardCreator(r); }
     @Bean public KeyboardUpdater keyboardUpdater(KeyboardRepository r) { return new KeyboardUpdater(r); }
     @Bean public KeyboardProvider keyboardProvider(KeyboardRepository r) { return new KeyboardProvider(r); }
-    @Bean public KeyboardsProvider keyboardsProvider(KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr) { return new KeyboardsProvider(kr, sr, vr); }
-    @Bean public KeyboardDeleter keyboardDeleter(KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr) { return new KeyboardDeleter(kr, sr, vr); }
+    @Bean public KeyboardsProvider keyboardsProvider(
+            KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr, SongArrangerConfigRepository cr) {
+        return new KeyboardsProvider(kr, sr, vr, cr);
+    }
+    @Bean public KeyboardDeleter keyboardDeleter(
+            KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr, SongArrangerConfigRepository cr) {
+        return new KeyboardDeleter(kr, sr, vr, cr);
+    }
 
     @Bean public KeyboardStyleCreator keyboardStyleCreator(KeyboardRepository kr, KeyboardStyleRepository sr) { return new KeyboardStyleCreator(kr, sr); }
     @Bean public KeyboardStyleUpdater keyboardStyleUpdater(KeyboardStyleRepository sr) { return new KeyboardStyleUpdater(sr); }

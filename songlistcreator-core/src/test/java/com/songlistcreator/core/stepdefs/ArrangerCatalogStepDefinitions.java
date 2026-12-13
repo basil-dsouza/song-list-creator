@@ -61,9 +61,11 @@ public class ArrangerCatalogStepDefinitions {
         this.keyboardCreator = new KeyboardCreator(context.getKeyboardRepository());
         this.keyboardUpdater = new KeyboardUpdater(context.getKeyboardRepository());
         this.keyboardsProvider = new KeyboardsProvider(
-                context.getKeyboardRepository(), context.getStyleRepository(), context.getVoiceRepository());
+                context.getKeyboardRepository(), context.getStyleRepository(),
+                context.getVoiceRepository(), context.getSongArrangerConfigRepository());
         this.keyboardDeleter = new KeyboardDeleter(
-                context.getKeyboardRepository(), context.getStyleRepository(), context.getVoiceRepository());
+                context.getKeyboardRepository(), context.getStyleRepository(),
+                context.getVoiceRepository(), context.getSongArrangerConfigRepository());
         this.styleCreator = new KeyboardStyleCreator(context.getKeyboardRepository(), context.getStyleRepository());
         this.styleUpdater = new KeyboardStyleUpdater(context.getStyleRepository());
         this.stylesProvider = new KeyboardStylesProvider(context.getStyleRepository());

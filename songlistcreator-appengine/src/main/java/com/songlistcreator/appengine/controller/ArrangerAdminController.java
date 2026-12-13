@@ -18,7 +18,10 @@ import com.songlistcreator.core.application.arranger.voice.delete.VoiceDeleter;
 import com.songlistcreator.core.application.arranger.voice.update.VoiceUpdater;
 import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardStyle;
+import com.songlistcreator.core.domain.arranger.KeyboardStyleRepository;
 import com.songlistcreator.core.domain.arranger.Voice;
+import com.songlistcreator.core.domain.arranger.VoiceRepository;
+import com.songlistcreator.core.domain.song.SongArrangerConfigRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -46,6 +49,9 @@ public class ArrangerAdminController {
     private final VoiceDeleter voiceDeleter;
     private final ArrangerCatalogImporter catalogImporter;
     private final ArrangerCatalogExporter catalogExporter;
+    private final KeyboardStyleRepository styleRepository;
+    private final VoiceRepository voiceRepository;
+    private final SongArrangerConfigRepository songArrangerConfigRepository;
     private final ObjectMapper objectMapper;
 
     @PostMapping
@@ -66,6 +72,19 @@ public class ArrangerAdminController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @GetMapping("/{id}/usage")
+    public ResponseEntity<Map<String, Object>> getKeyboardUsage(@PathVariable Long id) {
+        if (keyboardProvider.getKeyboard(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(Map.of(
+                "keyboardId", id,
+                "styleCount", styleRepository.findByKeyboardId(id).size(),
+                "voiceCount", voiceRepository.findByKeyboardId(id).size(),
+                "songConfigCount", songArrangerConfigRepository.countByKeyboardId(id)
+        ));
     }
 
     @DeleteMapping("/{id}")

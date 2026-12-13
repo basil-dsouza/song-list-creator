@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import ArrangerManager from './ArrangerManager'
+import TagManager from './TagManager'
 import DebugTools from './DebugTools'
 
 function ManagePage() {
@@ -69,6 +70,17 @@ function ManagePage() {
                 >
                     Arranger Catalog
                 </button>
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('tags')}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        activeTab === 'tags'
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                            : 'text-gray-400 hover:text-amber-200'
+                    }`}
+                >
+                    Tag Management
+                </button>
                 {import.meta.env.DEV && (
                     <button
                         type="button"
@@ -85,6 +97,7 @@ function ManagePage() {
             </div>
 
             {activeTab === 'arrangers' && <ArrangerManager />}
+            {activeTab === 'tags' && <TagManager />}
 
             {import.meta.env.DEV && activeTab === 'debug' && (
                 <div className="space-y-6">

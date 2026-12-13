@@ -9,6 +9,8 @@ import com.songlistcreator.core.application.song.search.SongSearcher;
 import com.songlistcreator.core.application.song.delete.SongDeleter;
 import com.songlistcreator.core.application.song.transpose.TransposedSongProvider;
 import com.songlistcreator.core.application.song.format.ChordProConverter;
+import com.songlistcreator.core.application.song.tags.SongTagsProvider;
+import com.songlistcreator.core.application.song.tags.TagSummaryDTO;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +32,7 @@ public class SongController {
     private final SongDeleter songDeleter;
     private final TransposedSongProvider transposedSongProvider;
     private final ChordProConverter chordProConverter;
+    private final SongTagsProvider songTagsProvider;
 
     private static final String DEFAULT_USER_ID = "default-user";
 
@@ -55,6 +58,11 @@ public class SongController {
     @GetMapping
     public List<Song> listSongs() {
         return songsProvider.listSongs(DEFAULT_USER_ID);
+    }
+
+    @GetMapping("/tags")
+    public List<TagSummaryDTO> listTags() {
+        return songTagsProvider.listTags(DEFAULT_USER_ID);
     }
 
     @GetMapping("/search")

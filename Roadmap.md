@@ -6,7 +6,8 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 
 ## Status Legend
 
-- **Implemented (Pending Deployment)** — Code is in place, but has not yet been deployed/verified in production.
+- **Completed** — Deployed and verified in production.
+- **Dev Complete** — Implemented and verified locally; awaiting user acceptance/deployment verification.
 - **Groomed** — Detailed requirements and data model finalized; ready for implementation.
 - **Planned** — Groomed at a high level and ready to prioritize.
 - **Needs Detailed Grooming** — Requires a dedicated design/requirements session before implementation.
@@ -17,16 +18,15 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ## Roadmap Items
 
 ### 1. URL-Only (Unpersisted) Set Lists
-- **Status:** Implemented (Pending Deployment)
+- **Status:** Completed
 - **Summary:** Create and share set lists purely via URL parameters without persisting them to Datastore.
 - **Notes:**
-  - Core implementation is already done in `SetListEditor` and `SetListViewer` (`/setlists/view?name=...&songs=id:trans,...`).
-  - Needs deployment and end-to-end verification in production, plus any follow-up fixes discovered after deployment.
+  - Core implementation is complete in `SetListEditor` and `SetListViewer` (`/setlists/view?name=...&songs=id:trans,...`), deployed and verified.
 
 ---
 
 ### 2. "Lyrics Only" Mode (Toggle Chords & Arranger Visibility On the Fly)
-- **Status:** Groomed — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
+- **Status:** Dev Complete — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
 - **Summary:** Allow viewers of a set list (saved or URL-only) to toggle **`Lyrics Only`** mode on or off for the entire set list.
 - **Details:**
   - **`Lyrics Only`** toggle lives in the `SetListViewer` sticky header (not required on `SongViewer`) and applies to the entire set list with no per-song overrides.
@@ -37,7 +37,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 3. Song Attribute: Enhanced Tag Management
-- **Status:** Groomed — see [roadmap/enhanced-tag-management.md](roadmap/enhanced-tag-management.md)
+- **Status:** Dev Complete — see [roadmap/enhanced-tag-management.md](roadmap/enhanced-tag-management.md)
 - **Summary:** Upgrade song tagging with autocomplete chips, add multi-tag filtering to song search, and provide a Tag Management screen for bulk rename/merge/delete.
 - **Details:**
   - Replace `SongEditor`'s comma-separated tags input with an autocomplete tag-chip input backed by `GET /api/songs/tags`, preserving the user's original casing for new tags and snapping case-insensitive matches to existing canonical tags.
@@ -47,7 +47,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 4. Song Attribute: Tempo & Time Signature
-- **Status:** Groomed — see [roadmap/tempo-and-time-signature.md](roadmap/tempo-and-time-signature.md)
+- **Status:** Dev Complete — see [roadmap/tempo-and-time-signature.md](roadmap/tempo-and-time-signature.md)
 - **Summary:** Support tracking song tempo and surfacing time signature cleanly across editing and viewing flows.
 - **Details:**
   - Add optional free-text `tempo` to `Song` / `SongRecord`, `SongEditor`, `SongViewer`, and `SetListViewer` (displayed literally as entered, hidden when empty).
@@ -57,7 +57,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 5. Song Attribute: Arranger Configs (Styles, Voices & Devices)
-- **Status:** Groomed — see [roadmap/arranger-configs.md](roadmap/arranger-configs.md)
+- **Status:** Dev Complete — see [roadmap/arranger-configs.md](roadmap/arranger-configs.md)
 - **Summary:** Maintain a catalog of arranger keyboards (Styles with embedded OTS, and Voices) via bulk JSON upload, provide rich Style/Voice search, and attach one or more keyboard-specific configs to each song (with Set List & URL-only Set List support).
 - **Details:**
   - **Catalog (Admin-managed, public read-only):** `Keyboard`, `KeyboardStyle` (with embedded `OtsEntry` supporting multi-voice `part` layers), and `Voice` entities in Cloud Datastore; primary ingestion via validated JSON bulk upload (with upsert & export) plus manual CRUD.

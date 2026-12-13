@@ -18,6 +18,9 @@ import com.songlistcreator.core.application.song.search.SongSearcher;
 import com.songlistcreator.core.application.song.delete.SongDeleter;
 import com.songlistcreator.core.application.song.transpose.TransposedSongProvider;
 import com.songlistcreator.core.application.song.format.ChordProConverter;
+import com.songlistcreator.core.application.song.tags.SongTagDeleter;
+import com.songlistcreator.core.application.song.tags.SongTagRenamer;
+import com.songlistcreator.core.application.song.tags.SongTagsProvider;
 
 import com.songlistcreator.core.application.setlist.create.SetListCreator;
 import com.songlistcreator.core.application.setlist.get.SetListProvider;
@@ -66,6 +69,9 @@ public class CoreConfig {
     @Bean public SongDeleter songDeleter(SongRepository r, SongArrangerConfigRepository cr) { return new SongDeleter(r, cr); }
     @Bean public TransposedSongProvider transposedSongProvider(SongRepository r, Transposer t) { return new TransposedSongProvider(r, t); }
     @Bean public ChordProConverter chordProConverter() { return new ChordProConverter(); }
+    @Bean public SongTagsProvider songTagsProvider(SongRepository r) { return new SongTagsProvider(r); }
+    @Bean public SongTagRenamer songTagRenamer(SongRepository r) { return new SongTagRenamer(r); }
+    @Bean public SongTagDeleter songTagDeleter(SongRepository r) { return new SongTagDeleter(r); }
 
     @Bean public SongArrangerConfigCreator songArrangerConfigCreator(
             SongRepository sr, KeyboardRepository kr, SongArrangerConfigRepository cr) {

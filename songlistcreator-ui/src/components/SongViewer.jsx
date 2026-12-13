@@ -157,6 +157,12 @@ function SongViewer() {
                 <div className="min-w-0">
                     <h1 className="text-2xl sm:text-4xl font-heading font-bold mb-2 text-amber-50">{song.title}</h1>
                     <h2 className="text-lg sm:text-xl text-gray-400">{song.artist} — Key: {song.key}</h2>
+                    {(song.timeSignature || song.tempo) && (
+                        <div className="flex gap-4 mt-1.5 text-xs text-gray-400 font-mono flex-wrap">
+                            {song.timeSignature && <span>Time: {song.timeSignature}</span>}
+                            {song.tempo && <span>Tempo: {song.tempo}</span>}
+                        </div>
+                    )}
                     <div className="mt-2 flex gap-2 flex-wrap">
                         {song.tags?.map(tag => (
                             <span key={tag} className="text-xs bg-amber-900/30 border border-amber-800/30 px-2 py-1 rounded-full text-amber-200/80">{tag}</span>

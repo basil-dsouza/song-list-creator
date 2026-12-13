@@ -20,6 +20,7 @@ public class Song {
     private String genre;
     private String key;
     private String timeSignature;
+    private String tempo;
     private String rhythm;
     private String referenceUrl;
     private List<String> tags;

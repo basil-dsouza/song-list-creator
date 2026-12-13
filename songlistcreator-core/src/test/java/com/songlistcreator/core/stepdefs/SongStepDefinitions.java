@@ -53,7 +53,7 @@ public class SongStepDefinitions {
                 .title(title)
                 .artist(artist)
                 .key(key)
-                // Assuming tempo is not in Song class yet, skipping tempo
+                .tempo(String.valueOf(tempo))
                 .build();
         songCreator.createSong(song, context.getUserId());
     }

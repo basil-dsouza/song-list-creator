@@ -38,6 +38,9 @@ public class SongRecord {
     @Field(name = "time_signature")
     private String timeSignature;
 
+    @Unindexed
+    private String tempo;
+
     private String rhythm;
 
     @Field(name = "reference_url")
@@ -59,6 +62,7 @@ public class SongRecord {
                 .genre(this.genre)
                 .key(this.key)
                 .timeSignature(this.timeSignature)
+                .tempo(this.tempo)
                 .rhythm(this.rhythm)
                 .referenceUrl(this.referenceUrl)
                 .tags(this.tags)
@@ -77,6 +81,7 @@ public class SongRecord {
                 .genre(song.getGenre())
                 .key(song.getKey())
                 .timeSignature(song.getTimeSignature())
+                .tempo(song.getTempo())
                 .rhythm(song.getRhythm())
                 .referenceUrl(song.getReferenceUrl())
                 .tags(song.getTags())

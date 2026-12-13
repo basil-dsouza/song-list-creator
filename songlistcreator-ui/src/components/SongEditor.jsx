@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import axios from 'axios'
+import TagChipInput from './TagChipInput'
 
 function SongEditor() {
     const { id } = useParams()
@@ -9,44 +10,45 @@ function SongEditor() {
         title: '',
         artist: '',
         key: 'C',
+        timeSignature: '',
+        tempo: '',
         lyrics: '', // [Am]Lyrics...
         tags: []
     })
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(Boolean(id))
     const [formatting, setFormatting] = useState(false)
-    const [tagsInput, setTagsInput] = useState('')
 
     useEffect(() => {
-        if (id) {
-            fetchSong()
-        }
-    }, [id])
-
-    const fetchSong = async () => {
-        try {
-            setLoading(true)
-            const res = await axios.get(`/api/songs/${id}`)
-            const song = res.data;
-            setFormData({
-                title: song.title,
-                artist: song.artist,
-                key: song.key || 'C',
-                lyrics: song.lyrics || '',
-                tags: song.tags || []
+        if (!id) return
+        let cancelled = false
+        axios.get(`/api/songs/${id}`)
+            .then(res => {
+                if (cancelled) return
+                const song = res.data
+                setFormData({
+                    title: song.title || '',
+                    artist: song.artist || '',
+                    key: song.key || 'C',
+                    timeSignature: song.timeSignature || '',
+                    tempo: song.tempo || '',
+                    lyrics: song.lyrics || '',
+                    tags: song.tags || []
+                })
             })
-            setTagsInput(song.tags?.join(', ') || '')
-        } catch (err) {
-            console.error(err)
-        } finally {
-            setLoading(false)
-        }
-    }
+            .catch(err => console.error(err))
+            .finally(() => {
+                if (!cancelled) setLoading(false)
+            })
+        return () => { cancelled = true }
+    }, [id])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         const payload = {
             ...formData,
-            tags: tagsInput.split(',').map(t => t.trim()).filter(t => t)
+            timeSignature: formData.timeSignature.trim() || null,
+            tempo: formData.tempo.trim() || null,
+            tags: formData.tags
         }
 
         try {
@@ -65,16 +67,16 @@ function SongEditor() {
     }
 
     const handleFormatChords = async () => {
-        if (!formData.lyrics) return;
+        if (!formData.lyrics) return
         try {
-            setFormatting(true);
-            const res = await axios.post('/api/songs/format', { text: formData.lyrics });
-            setFormData(prev => ({ ...prev, lyrics: res.data.formattedText }));
+            setFormatting(true)
+            const res = await axios.post('/api/songs/format', { text: formData.lyrics })
+            setFormData(prev => ({ ...prev, lyrics: res.data.formattedText }))
         } catch (err) {
-            console.error('[SongEditor] Error formatting chords:', err);
-            alert('Failed to format chords. Please check console.');
+            console.error('[SongEditor] Error formatting chords:', err)
+            alert('Failed to format chords. Please check console.')
         } finally {
-            setFormatting(false);
+            setFormatting(false)
         }
     }
 
@@ -123,21 +125,50 @@ function SongEditor() {
                     </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Time Signature</label>
+                        <input
+                            name="timeSignature"
+                            list="time-sig-presets"
+                            value={formData.timeSignature}
+                            onChange={handleChange}
+                            className="input-field"
+                            placeholder="e.g. 4/4, 3/4, 6/8"
+                        />
+                        <datalist id="time-sig-presets">
+                            <option value="1/2" />
+                            <option value="2/4" />
+                            <option value="3/4" />
+                            <option value="6/8" />
+                            <option value="4/4" />
+                        </datalist>
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Tempo</label>
+                        <input
+                            name="tempo"
+                            value={formData.tempo}
+                            onChange={handleChange}
+                            className="input-field"
+                            placeholder="e.g. 120 BPM, Slow"
+                        />
+                    </div>
+                </div>
+
                 <div>
-                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Tags (comma separated)</label>
-                    <input
-                        value={tagsInput}
-                        onChange={(e) => setTagsInput(e.target.value)}
-                        className="input-field"
-                        placeholder="hymn, folk, 4/4"
+                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Tags</label>
+                    <TagChipInput
+                        tags={formData.tags}
+                        onChange={(nextTags) => setFormData(prev => ({ ...prev, tags: nextTags }))}
                     />
                 </div>
 
                 <div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-1">
-                        <label className="block text-sm font-medium text-amber-200/70">Lyrics & Chords (ChordPro: [Am]Text)</label>
-                        <button 
-                            type="button" 
+                        <label className="block text-sm font-medium text-amber-200/70">Lyrics &amp; Chords (ChordPro: [Am]Text)</label>
+                        <button
+                            type="button"
                             onClick={handleFormatChords}
                             disabled={formatting}
                             className="text-xs px-3 py-1.5 bg-white/5 border border-amber-900/20 hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50 self-start sm:self-auto"

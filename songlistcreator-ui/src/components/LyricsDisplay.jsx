@@ -39,7 +39,7 @@ function LyricsDisplay({ lyrics, lyricsOnly = false }) {
 
             renderedLines.push(
                 <div key={i} className="leading-relaxed mb-0.5 whitespace-pre-wrap">
-                    {stripped.replace(/[ \t]{2,}/g, ' ').trimEnd()}
+                    {stripped.replace(/[ \t]{2,}/g, ' ').trim()}
                 </div>
             )
         })

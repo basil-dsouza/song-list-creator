@@ -1,46 +1,189 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
 
 function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick }) {
     const [songs, setSongs] = useState([])
     const [searchQuery, setSearchQuery] = useState('')
+    const [selectedTags, setSelectedTags] = useState([])
+    const [tagDropdownOpen, setTagDropdownOpen] = useState(false)
+    const [tagSearchText, setTagSearchText] = useState('')
     const [loading, setLoading] = useState(true)
+    const tagMenuRef = useRef(null)
 
     useEffect(() => {
-        fetchSongs()
+        let cancelled = false
+        axios.get('/api/songs')
+            .then(response => {
+                if (!cancelled) setSongs(response.data)
+            })
+            .catch(error => console.error('Error fetching songs:', error))
+            .finally(() => {
+                if (!cancelled) setLoading(false)
+            })
+        return () => { cancelled = true }
     }, [])
 
-    const fetchSongs = async () => {
-        try {
-            const response = await axios.get('/api/songs')
-            setSongs(response.data)
-        } catch (error) {
-            console.error('Error fetching songs:', error)
-        } finally {
-            setLoading(false)
+    useEffect(() => {
+        const handleOutside = (e) => {
+            if (tagMenuRef.current && !tagMenuRef.current.contains(e.target)) {
+                setTagDropdownOpen(false)
+            }
         }
+        document.addEventListener('mousedown', handleOutside)
+        return () => document.removeEventListener('mousedown', handleOutside)
+    }, [])
+
+    const availableTags = useMemo(() => {
+        const counts = new Map()
+        songs.forEach(song => {
+            const seenInSong = new Set()
+            song.tags?.forEach(t => {
+                const trimmed = t?.trim()
+                if (trimmed && !seenInSong.has(trimmed)) {
+                    seenInSong.add(trimmed)
+                    counts.set(trimmed, (counts.get(trimmed) || 0) + 1)
+                }
+            })
+        })
+        return Array.from(counts.entries())
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+    }, [songs])
+
+    const selectedLowerSet = useMemo(
+        () => new Set(selectedTags.map(t => t.toLowerCase())),
+        [selectedTags]
+    )
+
+    const dropdownOptions = useMemo(() => {
+        const q = tagSearchText.trim().toLowerCase()
+        return availableTags
+            .filter(item => !selectedLowerSet.has(item.name.toLowerCase()))
+            .filter(item => !q || item.name.toLowerCase().includes(q))
+    }, [availableTags, selectedLowerSet, tagSearchText])
+
+    const filteredSongs = useMemo(() => {
+        const query = searchQuery.toLowerCase()
+        return songs.filter(song => {
+            if (query) {
+                const matchesTitle = song.title?.toLowerCase().includes(query)
+                const matchesTags = song.tags?.some(tag => tag.toLowerCase().includes(query))
+                if (!matchesTitle && !matchesTags) return false
+            }
+
+            if (selectedTags.length > 0) {
+                const songTagsLower = new Set((song.tags || []).map(t => t.trim().toLowerCase()))
+                const hasAll = selectedTags.every(req => songTagsLower.has(req.toLowerCase()))
+                if (!hasAll) return false
+            }
+
+            return true
+        })
+    }, [songs, searchQuery, selectedTags])
+
+    const addFilterTag = (tagName) => {
+        if (!selectedLowerSet.has(tagName.toLowerCase())) {
+            setSelectedTags(prev => [...prev, tagName])
+        }
+        setTagSearchText('')
+        setTagDropdownOpen(false)
     }
 
-    const filteredSongs = songs.filter(song => {
-        const query = searchQuery.toLowerCase();
-        const matchesTitle = song.title?.toLowerCase().includes(query);
-        const matchesTags = song.tags?.some(tag => tag.toLowerCase().includes(query));
-        return matchesTitle || matchesTags;
-    });
+    const removeFilterTag = (tagName) => {
+        setSelectedTags(prev => prev.filter(t => t !== tagName))
+    }
 
     if (loading) return <div className="text-center py-10 text-amber-200/60">Loading songs...</div>
 
     return (
         <div className="w-full min-w-0 max-w-full">
-            <div className="mb-3 sm:mb-4">
-                <input
-                    type="text"
-                    placeholder="Search songs by title or tags..."
-                    className="input-field w-full text-sm"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                />
+            <div className="mb-3 sm:mb-4 space-y-2">
+                <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                        type="text"
+                        placeholder="Search songs by title or tags..."
+                        className="input-field w-full text-sm flex-1"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+
+                    {/* Compact Tag Filter Dropdown */}
+                    <div ref={tagMenuRef} className="relative shrink-0">
+                        <button
+                            type="button"
+                            onClick={() => setTagDropdownOpen(!tagDropdownOpen)}
+                            disabled={availableTags.length === 0}
+                            className={`w-full sm:w-auto px-3 py-2.5 rounded-lg text-xs sm:text-sm border transition-colors flex items-center justify-between gap-2 disabled:opacity-50 ${
+                                selectedTags.length > 0
+                                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-200'
+                                    : 'bg-navy-900/80 border-amber-900/20 text-gray-300 hover:border-amber-500/40'
+                            }`}
+                        >
+                            <span>Filter by Tags{selectedTags.length > 0 ? ` (${selectedTags.length})` : ''}</span>
+                            <span className="text-[10px]">▾</span>
+                        </button>
+
+                        {tagDropdownOpen && (
+                            <div className="absolute right-0 mt-1 w-64 bg-navy-900 border border-amber-900/40 rounded-lg shadow-2xl z-30 p-2 space-y-2 text-left">
+                                <input
+                                    type="text"
+                                    value={tagSearchText}
+                                    onChange={(e) => setTagSearchText(e.target.value)}
+                                    placeholder="Type to find tag..."
+                                    className="input-field text-xs !p-1.5"
+                                    autoFocus
+                                />
+                                <div className="max-h-48 overflow-y-auto custom-scrollbar space-y-0.5">
+                                    {dropdownOptions.length === 0 ? (
+                                        <p className="text-xs text-gray-500 px-2 py-2 text-center">No matching tags</p>
+                                    ) : (
+                                        dropdownOptions.map(item => (
+                                            <button
+                                                key={item.name}
+                                                type="button"
+                                                onClick={() => addFilterTag(item.name)}
+                                                className="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-amber-500/15 text-gray-200 flex justify-between items-center transition-colors"
+                                            >
+                                                <span className="truncate">{item.name}</span>
+                                                <span className="text-[11px] font-mono text-gray-500 ml-2">{item.count}</span>
+                                            </button>
+                                        ))
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {selectedTags.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span className="text-amber-200/70 font-medium">Matching all tags:</span>
+                        {selectedTags.map(tag => (
+                            <span
+                                key={tag}
+                                className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-200 border border-amber-500/30 px-2 py-0.5 rounded-full"
+                            >
+                                <span>{tag}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => removeFilterTag(tag)}
+                                    className="text-amber-300/70 hover:text-amber-100 leading-none"
+                                    aria-label={`Remove tag filter ${tag}`}
+                                >
+                                    ×
+                                </button>
+                            </span>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={() => setSelectedTags([])}
+                            className="text-amber-400 hover:text-amber-300 ml-1"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                )}
             </div>
 
             <div className="space-y-2 max-h-[380px] sm:max-h-[500px] overflow-y-auto overflow-x-hidden pr-1 sm:pr-2 custom-scrollbar">

@@ -253,6 +253,7 @@ function SetListViewer() {
                                             </span>
                                         )}
                                         {actualSong.timeSignature && <span>Time: {actualSong.timeSignature}</span>}
+                                        {actualSong.tempo && <span>Tempo: {actualSong.tempo}</span>}
                                         {actualSong.rhythm && <span>Rhythm: {actualSong.rhythm}</span>}
                                     </div>
                                 </div>

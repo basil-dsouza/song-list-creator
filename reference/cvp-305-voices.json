@@ -1,0 +1,5411 @@
+{
+  "keyboard": {
+    "manufacturer": "Yamaha",
+    "model": "CVP-305",
+    "series": "CVP",
+    "referenceUrl": null,
+    "notes": null
+  },
+  "voices": [
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! GrandPiano1",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "acoustic",
+        "grand",
+        "ballad",
+        "solo"
+      ],
+      "notes": "Flagship multi-layered stereo concert grand for expressive solo piano, classical, and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! GrandPiano2",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "acoustic",
+        "grand",
+        "ensemble",
+        "warm"
+      ],
+      "notes": "Balanced stereo concert grand voiced to sit naturally inside full-band and ensemble mixes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! BrightPiano",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "acoustic",
+        "bright",
+        "pop",
+        "rock"
+      ],
+      "notes": "Crisp stereo grand piano with bright hammer attack that cuts through upbeat pop and rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! MellowPiano",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "acoustic",
+        "mellow",
+        "warm",
+        "intimate"
+      ],
+      "notes": "Warm, softly voiced concert grand suited for intimate ballads, jazz standards, and reflection"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! RockPiano",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "rock",
+        "punchy",
+        "bright",
+        "driving"
+      ],
+      "notes": "Punchy, compressed stereo grand piano tailored for driving rock and energetic pop comping"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! HonkyTonk",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "honky-tonk",
+        "ragtime",
+        "detuned",
+        "vintage"
+      ],
+      "notes": "Authentic detuned saloon piano with stereo nuance for ragtime, boogie-woogie, and novelty tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Oct.Piano1",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "octave",
+        "layered",
+        "pop",
+        "bold"
+      ],
+      "notes": "Rich stereo grand piano doubled across octaves for bold pop hooks and dramatic intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Oct.Piano2",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "octave",
+        "bright",
+        "layered",
+        "anthem"
+      ],
+      "notes": "Brighter octave-coupled stereo piano ideal for anthemic rock melodies and Latin montunos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Harpsichrd8'",
+      "voiceType": "Natural!",
+      "tags": [
+        "harpsichord",
+        "baroque",
+        "classical",
+        "plucked",
+        "solo"
+      ],
+      "notes": "Detailed 8-foot single-register harpsichord with natural key-off release for baroque continuo"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Hc8'+4'",
+      "voiceType": "Natural!",
+      "tags": [
+        "harpsichord",
+        "baroque",
+        "coupled",
+        "bright",
+        "classical"
+      ],
+      "notes": "Full 8-foot plus 4-foot coupled harpsichord registration for brilliant solo baroque works"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Live! GrandPiano",
+      "voiceType": "Live!",
+      "tags": [
+        "piano",
+        "acoustic",
+        "grand",
+        "versatile",
+        "live"
+      ],
+      "notes": "Lively stereo-sampled grand piano suited for general pop, worship, and live accompaniment"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "BrightPiano",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "bright",
+        "crisp",
+        "pop",
+        "latin"
+      ],
+      "notes": "Classic bright acoustic piano suitable for upbeat pop, Latin salsa montunos, and rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Live! WarmGrand",
+      "voiceType": "Live!",
+      "tags": [
+        "piano",
+        "warm",
+        "grand",
+        "ballad",
+        "jazz"
+      ],
+      "notes": "Smooth, rounded stereo grand piano ideal for jazz ballads, hymns, and gentle accompaniment"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Oct.Piano1",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "octave",
+        "layered",
+        "pop",
+        "bright"
+      ],
+      "notes": "Classic octave-layered grand piano for fuller melodic lines and pop hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Oct.Piano2",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "octave",
+        "wide",
+        "layered",
+        "dance"
+      ],
+      "notes": "Wide stereo octave piano texture suited for 90s pop, Eurodance, and energetic leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "HonkyTonk",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "honky-tonk",
+        "ragtime",
+        "saloon",
+        "country"
+      ],
+      "notes": "Classic detuned upright saloon piano for ragtime, stride, and old-time country"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Harpsichord",
+      "voiceType": "Regular",
+      "tags": [
+        "harpsichord",
+        "baroque",
+        "classical",
+        "plucked",
+        "vintage"
+      ],
+      "notes": "Standard plucked harpsichord voice for classical pieces and 60s baroque-pop arrangements"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "GrandHarpsi",
+      "voiceType": "Regular",
+      "tags": [
+        "harpsichord",
+        "coupled",
+        "baroque",
+        "full",
+        "bright"
+      ],
+      "notes": "Rich octave-coupled harpsichord sound for full baroque ensemble passages"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "MidiGrand",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "midi",
+        "layered",
+        "80s",
+        "pop"
+      ],
+      "notes": "Punchy 80s/90s MIDI-stack acoustic-electric piano blend for classic pop ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Piano&Str",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "strings",
+        "layered",
+        "ballad",
+        "worship"
+      ],
+      "notes": "Expressive Natural! grand piano pre-layered with warm orchestral strings for ballads and hymns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Piano&EP1",
+      "voiceType": "Natural!",
+      "tags": [
+        "piano",
+        "epiano",
+        "layered",
+        "ballad",
+        "90s"
+      ],
+      "notes": "Natural! grand piano blended with shimmering electric tines for lush 80s/90s studio ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "Natural! Harpsi&Str",
+      "voiceType": "Natural!",
+      "tags": [
+        "harpsichord",
+        "strings",
+        "baroque",
+        "classical",
+        "layered"
+      ],
+      "notes": "Plucked Natural! harpsichord paired with chamber strings for baroque and neoclassical pieces"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Piano",
+      "bankPage": null,
+      "name": "CP80",
+      "voiceType": "Regular",
+      "tags": [
+        "piano",
+        "cp80",
+        "electric-grand",
+        "80s",
+        "rock"
+      ],
+      "notes": "Iconic Yamaha CP80 electro-acoustic grand tone for 80s pop-rock and fusion"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Cool! GalaxyEP",
+      "voiceType": "Cool!",
+      "tags": [
+        "epiano",
+        "dx",
+        "bell",
+        "ballad",
+        "80s"
+      ],
+      "notes": "Signature lush FM-tine layered electric piano for 80s/90s power ballads and worship"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Cool! SuitcaseEP",
+      "voiceType": "Cool!",
+      "tags": [
+        "epiano",
+        "rhodes",
+        "vintage",
+        "warm",
+        "soul"
+      ],
+      "notes": "Velocity-switched vintage suitcase tine electric piano with natural bark for soul, jazz, and R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "PolarisEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "fm",
+        "glassy",
+        "80s",
+        "ballad"
+      ],
+      "notes": "Crystalline FM electric piano with bell-like attack for classic 80s pop and quiet storm R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "JazzChorus",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "chorus",
+        "jazz",
+        "smooth",
+        "warm"
+      ],
+      "notes": "Warm tine electric piano treated with wide stereo chorus for smooth jazz and fusion"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "HyperTines",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "tines",
+        "bright",
+        "layered",
+        "pop"
+      ],
+      "notes": "Bright, percussive multi-tine electric piano that cuts cleanly through dense pop arrangements"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Cool! E.Piano",
+      "voiceType": "Cool!",
+      "tags": [
+        "epiano",
+        "rhodes",
+        "dynamic",
+        "funk",
+        "jazz"
+      ],
+      "notes": "Dynamic velocity-switched vintage stage electric piano transitioning from warm bell to gritty bark"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "PhaseEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "phaser",
+        "70s",
+        "soul",
+        "funk"
+      ],
+      "notes": "Swirling phaser-drenched 70s electric piano tailored for classic soul, disco, and soft rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "NewTines",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "tines",
+        "modern",
+        "clean",
+        "r&b"
+      ],
+      "notes": "Polished contemporary tine electric piano suited for modern R&B, neo-soul, and gospel"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "FunkEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "funk",
+        "bite",
+        "punchy",
+        "groove"
+      ],
+      "notes": "Punchy, bark-forward electric piano voiced for syncopated funk and R&B comping"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "ModernEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "fm",
+        "modern",
+        "pop",
+        "clean"
+      ],
+      "notes": "Clean contemporary digital electric piano for modern pop ballads and smooth backing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Natural! DX EP",
+      "voiceType": "Natural!",
+      "tags": [
+        "epiano",
+        "dx7",
+        "fm",
+        "80s",
+        "ballad"
+      ],
+      "notes": "Authentic high-resolution DX7 FM electric piano for iconic 80s ballads and adult contemporary"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Natural! E.Piano",
+      "voiceType": "Natural!",
+      "tags": [
+        "epiano",
+        "rhodes",
+        "vintage",
+        "expressive",
+        "ballad"
+      ],
+      "notes": "High-detail stereo-sampled vintage tine electric piano with smooth dynamic response"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Natural! TremoloEP",
+      "voiceType": "Natural!",
+      "tags": [
+        "epiano",
+        "tremolo",
+        "vintage",
+        "soul",
+        "ballad"
+      ],
+      "notes": "Stereo-panned auto-tremolo suitcase electric piano for soulful ballads and chill grooves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Natural! FunkyEP",
+      "voiceType": "Natural!",
+      "tags": [
+        "epiano",
+        "wurlitzer",
+        "reed",
+        "funk",
+        "rock"
+      ],
+      "notes": "Biting reed-style electric piano with dynamic grit for 70s classic rock, soul, and funk"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "StageEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "stage",
+        "vintage",
+        "jazz",
+        "classic"
+      ],
+      "notes": "Dry, focused vintage stage tine electric piano ideal for jazz combos and classic rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "DX Modern",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "dx",
+        "fm",
+        "bright",
+        "pop"
+      ],
+      "notes": "Crisp FM tine patch for 80s/90s chart pop, gospel chords, and layered piano hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "VintageEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "reed",
+        "wurlitzer",
+        "retro",
+        "soul"
+      ],
+      "notes": "Warm 60s/70s reed electric piano suited for retro pop, rhythm and blues, and country-rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "VenusEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "dreamy",
+        "chorus",
+        "ballad",
+        "ambient"
+      ],
+      "notes": "Soft, shimmering chorus electric piano ideal for dreamy intros and gentle worship"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "TremoloEP",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "tremolo",
+        "vintage",
+        "lounge",
+        "smooth"
+      ],
+      "notes": "Classic stereo-tremolo tine electric piano for lounge jazz and laid-back soul"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "SuperDX",
+      "voiceType": "Regular",
+      "tags": [
+        "epiano",
+        "dx",
+        "wide",
+        "chorus",
+        "80s"
+      ],
+      "notes": "Thick, detuned stereo FM electric piano for lush 80s soundtrack and power-ballad chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "Clavi",
+      "voiceType": "Regular",
+      "tags": [
+        "clavinet",
+        "funk",
+        "percussive",
+        "70s",
+        "groove"
+      ],
+      "notes": "Crisp, funky clavinet for percussive 70s funk riffs, reggae skanks, and soul grooves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "E.Piano",
+      "bankPage": null,
+      "name": "WahClavi",
+      "voiceType": "Regular",
+      "tags": [
+        "clavinet",
+        "wah",
+        "funk",
+        "disco",
+        "auto-wah"
+      ],
+      "notes": "Touch-responsive auto-wah clavinet tailored for classic 70s funk and disco rhythm parts"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Live! Strings",
+      "voiceType": "Live!",
+      "tags": [
+        "strings",
+        "ensemble",
+        "lush",
+        "ballad",
+        "cinematic"
+      ],
+      "notes": "Rich stereo-sampled string section with natural bow warmth for ballads, worship, and film scores"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Live! Allegro",
+      "voiceType": "Live!",
+      "tags": [
+        "strings",
+        "fast-attack",
+        "marcato",
+        "classical",
+        "upbeat"
+      ],
+      "notes": "Crisp, fast-attack stereo string ensemble for lively orchestral passages and disco-pop lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Live! Orchestra",
+      "voiceType": "Live!",
+      "tags": [
+        "orchestra",
+        "strings",
+        "brass",
+        "cinematic",
+        "symphonic"
+      ],
+      "notes": "Full symphonic string and brass tutti texture for grand cinematic themes and hymn finales"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Symphon.Str",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "symphonic",
+        "wide",
+        "lush",
+        "orchestral"
+      ],
+      "notes": "Broad, resonant symphonic string ensemble suited for sweeping romantic melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Sweet! Violin",
+      "voiceType": "Sweet!",
+      "tags": [
+        "violin",
+        "solo",
+        "expressive",
+        "vibrato",
+        "classical"
+      ],
+      "notes": "Expressive solo violin with natural sampled vibrato for lyrical classical, folk, and ballad leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Orch.Horns",
+      "voiceType": "Regular",
+      "tags": [
+        "orchestra",
+        "strings",
+        "horns",
+        "majestic",
+        "cinematic"
+      ],
+      "notes": "Lush orchestral strings blended with warm French horns for noble soundtrack and hymn backing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Orch.Flute",
+      "voiceType": "Regular",
+      "tags": [
+        "orchestra",
+        "strings",
+        "flute",
+        "pastoral",
+        "classical"
+      ],
+      "notes": "Soft orchestral strings topped with lyrical flute for gentle pastoral intros and showtunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Orch.Oboe",
+      "voiceType": "Regular",
+      "tags": [
+        "orchestra",
+        "strings",
+        "oboe",
+        "lyrical",
+        "soundtrack"
+      ],
+      "notes": "Warm string ensemble paired with plaintive oboe for poignant film themes and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Tutti",
+      "voiceType": "Regular",
+      "tags": [
+        "orchestra",
+        "tutti",
+        "symphonic",
+        "grand",
+        "dramatic"
+      ],
+      "notes": "Powerful full-orchestra tutti voice for dramatic classical climaxes and Broadway finales"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Strings",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "ensemble",
+        "versatile",
+        "pad",
+        "pop"
+      ],
+      "notes": "All-purpose stereo string section for pop backing, layering under piano, and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "OrchStrings",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "orchestral",
+        "warm",
+        "classical",
+        "legatos"
+      ],
+      "notes": "Warm traditional orchestral string section with smooth sustain for classical and easy listening"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Str.Quartet",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "chamber",
+        "quartet",
+        "intimate",
+        "classical"
+      ],
+      "notes": "Intimate four-part string quartet texture for chamber works and delicate acoustic ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "ConcertoStr",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "concerto",
+        "bright",
+        "classical",
+        "ensemble"
+      ],
+      "notes": "Focused, articulate classical string section designed for baroque and classical concertos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "AnalogStrs",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "analog",
+        "synth-strings",
+        "70s",
+        "vintage"
+      ],
+      "notes": "Warm vintage 70s string-machine ensemble for disco, prog-rock, and retro synth pads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "ChamberStrs",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "chamber",
+        "small-ensemble",
+        "classical",
+        "refined"
+      ],
+      "notes": "Refined small-hall chamber string section with clear inner-voice detail"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "BowStrings",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "bowed",
+        "rosin",
+        "expressive",
+        "ballad"
+      ],
+      "notes": "Rosin-rich bowed string ensemble emphasizing expressive attack on sustained chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "SlowStrings",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "slow-attack",
+        "swell",
+        "pad",
+        "worship"
+      ],
+      "notes": "Gradual slow-swelling string pad that blooms gently beneath piano chords without clutter"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "TremoloStrs",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "tremolo",
+        "suspense",
+        "dramatic",
+        "cinematic"
+      ],
+      "notes": "Rapidly bowed tremolo string section for dramatic tension and theatrical builds"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "MarcatoStrs",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "marcato",
+        "accented",
+        "disco",
+        "orchestral"
+      ],
+      "notes": "Accented marcato strings with firm bow bite for rhythmic pop hooks and energetic scores"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "SynStrings1",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "synth",
+        "80s",
+        "pad",
+        "retro"
+      ],
+      "notes": "Classic bright 80s analog synth-string pad for synth-pop and retro ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "SynStrings2",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "synth",
+        "warm",
+        "pad",
+        "lush"
+      ],
+      "notes": "Mellow, chorus-widened synth-string ensemble for warm background harmonic beds"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "PizzStrings",
+      "voiceType": "Regular",
+      "tags": [
+        "strings",
+        "pizzicato",
+        "plucked",
+        "playful",
+        "classical"
+      ],
+      "notes": "Light plucked pizzicato string section for playful orchestral motifs and novelty tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Viola",
+      "voiceType": "Regular",
+      "tags": [
+        "viola",
+        "solo",
+        "warm",
+        "alto",
+        "classical"
+      ],
+      "notes": "Mellow solo viola tone for warm inner countermelodies and expressive chamber lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Cello",
+      "voiceType": "Regular",
+      "tags": [
+        "cello",
+        "solo",
+        "deep",
+        "lyrical",
+        "ballad"
+      ],
+      "notes": "Rich, resonant solo cello suited for soulful low-register melodies and ballad intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Contrabass",
+      "voiceType": "Regular",
+      "tags": [
+        "contrabass",
+        "bowed",
+        "bass",
+        "orchestral",
+        "low"
+      ],
+      "notes": "Deep bowed orchestral double bass for anchoring classical ensembles and dark scores"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Harp",
+      "voiceType": "Regular",
+      "tags": [
+        "harp",
+        "concert-harp",
+        "plucked",
+        "arpeggio",
+        "ethereal"
+      ],
+      "notes": "Delicate orchestral concert harp ideal for shimmering glissandos and gentle arpeggios"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Hackbrett",
+      "voiceType": "Regular",
+      "tags": [
+        "dulcimer",
+        "hammered",
+        "alpine",
+        "folk",
+        "bright"
+      ],
+      "notes": "Crisp hammered alpine dulcimer (Hackbrett) for European folk and acoustic world textures"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Fiddle",
+      "voiceType": "Regular",
+      "tags": [
+        "fiddle",
+        "country",
+        "celtic",
+        "folk",
+        "lively"
+      ],
+      "notes": "Lively solo folk fiddle with brisk attack for country, bluegrass, and Irish reels"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Banjo",
+      "voiceType": "Regular",
+      "tags": [
+        "banjo",
+        "bluegrass",
+        "country",
+        "dixieland",
+        "plucked"
+      ],
+      "notes": "Twangy five-string banjo for bluegrass breakdowns, country, and Dixieland jazz"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Sitar",
+      "voiceType": "Regular",
+      "tags": [
+        "sitar",
+        "indian",
+        "world",
+        "drone",
+        "exotic"
+      ],
+      "notes": "Resonant plucked Indian sitar for world fusion, raga melodies, and 60s psychedelic pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Koto",
+      "voiceType": "Regular",
+      "tags": [
+        "koto",
+        "japanese",
+        "world",
+        "plucked",
+        "traditional"
+      ],
+      "notes": "Traditional Japanese 13-string plucked koto for East Asian melodies and meditative pieces"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Shamisen",
+      "voiceType": "Regular",
+      "tags": [
+        "shamisen",
+        "japanese",
+        "percussive",
+        "plucked",
+        "world"
+      ],
+      "notes": "Percussive Japanese three-string shamisen with sharp plectrum snap for traditional folk"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "SoloViolin",
+      "voiceType": "Regular",
+      "tags": [
+        "violin",
+        "solo",
+        "clean",
+        "classical",
+        "folk"
+      ],
+      "notes": "Straightforward solo violin voice for fast classical passages and ensemble layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Strings",
+      "bankPage": null,
+      "name": "Orch.Hit",
+      "voiceType": "Regular",
+      "tags": [
+        "orchestra-hit",
+        "stab",
+        "dance",
+        "80s",
+        "hip-hop"
+      ],
+      "notes": "Punchy sampled symphonic stab for 80s dance-pop, hip-hop accents, and dramatic hits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! NylonGuitar",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "nylon",
+        "classical",
+        "latin",
+        "acoustic"
+      ],
+      "notes": "Warm, natural stereo-sampled nylon-string guitar for bossa nova, flamenco, and tender ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! JazzGuitar",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "archtop",
+        "jazz",
+        "hollowbody",
+        "warm"
+      ],
+      "notes": "Mellow hollow-body jazz archtop guitar with velocity slide nuance for swing and lounge solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! Elec.Gtr",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "clean",
+        "pop",
+        "versatile"
+      ],
+      "notes": "Expressive clean solid-body electric guitar for pop melodies, country fills, and R&B chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! SteelGuitar",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "steel-string",
+        "folk",
+        "country"
+      ],
+      "notes": "Crisp, resonant steel-string acoustic guitar ideal for folk fingerpicking, pop, and country"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! DynoSteel1",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "steel-string",
+        "dynamic",
+        "fingerstyle"
+      ],
+      "notes": "Touch-sensitive steel-string acoustic guitar with dynamic accent response for expressive solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Sweet! Mandolin",
+      "voiceType": "Sweet!",
+      "tags": [
+        "mandolin",
+        "tremolo",
+        "italian",
+        "folk",
+        "plucked"
+      ],
+      "notes": "Authentic plucked mandolin with expressive tremolo nuance for Italian, Celtic, and bluegrass tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! FunkGuitar",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "funk",
+        "percussive",
+        "clean"
+      ],
+      "notes": "Snappy single-coil clean electric guitar voiced for tight funk rhythm chops and disco lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! Stratsphere",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "strat",
+        "ambient",
+        "clean"
+      ],
+      "notes": "Glassy, spacious single-coil electric guitar suited for atmospheric pop, worship, and 60s instrumentals"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! VintageLead",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "lead",
+        "vintage",
+        "rock"
+      ],
+      "notes": "Singing vintage tube-amp electric lead guitar for classic rock, blues-rock, and melodic solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! PowerLead",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "distortion",
+        "lead",
+        "rock"
+      ],
+      "notes": "High-gain sustaining rock lead guitar for soaring power-ballad solos and hard rock riffs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! BluesGuitar",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "blues",
+        "overdrive",
+        "expressive"
+      ],
+      "notes": "Warm overdriven tube combo guitar with touch-responsive bite for blues and soul leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "RockGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "rock",
+        "overdrive",
+        "riff"
+      ],
+      "notes": "Driving overdriven rock guitar for classic rhythm riffs and energetic guitar leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VintageStrum",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "retro",
+        "rhythm",
+        "60s"
+      ],
+      "notes": "Bright 60s vintage electric guitar tailored for beat-group strumming and retro pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! 12StrGuitar",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "12-string",
+        "jangle",
+        "folk-rock"
+      ],
+      "notes": "Shimmering stereo 12-string acoustic guitar for lush folk-rock strumming and 70s ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! DynoSteel2",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "steel-string",
+        "bright",
+        "strumming"
+      ],
+      "notes": "Brighter dynamic steel-string acoustic guitar optimized for lively acoustic pop and country"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! CleanGuitar",
+      "voiceType": "Cool!",
+      "tags": [
+        "guitar",
+        "electric",
+        "clean",
+        "chorus",
+        "pop"
+      ],
+      "notes": "Polished studio clean electric guitar with subtle sheen for R&B, pop, and ballad arpeggios"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VodooLead",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "fuzz",
+        "blues-rock",
+        "60s"
+      ],
+      "notes": "Gritty 60s psychedelic fuzz-overdrive lead guitar inspired by classic blues-rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "PowerChord",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "power-chord",
+        "hard-rock",
+        "heavy"
+      ],
+      "notes": "Thick fifth-stacked distorted guitar for instant one-finger hard rock power chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "CampfireGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "folk",
+        "warm",
+        "singalong"
+      ],
+      "notes": "Intimate, close-miked acoustic folk guitar suited for singer-songwriter and campfire tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SolidGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "clean",
+        "twang",
+        "country"
+      ],
+      "notes": "Focused solid-body clean electric guitar for country chicken-pickin' and pop rhythm"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VintageAmp",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "crunch",
+        "tweed",
+        "roots"
+      ],
+      "notes": "Gritty small tweed-amp electric guitar tone for roots rock, rockabilly, and garage rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "AlohaGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "hawaiian",
+        "lap-steel",
+        "island",
+        "smooth"
+      ],
+      "notes": "Warm, singing Hawaiian lap-steel guitar tone for island melodies and vintage lounge"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "CrunchGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "crunch",
+        "rock",
+        "rhythm"
+      ],
+      "notes": "Mid-gain crunchy tube guitar ideal for classic rock rhythm and indie guitar hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SmoothLead",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "fusion",
+        "smooth",
+        "lead"
+      ],
+      "notes": "Silky, rounded overdriven lead guitar tailored for jazz-rock fusion and Santana-style lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "60'sClean",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "60s",
+        "surf",
+        "clean"
+      ],
+      "notes": "Spring-reverb-styled 60s clean electric guitar for surf instrumentals and retro pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Live! ClassicGtr",
+      "voiceType": "Live!",
+      "tags": [
+        "guitar",
+        "classical",
+        "nylon",
+        "solo",
+        "spanish"
+      ],
+      "notes": "Concert classical nylon-string guitar with rich woody resonance for Spanish and classical works"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VintageOpen",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "jangle",
+        "open",
+        "60s"
+      ],
+      "notes": "Open, chimey vintage electric guitar voice for British Invasion and jangle-pop chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "FolkGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "steel-string",
+        "folk",
+        "standard"
+      ],
+      "notes": "Balanced standard steel-string acoustic guitar for everyday folk and country accompaniment"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SolidChord",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "rhythm",
+        "clean",
+        "pop"
+      ],
+      "notes": "Crisp clean rhythm electric guitar voiced for clear full-chord voicings without muddiness"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VintageMute",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "palm-mute",
+        "retro",
+        "rhythm"
+      ],
+      "notes": "Palm-muted vintage electric guitar for chugging 60s/70s pop-rock bass-and-rhythm lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "PedalSteel",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "pedal-steel",
+        "country",
+        "ballad",
+        "crying"
+      ],
+      "notes": "Sweet, crying country pedal-steel guitar tone for Nashville ballads and country waltzes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "LeadGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "distortion",
+        "solo",
+        "rock"
+      ],
+      "notes": "Focused distorted lead guitar that sustains smoothly for melodic rock solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "ChorusGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "chorus",
+        "80s",
+        "ballad"
+      ],
+      "notes": "Lush 80s stereo-chorus clean electric guitar for power-ballad arpeggios and sophisti-pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "VintageTrem",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "tremolo",
+        "60s",
+        "americana"
+      ],
+      "notes": "Pulsing amp-tremolo vintage electric guitar for spaghetti-western, swamp pop, and soul ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "OctaveGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "jazz",
+        "octave",
+        "wes",
+        "smooth"
+      ],
+      "notes": "Hollow-body jazz guitar doubled at the octave for classic Wes Montgomery-style jazz solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "DeepChorus",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "chorus",
+        "ambient",
+        "dreamy"
+      ],
+      "notes": "Deeply modulated stereo-chorus clean guitar for dreamy new-wave and ambient pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "TremoloGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "tremolo",
+        "retro",
+        "ballad"
+      ],
+      "notes": "Smooth tremolo-modulated clean electric guitar for nostalgic 50s/60s slow dances"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "HeavyStack",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "high-gain",
+        "metal",
+        "hard-rock"
+      ],
+      "notes": "Aggressive, full-stack high-gain guitar for heavy rock riffs and arena leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "BrightClean",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "clean",
+        "bright",
+        "pop"
+      ],
+      "notes": "Sparkling bridge-position clean electric guitar for crisp pop and reggae skanks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "WahGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "wah",
+        "funk",
+        "70s"
+      ],
+      "notes": "Touch-sensitive auto-wah electric guitar for 70s funk leads, soul, and disco fills"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Distortion",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "distortion",
+        "rock",
+        "standard"
+      ],
+      "notes": "Classic distortion electric guitar for rock leads and driving riffs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Elec.12Str",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "12-string",
+        "jangle",
+        "60s"
+      ],
+      "notes": "Chimey Rickenbacker-style electric 12-string guitar for 60s folk-rock and jangle pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "FeedbackGtr",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "feedback",
+        "rock",
+        "lead"
+      ],
+      "notes": "Distorted rock guitar that blooms into harmonic amp feedback on sustained notes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "18String",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "acoustic",
+        "multi-string",
+        "lush",
+        "layered"
+      ],
+      "notes": "Ultra-wide layered acoustic multi-string guitar texture for rich strumming beds"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "MutedGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "palm-mute",
+        "pop",
+        "groove"
+      ],
+      "notes": "Tight palm-muted clean electric guitar for percussive 16th-note pop and R&B grooves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "FunkGuitar",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "funk",
+        "clean",
+        "rhythm"
+      ],
+      "notes": "Crisp clean single-coil guitar voiced for rhythmic funk and disco comping"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Overdrive",
+      "voiceType": "Regular",
+      "tags": [
+        "guitar",
+        "electric",
+        "overdrive",
+        "blues",
+        "rock"
+      ],
+      "notes": "Warm tube-style overdrive guitar for blues-rock fills and classic rock rhythm"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! FingerBass",
+      "voiceType": "Cool!",
+      "tags": [
+        "bass",
+        "electric",
+        "fingered",
+        "warm",
+        "versatile"
+      ],
+      "notes": "Dynamic fingerstyle electric bass with velocity pop nuance for left-hand split across pop and R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Aco.Bass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "upright",
+        "acoustic",
+        "jazz",
+        "swing"
+      ],
+      "notes": "Plucked upright acoustic double bass ideal for walking jazz basslines in left-hand split"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! DynoPickBass",
+      "voiceType": "Cool!",
+      "tags": [
+        "bass",
+        "electric",
+        "picked",
+        "rock",
+        "punchy"
+      ],
+      "notes": "Punchy plectrum-picked electric bass with velocity attack for driving rock and pop-punk"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Cool! Fretless",
+      "voiceType": "Cool!",
+      "tags": [
+        "bass",
+        "fretless",
+        "fusion",
+        "smooth",
+        "lyrical"
+      ],
+      "notes": "Expressive singing fretless electric bass for jazz fusion, 80s ballads, and melodic basslines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SlapBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "slap",
+        "funk",
+        "disco",
+        "percussive"
+      ],
+      "notes": "Thumb-slapped funk electric bass with bright snap for 70s/80s funk and dance-pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SubBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "sub",
+        "hip-hop",
+        "r&b"
+      ],
+      "notes": "Deep, smooth sub-frequency synth bass for hip-hop, modern R&B, and garage"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "HardBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "punchy",
+        "dance",
+        "electronic"
+      ],
+      "notes": "Aggressive, tight-attack synth bass tailored for Eurodance, techno, and club tracks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "ResoBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "resonant",
+        "acid",
+        "dance"
+      ],
+      "notes": "Filter-resonant analog synth bass for house, trance, and electro grooves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "RockBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "electric",
+        "rock",
+        "gritty",
+        "driving"
+      ],
+      "notes": "Gritty amped electric rock bass that anchors hard rock and classic rock splits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "SuperFretles",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "fretless",
+        "chorus",
+        "80s",
+        "ballad"
+      ],
+      "notes": "Chorus-enhanced fretless bass with smooth mwah sustain for 80s pop ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "PickBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "electric",
+        "picked",
+        "pop",
+        "country"
+      ],
+      "notes": "Clean picked electric bass with crisp definition for country, 60s beat, and pop-rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "FusionBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "electric",
+        "active",
+        "fusion",
+        "tight"
+      ],
+      "notes": "Tight, modern active-pickup electric bass for jazz-funk and contemporary gospel"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "Bass&Cymbal",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "upright",
+        "ride-cymbal",
+        "jazz",
+        "split"
+      ],
+      "notes": "Plucked upright jazz bass layered with ride cymbal ping for instant solo-player swing splits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "AnalogBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "analog",
+        "80s",
+        "fat"
+      ],
+      "notes": "Fat vintage analog synth bass for 80s synth-pop, boogie funk, and Italo-disco"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "DrySynBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "dry",
+        "tight",
+        "electro"
+      ],
+      "notes": "Tight, dry monophonic synth bass for crisp 80s electro and synth-funk lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "80'sSynBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "80s",
+        "pop",
+        "punchy"
+      ],
+      "notes": "Punchy classic 80s FM/analog synth bass for retro chart pop and dance"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "HiQBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "resonant",
+        "funk",
+        "squelchy"
+      ],
+      "notes": "Snappy envelope-filtered resonant synth bass for synth-funk and hip-hop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "FunkBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "electric",
+        "funk",
+        "slap",
+        "groove"
+      ],
+      "notes": "Bouncy funk electric bass with crisp attack for syncopated R&B and disco basslines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "MellowFinger",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "electric",
+        "fingered",
+        "warm",
+        "ballad"
+      ],
+      "notes": "Round, rolled-off fingerstyle bass ideal for Motown soul, reggae, and soft ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Guitar&Bass",
+      "bankPage": null,
+      "name": "ClickBass",
+      "voiceType": "Regular",
+      "tags": [
+        "bass",
+        "synth-bass",
+        "percussive",
+        "dance",
+        "sequence"
+      ],
+      "notes": "Click-attack sequenced synth bass that cuts cleanly through fast dance mixes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Sweet! TenorSax",
+      "voiceType": "Sweet!",
+      "tags": [
+        "saxophone",
+        "tenor-sax",
+        "solo",
+        "jazz",
+        "ballad"
+      ],
+      "notes": "Breath-rich solo tenor saxophone with natural vibrato for jazz standards, R&B, and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Sweet! AltoSax",
+      "voiceType": "Sweet!",
+      "tags": [
+        "saxophone",
+        "alto-sax",
+        "solo",
+        "smooth-jazz",
+        "pop"
+      ],
+      "notes": "Expressive solo alto saxophone with singing vibrato for smooth jazz, pop hooks, and soul"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Sweet! SopranoSax",
+      "voiceType": "Sweet!",
+      "tags": [
+        "saxophone",
+        "soprano-sax",
+        "solo",
+        "smooth-jazz",
+        "lyrical"
+      ],
+      "notes": "Silky, expressive soprano saxophone tailored for smooth jazz ballads and lyrical melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "GrowlSax",
+      "voiceType": "Regular",
+      "tags": [
+        "saxophone",
+        "tenor-sax",
+        "growl",
+        "rock",
+        "blues"
+      ],
+      "notes": "Raspy, growling rock-and-roll tenor sax for jump blues, 50s rock, and R&B solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "BaritoneSax",
+      "voiceType": "Regular",
+      "tags": [
+        "saxophone",
+        "baritone-sax",
+        "low",
+        "soul",
+        "big-band"
+      ],
+      "notes": "Deep, honking baritone saxophone for Motown/soul horn riffs and big-band bottom end"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Live! SaxSection",
+      "voiceType": "Live!",
+      "tags": [
+        "saxophone",
+        "section",
+        "big-band",
+        "swing",
+        "ensemble"
+      ],
+      "notes": "Lush stereo big-band saxophone section for Glenn Miller-style swing harmonies and horn lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "SopranoSax",
+      "voiceType": "Regular",
+      "tags": [
+        "saxophone",
+        "soprano-sax",
+        "clean",
+        "solo",
+        "pop"
+      ],
+      "notes": "Clean soprano saxophone suitable for ensemble layering and nimble melodic lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "TenorSax",
+      "voiceType": "Regular",
+      "tags": [
+        "saxophone",
+        "tenor-sax",
+        "clean",
+        "jazz",
+        "ensemble"
+      ],
+      "notes": "Balanced standard tenor saxophone for section layering and straightforward horn melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "AltoSax",
+      "voiceType": "Regular",
+      "tags": [
+        "saxophone",
+        "alto-sax",
+        "clean",
+        "jazz",
+        "pop"
+      ],
+      "notes": "Standard alto saxophone suited for horn-section blends and light jazz leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Live! SaxSection Soft",
+      "voiceType": "Live!",
+      "tags": [
+        "saxophone",
+        "section",
+        "soft",
+        "ballad",
+        "swing"
+      ],
+      "notes": "Mellow, velvety stereo sax section ideal for slow big-band ballads and lush background pads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Saxophone",
+      "bankPage": null,
+      "name": "Live! SaxSection Hard",
+      "voiceType": "Live!",
+      "tags": [
+        "saxophone",
+        "section",
+        "punchy",
+        "swing",
+        "jump"
+      ],
+      "notes": "Bright, biting stereo sax section for energetic big-band solis and upbeat swing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Sweet! Flute",
+      "voiceType": "Sweet!",
+      "tags": [
+        "flute",
+        "solo",
+        "expressive",
+        "classical",
+        "ballad"
+      ],
+      "notes": "Airy, realistic concert flute with natural breath and vibrato for jazz, classical, and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Sweet! Clarinet",
+      "voiceType": "Sweet!",
+      "tags": [
+        "clarinet",
+        "solo",
+        "swing",
+        "dixieland",
+        "classical"
+      ],
+      "notes": "Warm, woody solo clarinet with expressive vibrato for swing, klezmer, Dixieland, and classical"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Sweet! PanFlute",
+      "voiceType": "Sweet!",
+      "tags": [
+        "pan-flute",
+        "breathy",
+        "world",
+        "ballad",
+        "atmospheric"
+      ],
+      "notes": "Breathy, evocative pan flute with natural air attack for Andean folk and cinematic ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Sweet! Oboe",
+      "voiceType": "Sweet!",
+      "tags": [
+        "oboe",
+        "solo",
+        "classical",
+        "lyrical",
+        "soundtrack"
+      ],
+      "notes": "Plaintive, expressive solo oboe with sampled vibrato for classical adagios and film themes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "EnglishHorn",
+      "voiceType": "Regular",
+      "tags": [
+        "english-horn",
+        "woodwind",
+        "warm",
+        "pastoral",
+        "orchestral"
+      ],
+      "notes": "Mellow, autumnal English horn (cor anglais) for lyrical low-alto orchestral solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Bassoon",
+      "voiceType": "Regular",
+      "tags": [
+        "bassoon",
+        "woodwind",
+        "bass",
+        "classical",
+        "characterful"
+      ],
+      "notes": "Reedy, characterful solo bassoon for classical chamber lines and whimsical orchestral themes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Class.Flute",
+      "voiceType": "Regular",
+      "tags": [
+        "flute",
+        "classical",
+        "pure",
+        "solo",
+        "orchestral"
+      ],
+      "notes": "Pure, delicate classical flute with subtle vibrato for baroque and orchestral repertoire"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Piccolo",
+      "voiceType": "Regular",
+      "tags": [
+        "piccolo",
+        "woodwind",
+        "high",
+        "march",
+        "orchestral"
+      ],
+      "notes": "Brilliant high-register piccolo flute that sparkles over marches and symphonic tuttis"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "EthnicFlute",
+      "voiceType": "Regular",
+      "tags": [
+        "flute",
+        "ethnic",
+        "wooden",
+        "world",
+        "folk"
+      ],
+      "notes": "Warm wooden folk flute for Celtic, Mediterranean, and world-music melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "WoodwindEns",
+      "voiceType": "Regular",
+      "tags": [
+        "woodwinds",
+        "ensemble",
+        "classical",
+        "orchestral",
+        "warm"
+      ],
+      "notes": "Blended flute, oboe, clarinet, and bassoon choir for warm classical wind passages"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Shakuhachi",
+      "voiceType": "Regular",
+      "tags": [
+        "shakuhachi",
+        "japanese",
+        "bamboo-flute",
+        "breathy",
+        "world"
+      ],
+      "notes": "Expressive Japanese bamboo shakuhachi flute with dramatic breath pitch-bend character"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Clarinet",
+      "voiceType": "Regular",
+      "tags": [
+        "clarinet",
+        "woodwind",
+        "clean",
+        "ensemble",
+        "polka"
+      ],
+      "notes": "Clean standard clarinet voice for Alpine folk, polkas, and woodwind layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Flute",
+      "voiceType": "Regular",
+      "tags": [
+        "flute",
+        "woodwind",
+        "clean",
+        "light",
+        "pop"
+      ],
+      "notes": "Clean general-purpose concert flute for light pop, bossa nova, and layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "PanFlute",
+      "voiceType": "Regular",
+      "tags": [
+        "pan-flute",
+        "woodwind",
+        "smooth",
+        "easy-listening",
+        "world"
+      ],
+      "notes": "Smooth standard pan flute for easy-listening melodies and layered pads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Oboe",
+      "voiceType": "Regular",
+      "tags": [
+        "oboe",
+        "woodwind",
+        "clean",
+        "classical",
+        "ensemble"
+      ],
+      "notes": "Standard orchestral oboe voice for baroque lines and wind ensemble voicings"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Whistle",
+      "voiceType": "Regular",
+      "tags": [
+        "whistle",
+        "tin-whistle",
+        "celtic",
+        "irish",
+        "folk"
+      ],
+      "notes": "Bright Celtic tin whistle ideal for Irish jigs, reels, and folk ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Recorder",
+      "voiceType": "Regular",
+      "tags": [
+        "recorder",
+        "baroque",
+        "early-music",
+        "folk",
+        "gentle"
+      ],
+      "notes": "Gentle wooden soprano recorder for Renaissance, baroque, and children's songs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Ocarina",
+      "voiceType": "Regular",
+      "tags": [
+        "ocarina",
+        "folk",
+        "pure",
+        "gentle",
+        "soundtrack"
+      ],
+      "notes": "Pure, rounded vessel-flute ocarina tone for gentle folk and nostalgic melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Flute & Woodwind",
+      "bankPage": null,
+      "name": "Bagpipe",
+      "voiceType": "Regular",
+      "tags": [
+        "bagpipe",
+        "scottish",
+        "celtic",
+        "drone",
+        "march"
+      ],
+      "notes": "Traditional Highland bagpipe chanter tone for Scottish marches and Celtic anthems"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Natural! PipeOrganP",
+      "voiceType": "Natural!",
+      "tags": [
+        "pipe-organ",
+        "church",
+        "principal",
+        "sacred",
+        "classical"
+      ],
+      "notes": "Authentic cathedral principal chorus pipe organ for hymns, preludes, and sacred liturgy"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Natural! PipeOrgTu",
+      "voiceType": "Natural!",
+      "tags": [
+        "pipe-organ",
+        "tutti",
+        "cathedral",
+        "majestic",
+        "sacred"
+      ],
+      "notes": "Majestic full-tutti cathedral pipe organ with resonant Mixtures for grand wedding and hymn finales"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Cool! Organ",
+      "voiceType": "Cool!",
+      "tags": [
+        "organ",
+        "hammond",
+        "rotary",
+        "jazz",
+        "soul"
+      ],
+      "notes": "Expressive tonewheel drawbar organ with rotary speaker control for soul, blues, and pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Cool! JazzOrgan",
+      "voiceType": "Cool!",
+      "tags": [
+        "organ",
+        "hammond",
+        "jazz",
+        "percussive",
+        "swing"
+      ],
+      "notes": "Classic B3-style jazz organ with harmonic percussion for Jimmy Smith-style swing trios"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Cool! RotorOrgan",
+      "voiceType": "Cool!",
+      "tags": [
+        "organ",
+        "hammond",
+        "leslie",
+        "fast-rotary",
+        "gospel"
+      ],
+      "notes": "Swirling fast-Leslie tonewheel organ ideal for gospel swells, soul ballads, and R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Cool! FullRocker",
+      "voiceType": "Cool!",
+      "tags": [
+        "organ",
+        "rock",
+        "overdrive",
+        "leslie",
+        "classic-rock"
+      ],
+      "notes": "Gritty overdriven tonewheel rock organ for Deep Purple-style classic rock riffs and solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "StadiumOrg",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "stadium",
+        "sports",
+        "bright",
+        "fanfare"
+      ],
+      "notes": "Bright theatrical ballpark organ for stadium fanfares and cheerful retro tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "RotaryDrive",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "overdrive",
+        "rock",
+        "rotary",
+        "blues"
+      ],
+      "notes": "Tube-driven rotary tonewheel organ for blues-rock jams and energetic R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "RockOrgan1",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "rock",
+        "bright",
+        "full-drawbar",
+        "70s"
+      ],
+      "notes": "Full-drawbar rock organ voice that cuts boldly through electric guitar mixes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "DanceOrgan",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "house",
+        "percussive",
+        "dance",
+        "90s"
+      ],
+      "notes": "Punchy percussive M1-style house organ for 90s club basslines and dance chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "GospelOrg",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "gospel",
+        "soul",
+        "leslie",
+        "worship"
+      ],
+      "notes": "Rich, soulful full-drawbar tonewheel organ tailored for upbeat praise and gospel"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "JazzOrgan1",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "jazz",
+        "drawbar",
+        "clean",
+        "lounge"
+      ],
+      "notes": "Clean traditional jazz drawbar registration with crisp 3rd-harmonic percussion"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "PurpleOrg",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "hard-rock",
+        "distortion",
+        "70s",
+        "riff"
+      ],
+      "notes": "Crunch-driven 70s British hard-rock tonewheel organ for heavy classic-rock riffs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Elec.Organ",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "combo",
+        "electronic",
+        "easy-listening",
+        "ballroom"
+      ],
+      "notes": "Smooth electronic home-organ registration suited for ballroom and easy listening"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "DrawbarOrg",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "drawbar",
+        "balanced",
+        "pop",
+        "soul"
+      ],
+      "notes": "Balanced mid-drawbar tonewheel organ for background comping in pop and soul"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "JazzOrgan2",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "jazz",
+        "warm",
+        "mellow",
+        "swing"
+      ],
+      "notes": "Warmer, lower-drawbar jazz organ setting for smoky club ballads and walking-bass comping"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "RockOrgan2",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "rock",
+        "chorus",
+        "60s",
+        "garage"
+      ],
+      "notes": "Bright 60s/70s rock organ tone for classic pop-rock and upbeat rhythm parts"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "ClickOrgan",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "key-click",
+        "funk",
+        "percussive",
+        "soul-jazz"
+      ],
+      "notes": "Snappy key-click tonewheel organ great for syncopated soul-jazz and funk grooves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "MellowDraw",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "mellow",
+        "pad",
+        "ballad",
+        "soul"
+      ],
+      "notes": "Soft 8-foot and 16-foot flute-drawbar pad for subtle warmth beneath country and soul ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "BrightDraw",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "bright",
+        "upper-drawbars",
+        "pop",
+        "gospel"
+      ],
+      "notes": "Sparkling upper-drawbar tonewheel setting for joyful gospel shouts and pop fills"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "60'sOrgan",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "combo",
+        "vox",
+        "farfisa",
+        "60s"
+      ],
+      "notes": "Buzzy 60s transistor combo organ (Vox/Farfisa style) for garage rock, surf, and Ska"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "JazzOrgan3",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "jazz",
+        "rotary",
+        "lounge",
+        "bossa"
+      ],
+      "notes": "Smooth rotary lounge organ ideal for organ samba, bossa nova, and cocktail swing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Tibia 16+4",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "theatre",
+        "tibia",
+        "vibrato",
+        "ballroom"
+      ],
+      "notes": "Lush 16'+4' theatre-organ tibia pipes with rich tremulant for ballroom waltzes and foxtrots"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "Tibia Full",
+      "voiceType": "Regular",
+      "tags": [
+        "organ",
+        "theatre",
+        "wurlitzer",
+        "grand",
+        "showtune"
+      ],
+      "notes": "Grand full-registration cinema/theatre pipe organ for showtunes and nostalgic standards"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "ChapelOrgn1",
+      "voiceType": "Regular",
+      "tags": [
+        "pipe-organ",
+        "chapel",
+        "soft",
+        "hymn",
+        "sacred"
+      ],
+      "notes": "Gentle small-chapel flute/diapason pipe organ for quiet hymns and liturgical accompaniment"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "ChapelOrgn2",
+      "voiceType": "Regular",
+      "tags": [
+        "pipe-organ",
+        "chapel",
+        "medium",
+        "choral",
+        "sacred"
+      ],
+      "notes": "Medium church pipe organ registration balanced for congregational hymn singing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "ChapelOrgn3",
+      "voiceType": "Regular",
+      "tags": [
+        "pipe-organ",
+        "chapel",
+        "bright",
+        "baroque",
+        "sacred"
+      ],
+      "notes": "Bright baroque-voiced church organ suited for Bach chorales and festive recessionals"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "PipeOrgan",
+      "voiceType": "Regular",
+      "tags": [
+        "pipe-organ",
+        "classical",
+        "standard",
+        "church",
+        "sacred"
+      ],
+      "notes": "Classic general-purpose church pipe organ for traditional sacred and classical works"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Organ",
+      "bankPage": null,
+      "name": "ReedOrgan",
+      "voiceType": "Regular",
+      "tags": [
+        "reed-organ",
+        "harmonium",
+        "pump-organ",
+        "folk",
+        "hymn"
+      ],
+      "notes": "Nostalgic 19th-century parlor pump-organ (harmonium) for folk hymns and period songs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "JazzDraw!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "jazz",
+        "b3",
+        "customizable"
+      ],
+      "notes": "Interactive 9-footage Organ Flutes preset voiced with classic 888000000 jazz drawbars and percussion"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "BluesOrgan!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "blues",
+        "soulful",
+        "rotary"
+      ],
+      "notes": "Soulful Organ Flutes drawbar preset with warm midrange grit for slow blues and R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "SixteenOne!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "16-and-1",
+        "hollow",
+        "jazz"
+      ],
+      "notes": "Distinctive hollow 16'+1' outer-drawbar registration for classic soul-jazz and gospel comping"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "EvenBars!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "theatre",
+        "smooth",
+        "ballroom"
+      ],
+      "notes": "Smooth even-harmonic drawbar registration suited for ballroom swing and lounge melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "PopOrgan!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "pop",
+        "bright",
+        "versatile"
+      ],
+      "notes": "Clean, upbeat pop drawbar preset ready for live footage tweaking on the LCD"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "RockingOrg!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "rock",
+        "full",
+        "rotary"
+      ],
+      "notes": "Full, punchy rock drawbar preset with rotary drive for energetic rock and soul"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "Percussive!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "percussion",
+        "jazz",
+        "funk"
+      ],
+      "notes": "Snappy harmonic-percussion Organ Flutes preset emphasizing crisp attack on single-note solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "GospelOrg!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "gospel",
+        "praise",
+        "full"
+      ],
+      "notes": "Rich, soaring gospel drawbar registration with lush rotary chorus for church and worship"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "PadOrgan!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "warm",
+        "pad",
+        "ballad"
+      ],
+      "notes": "Gentle fundamental-drawbar pad preset for discreet harmonic support in ballads and hymns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "OrganFlutes",
+      "bankPage": null,
+      "name": "FullRanks!",
+      "voiceType": "Organ Flutes",
+      "tags": [
+        "organ-flutes",
+        "drawbar",
+        "all-bars-out",
+        "powerful",
+        "finale"
+      ],
+      "notes": "All-drawbars-out maximum tonewheel registration for roaring climaxes and shout choruses"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Sweet! Trumpet",
+      "voiceType": "Sweet!",
+      "tags": [
+        "trumpet",
+        "solo",
+        "expressive",
+        "jazz",
+        "ballad"
+      ],
+      "notes": "Warm, lyrical solo trumpet with natural vibrato for jazz standards, mariachi, and ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Sweet! Trombone",
+      "voiceType": "Sweet!",
+      "tags": [
+        "trombone",
+        "solo",
+        "smooth",
+        "swing",
+        "ballad"
+      ],
+      "notes": "Velvety solo slide trombone with singing vibrato for Tommy Dorsey-style swing ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Sweet! MutedTrump",
+      "voiceType": "Sweet!",
+      "tags": [
+        "trumpet",
+        "harmon-mute",
+        "miles",
+        "cool-jazz",
+        "intimate"
+      ],
+      "notes": "Intimate Harmon-muted trumpet with smoky buzz for cool jazz and late-night ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Sweet! FlugelHorn",
+      "voiceType": "Sweet!",
+      "tags": [
+        "flugelhorn",
+        "solo",
+        "mellow",
+        "ballad",
+        "smooth-jazz"
+      ],
+      "notes": "Dark, velvety solo flugelhorn ideal for Bacharach pop, smooth jazz, and romantic leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "JazzTrumpet",
+      "voiceType": "Regular",
+      "tags": [
+        "trumpet",
+        "solo",
+        "bright",
+        "swing",
+        "latin"
+      ],
+      "notes": "Bright, agile jazz trumpet voice for bebop lines, salsa solos, and upbeat swing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "SoloTrumpet",
+      "voiceType": "Regular",
+      "tags": [
+        "trumpet",
+        "solo",
+        "classical",
+        "fanfare",
+        "march"
+      ],
+      "notes": "Clear classical solo trumpet suited for ceremonial fanfares, marches, and hymn descants"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Trombone",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "brass",
+        "clean",
+        "section",
+        "swing"
+      ],
+      "notes": "Clean standard trombone voice for brass section layering and Dixieland lines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "SoloTromb",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "solo",
+        "focused",
+        "jazz",
+        "march"
+      ],
+      "notes": "Focused solo tenor trombone for melodic brass leads and traditional band parts"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "SoftTromb",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "mellow",
+        "soft",
+        "ballad",
+        "lounge"
+      ],
+      "notes": "Gently played soft trombone suited for relaxed lounge jazz and warm chord voicings"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "MellowTromb",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "warm",
+        "ballad",
+        "chorale",
+        "brass"
+      ],
+      "notes": "Round, dark-toned trombone ideal for brass chorales and smooth background pads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "MutedTrump",
+      "voiceType": "Regular",
+      "tags": [
+        "trumpet",
+        "cup-mute",
+        "swing",
+        "retro",
+        "ensemble"
+      ],
+      "notes": "Classic cup/straight-muted trumpet for vintage swing melodies and novelty arrangements"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "BaritonHorn",
+      "voiceType": "Regular",
+      "tags": [
+        "baritone-horn",
+        "euphonium",
+        "brass-band",
+        "warm",
+        "march"
+      ],
+      "notes": "Rich, lyrical baritone/euphonium voice for British brass-band themes and alpine polkas"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "BaritonHit",
+      "voiceType": "Regular",
+      "tags": [
+        "baritone-horn",
+        "punchy",
+        "polka",
+        "oompah",
+        "folk"
+      ],
+      "notes": "Punchy, accented baritone horn tailored for lively Oktoberfest polkas and marches"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "AlpBass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass-bass",
+        "alpine",
+        "polka",
+        "oompah",
+        "tuba"
+      ],
+      "notes": "Bouncy alpine brass bass voice designed for oompah left-hand lines in Volksmusik and polkas"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "FlugelHorn",
+      "voiceType": "Regular",
+      "tags": [
+        "flugelhorn",
+        "mellow",
+        "clean",
+        "ensemble",
+        "easy-listening"
+      ],
+      "notes": "Smooth standard flugelhorn for easy-listening melodies and warm horn layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Trumpet",
+      "bankPage": null,
+      "name": "Tuba",
+      "voiceType": "Regular",
+      "tags": [
+        "tuba",
+        "brass-bass",
+        "march",
+        "polka",
+        "dixieland"
+      ],
+      "notes": "Deep, round concert tuba for marches, polkas, and Dixieland two-beat basslines"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Live! HyperBrass",
+      "voiceType": "Live!",
+      "tags": [
+        "brass",
+        "section",
+        "punchy",
+        "funk",
+        "pop"
+      ],
+      "notes": "Brassy, high-energy stereo horn section for R&B stabs, Earth Wind & Fire riffs, and salsa"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Live! PopBrass",
+      "voiceType": "Live!",
+      "tags": [
+        "brass",
+        "section",
+        "tight",
+        "pop",
+        "soul"
+      ],
+      "notes": "Crisp stereo trumpet-and-sax/trombone pop horn section for Motown, soul, and upbeat chart hits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Live! OctaveBrass",
+      "voiceType": "Live!",
+      "tags": [
+        "brass",
+        "section",
+        "octave",
+        "big-band",
+        "powerful"
+      ],
+      "notes": "Commanding octave-stacked stereo brass section for bold big-band tuttis and Latin mambos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Live! FrenchHorns",
+      "voiceType": "Live!",
+      "tags": [
+        "french-horn",
+        "ensemble",
+        "orchestral",
+        "cinematic",
+        "majestic"
+      ],
+      "notes": "Noble stereo orchestral French horn choir for epic film themes, classical scores, and hymns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BrassCombo",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "horn-section",
+        "sax-and-brass",
+        "soul",
+        "r&b"
+      ],
+      "notes": "Blended small-group trumpet, sax, and trombone combo for tight soul and blues-band horns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BrassSection",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "standard",
+        "pop",
+        "big-band"
+      ],
+      "notes": "Versatile general-purpose brass section for pop arrangements, swing, and showtunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "NaturalBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "orchestral",
+        "classical",
+        "warm"
+      ],
+      "notes": "Natural, unhyped orchestral brass ensemble suited for symphonic works and sacred music"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Sforzando",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "sforzando",
+        "swell",
+        "dramatic",
+        "fanfare"
+      ],
+      "notes": "Dynamic sforzando brass attack followed by a dramatic crescendo swell for big-band and film hits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BigBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "wide",
+        "big-band",
+        "swing"
+      ],
+      "notes": "Wide, full-bodied brass section for classic swing big-band shout choruses"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BallroomBrs",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "ballroom",
+        "smooth",
+        "foxtrot",
+        "latin"
+      ],
+      "notes": "Polished ballroom dance-band brass voiced for foxtrots, quicksteps, and cha-chas"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BrightBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "bright",
+        "latin",
+        "disco"
+      ],
+      "notes": "Brilliant, cutting brass ensemble for salsa, disco horn hooks, and festive fanfares"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "MellowBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "warm",
+        "ballad",
+        "chorale"
+      ],
+      "notes": "Soft, rounded brass choir for gentle ballad backgrounds and solemn brass chorales"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "80'sBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "80s",
+        "pop",
+        "analog",
+        "punchy"
+      ],
+      "notes": "Iconic 80s analog polysynth brass for synth-pop hooks, Toto/Van Halen stabs, and R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "SoftBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "soft",
+        "pad",
+        "warm",
+        "lounge"
+      ],
+      "notes": "Velvety muted/soft brass ensemble that sits discreetly behind vocals and piano"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "FullHorns",
+      "voiceType": "Regular",
+      "tags": [
+        "french-horn",
+        "brass",
+        "lush",
+        "orchestral",
+        "hymn"
+      ],
+      "notes": "Rich, full French horn and low-brass blend for majestic orchestral pads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "SmoothTromb",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "section",
+        "smooth",
+        "swing",
+        "ballad"
+      ],
+      "notes": "Lush four-part trombone choir for velvety Glenn Miller/Tommy Dorsey ballroom chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "HighBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "trumpet",
+        "section",
+        "high",
+        "fanfare",
+        "latin"
+      ],
+      "notes": "Bright upper-register trumpet ensemble for soaring mariachi, Latin, and fanfare leads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "OberBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "oberheim",
+        "analog",
+        "80s",
+        "fat"
+      ],
+      "notes": "Fat vintage Oberheim-style stereo analog synth brass for 80s rock and funk-pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "TrumpetEns",
+      "voiceType": "Regular",
+      "tags": [
+        "trumpet",
+        "ensemble",
+        "fanfare",
+        "classical",
+        "ceremonial"
+      ],
+      "notes": "Crisp multi-trumpet ensemble for regal fanfares, marches, and baroque festive pieces"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "MellowHorns",
+      "voiceType": "Regular",
+      "tags": [
+        "french-horn",
+        "warm",
+        "pastoral",
+        "soundtrack",
+        "pad"
+      ],
+      "notes": "Soft, warm French horn pad ideal for cinematic underscoring and reflective hymns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "BigBandBrs",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "big-band",
+        "swing",
+        "punchy",
+        "jazz"
+      ],
+      "notes": "Classic swing-era big-band brass section for punchy syncopated jazz ensemble hits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "PopBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "section",
+        "pop",
+        "clean",
+        "upbeat"
+      ],
+      "notes": "Clean standard pop brass section for backing riffs and layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "AnalogBrs",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "analog",
+        "warm",
+        "retro",
+        "80s"
+      ],
+      "notes": "Warm vintage analog synth-brass pad for 80s ballads, R&B, and retro electronic tracks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "Trb.Section",
+      "voiceType": "Regular",
+      "tags": [
+        "trombone",
+        "section",
+        "big-band",
+        "march",
+        "warm"
+      ],
+      "notes": "Focused trombone section for big-band inner harmonies, marches, and gospel brass"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "SmallBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "brass",
+        "small-group",
+        "tight",
+        "soul",
+        "ska"
+      ],
+      "notes": "Compact two- or three-horn brass group for ska, reggae, and intimate club soul"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "SoftAnalog",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "soft",
+        "pad",
+        "80s",
+        "dreamy"
+      ],
+      "notes": "Gentle slow-filter analog synth-brass pad for lush 80s quiet-storm and synthwave chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "FunkyAnalog",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "funk",
+        "snappy",
+        "boogie",
+        "80s"
+      ],
+      "notes": "Snappy filter-envelope synth brass tailored for 80s boogie-funk and R&B synth stabs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "TechnoBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "dance",
+        "rave",
+        "trance",
+        "bright"
+      ],
+      "notes": "Aggressive, bright electronic synth-brass stab for Eurodance and 90s club hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Brass",
+      "bankPage": null,
+      "name": "SynthBrass",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-brass",
+        "standard",
+        "80s",
+        "pop",
+        "dance"
+      ],
+      "notes": "Classic all-purpose synthesizer brass patch for 80s/90s pop and dance"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "Musette",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "musette",
+        "french",
+        "waltz",
+        "cafe"
+      ],
+      "notes": "Shimmering triple-reed French musette accordion for Parisian cafe waltzes and chansons"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "TuttiAccrd",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "master",
+        "full",
+        "polka",
+        "tango"
+      ],
+      "notes": "Full master-register concert accordion with rich octave reeds for polkas and dramatic tangos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "SmallAccrd",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "folk",
+        "light",
+        "celtic",
+        "cajun"
+      ],
+      "notes": "Compact, lively folk accordion suited for Cajun, zydeco, Irish folk, and sea shanties"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "Accordion",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "standard",
+        "european",
+        "folk",
+        "polka"
+      ],
+      "notes": "Balanced standard piano-accordion tone for European folk, schlager, and tex-mex"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "TangoAccrd",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "tango",
+        "sharp",
+        "dramatic",
+        "latin"
+      ],
+      "notes": "Crisp, dry-tuned tango accordion with sharp reed bite for Argentine and ballroom tango"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "Steirisch",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "alpine",
+        "steirisch",
+        "polka",
+        "volksmusik"
+      ],
+      "notes": "Authentic Alpine Steirische diatonic button accordion for Oberkrainer polkas and waltzes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "Bandoneon",
+      "voiceType": "Regular",
+      "tags": [
+        "bandoneon",
+        "tango",
+        "piazzolla",
+        "melancholic",
+        "argentine"
+      ],
+      "notes": "Plaintive, expressive Argentine bandoneon for Astor Piazzolla nuevo tango and milongas"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "SoftAccrd",
+      "voiceType": "Regular",
+      "tags": [
+        "accordion",
+        "mellow",
+        "single-reed",
+        "ballad",
+        "folk"
+      ],
+      "notes": "Warm, gentle clarinet-register accordion for lyrical folk ballads and subtle backing"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "Sweet! Harmonica",
+      "voiceType": "Sweet!",
+      "tags": [
+        "harmonica",
+        "chromatic",
+        "stevie",
+        "ballad",
+        "jazz"
+      ],
+      "notes": "Expressive chromatic harmonica with natural vibrato for Stevie Wonder-style soul, jazz, and pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "ModernHarp",
+      "voiceType": "Regular",
+      "tags": [
+        "harmonica",
+        "clean",
+        "folk",
+        "country",
+        "pop"
+      ],
+      "notes": "Clean diatonic harmonica suited for folk-rock intros, country melodies, and campfire tunes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Accordion & Harmonica",
+      "bankPage": null,
+      "name": "BluesHarp",
+      "voiceType": "Regular",
+      "tags": [
+        "harmonica",
+        "blues",
+        "gritty",
+        "shuffle",
+        "roots"
+      ],
+      "notes": "Gritty amplified Chicago blues-harp tone for 12-bar shuffles and blues-rock solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Live! Gospel",
+      "voiceType": "Live!",
+      "tags": [
+        "choir",
+        "gospel",
+        "vocal",
+        "energetic",
+        "praise"
+      ],
+      "notes": "Vibrant stereo gospel vocal choir ('Ooh/Aah') for uplifting praise, soul, and gospel choruses"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "HahChoir",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "vocal",
+        "classical",
+        "sacred",
+        "choral"
+      ],
+      "notes": "Clear choral 'Aah' ensemble suited for sacred hymns, classical masses, and majestic layering"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "SweetHeaven",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "vocal-pad",
+        "airy",
+        "worship",
+        "dreamy"
+      ],
+      "notes": "Luminous, angelic choir-and-bell synth pad ideal for modern worship and tender ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "DreamHeaven",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "ethereal",
+        "shimmering",
+        "ambient",
+        "ballad"
+      ],
+      "notes": "Floating, crystalline heaven pad that adds spacious shimmer beneath acoustic or electric piano"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "GothicVox",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "dark",
+        "cinematic",
+        "gothic",
+        "dramatic"
+      ],
+      "notes": "Solemn, cathedral-voiced dark choir for dramatic film scores and classical crossover"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Choir",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "vocal",
+        "standard",
+        "hymn",
+        "pad"
+      ],
+      "notes": "Balanced standard vocal choir voice for general choral parts and piano-plus-choir layers"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "AirChoir",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "breathy",
+        "airy",
+        "pad",
+        "ambient"
+      ],
+      "notes": "Whispery, breath-infused vocal pad for ethereal pop, new-age, and atmospheric intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "VoxHumana",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "synth-vox",
+        "vintage",
+        "80s",
+        "retro"
+      ],
+      "notes": "Classic vintage string/vocal-machine choir sound for 80s synth-pop and ambient tracks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Voices",
+      "voiceType": "Regular",
+      "tags": [
+        "choir",
+        "synth-voice",
+        "smooth",
+        "pad",
+        "80s"
+      ],
+      "notes": "Smooth synthesized vocal ensemble pad for dreamy 80s ballads and soft background chords"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Insomnia",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "dance",
+        "trance",
+        "atmospheric",
+        "90s"
+      ],
+      "notes": "Moody, evolving 90s club/trance pad inspired by classic Ibiza electronic anthems"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Skydiver",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "sweeping",
+        "bright",
+        "electronic",
+        "cinematic"
+      ],
+      "notes": "Expansive, soaring filter-sweep synth pad for uplifting electronic and soundtrack builds"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "NeoWarmPad",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "warm",
+        "analog",
+        "worship",
+        "ballad"
+      ],
+      "notes": "Silky, enveloping warm analog-style pad that glues together ballad and worship chord changes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "CyberPad",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "digital",
+        "futuristic",
+        "sci-fi",
+        "evolving"
+      ],
+      "notes": "Modulating digital texture pad for futuristic soundscapes and modern electronic intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Wave2001",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "wavetable",
+        "glassy",
+        "evolving",
+        "new-age"
+      ],
+      "notes": "Evolving PPG/wavetable-style digital pad with subtle harmonic motion for new-age and pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "FarEast",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "oriental",
+        "bell-pad",
+        "world",
+        "meditative"
+      ],
+      "notes": "Pentatonic-friendly bell-and-silk atmospheric pad evoking East Asian cinematic landscapes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Atmosphere",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "ambient",
+        "guitar-pad",
+        "airy",
+        "spacious"
+      ],
+      "notes": "Warm ambient pad with subtle plucked attack for dreamy soundtracks and chillout"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "XenonPad",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "lush",
+        "stereo",
+        "analog",
+        "synthwave"
+      ],
+      "notes": "Wide stereo analog polysynth pad for 80s synthwave, pop ballads, and lush underscores"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Equinox",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "jarre",
+        "phaser",
+        "electronic",
+        "space"
+      ],
+      "notes": "Swirling cosmic analog pad inspired by classic 70s/80s French electronic music"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "GlassPad",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "glassy",
+        "crystalline",
+        "bright",
+        "new-age"
+      ],
+      "notes": "Shimmering, bell-infused glass synth pad for delicate intros and winter/holiday themes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Fantasia",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "bell-pad",
+        "d50",
+        "80s",
+        "magical"
+      ],
+      "notes": "Iconic 80s D-50-style digital bell-and-warm-pad hybrid for magical ballad melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "DX Pad",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "fm",
+        "smooth",
+        "80s",
+        "warm"
+      ],
+      "notes": "Clean, warm FM synthesizer pad that layers cleanly without muddying acoustic instruments"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Symbiont",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "evolving",
+        "dark",
+        "cinematic",
+        "ambient"
+      ],
+      "notes": "Deep, slowly morphing ambient synth pad for suspenseful cues and modern chillout"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Stargate",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "space",
+        "sweeping",
+        "sci-fi",
+        "lush"
+      ],
+      "notes": "Vast, resonant cosmic synth pad for cinematic sci-fi intros and progressive rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Area51",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "mysterious",
+        "sci-fi",
+        "texture",
+        "ambient"
+      ],
+      "notes": "Eerie, otherworldly modulating pad texture for mysterious intros and electronic breakdowns"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "DarkMoon",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "dark",
+        "warm",
+        "low",
+        "moody"
+      ],
+      "notes": "Velvety, low-pass filtered dark analog pad for moody trip-hop, R&B, and quiet reflection"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Ionosphere",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "airy",
+        "high",
+        "shimmering",
+        "ambient"
+      ],
+      "notes": "High-altitude, shimmering atmospheric pad that floats lightly above piano voicings"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "GoldenAge",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "warm",
+        "brassy-pad",
+        "majestic",
+        "cinematic"
+      ],
+      "notes": "Rich, noble analog pad with subtle brass warmth for uplifting themes and worship"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Solaris",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "radiant",
+        "evolving",
+        "space",
+        "new-age"
+      ],
+      "notes": "Warm, slowly brightening celestial pad for meditative pieces and ambient transitions"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "TimeTravel",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "motion",
+        "rhythmic",
+        "electronic",
+        "sci-fi"
+      ],
+      "notes": "Animated, subtly pulsing synth pad for modern pop intros and electronic scores"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Millennium",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "lush",
+        "modern",
+        "bright",
+        "anthem"
+      ],
+      "notes": "Broad, polished stereo synth pad for turn-of-the-millennium pop and trance ballads"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Choir&Pad",
+      "bankPage": null,
+      "name": "Dunes",
+      "voiceType": "Regular",
+      "tags": [
+        "pad",
+        "warm",
+        "desert",
+        "cinematic",
+        "world"
+      ],
+      "notes": "Sweeping, sun-baked atmospheric pad suited for world-fusion and epic film landscapes"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Oxygen",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "analog",
+        "electronic",
+        "jarre",
+        "smooth"
+      ],
+      "notes": "Expressive vintage analog synth lead inspired by 70s electronic classics"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Matrix",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "saw",
+        "trance",
+        "dance",
+        "driving"
+      ],
+      "notes": "Thick, detuned multi-saw synth lead for Eurotrance, club anthems, and EDM hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "WireLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "sync",
+        "edgy",
+        "rock",
+        "80s"
+      ],
+      "notes": "Biting oscillator-sync lead synth that cuts like an electric guitar in 80s rock and electro"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "HipLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "sine",
+        "whistle",
+        "hip-hop",
+        "g-funk"
+      ],
+      "notes": "Smooth portamento sine/triangle whistle lead tailored for West Coast hip-hop and 90s R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "HopLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "funky",
+        "analog",
+        "hip-hop",
+        "r&b"
+      ],
+      "notes": "Snappy monophonic analog synth lead for hip-hop hooks and modern funk solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "FireWire",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "aggressive",
+        "dance",
+        "electro",
+        "bright"
+      ],
+      "notes": "Searing, high-energy electronic lead synth for techno, electro, and fast dance riffs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Analogon",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "fat",
+        "analog",
+        "retro",
+        "prog"
+      ],
+      "notes": "Fat vintage dual-oscillator analog synth lead for progressive rock and 80s synth solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Blaster",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "punchy",
+        "brassy",
+        "dance",
+        "80s"
+      ],
+      "notes": "Punchy, resonant synth lead/poly patch for bold synth-pop riffs and arcade-era hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "SFXKit1",
+      "voiceType": "SFX Kit",
+      "tags": [
+        "sfx",
+        "sound-effects",
+        "foley",
+        "novelty",
+        "kit"
+      ],
+      "notes": "Keyboard-mapped sound effects kit (footsteps, door, thunder, applause) for theatrical cues"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "SFXKit2",
+      "voiceType": "SFX Kit",
+      "tags": [
+        "sfx",
+        "sound-effects",
+        "sci-fi",
+        "foley",
+        "kit"
+      ],
+      "notes": "Extended sound effects kit (lasers, sirens, animals, machines) for novelty and show FX"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Skyline",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "fusion",
+        "smooth",
+        "vocal-lead",
+        "80s"
+      ],
+      "notes": "Smooth, breathy fusion synth lead ideal for lyrical jazz-fusion and 80s soundtrack melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "SquareLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "square-wave",
+        "hollow",
+        "retro",
+        "chiptune"
+      ],
+      "notes": "Classic woody hollow square-wave analog lead for 70s/80s pop melodies and retro hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Saw.Lead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "sawtooth",
+        "bright",
+        "pop",
+        "dance"
+      ],
+      "notes": "Classic bright sawtooth synthesizer lead for versatile pop, funk, and dance melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "TinyLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "compact",
+        "blip",
+        "electro",
+        "minimal"
+      ],
+      "notes": "Focused, nimble small-oscillator synth lead for tight electro arpeggios and minimal pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "FunkyLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "funk",
+        "filter",
+        "boogie",
+        "70s"
+      ],
+      "notes": "Resonant Moog-style funk synth lead for P-Funk, Stevie-style solos, and modern boogie"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Paraglide",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "airy",
+        "gliding",
+        "new-age",
+        "chillout"
+      ],
+      "notes": "Breezy, gliding synth lead voice suited for chillout, smooth electronica, and pop intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Fargo",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "warm",
+        "analog",
+        "fifth",
+        "retro"
+      ],
+      "notes": "Rich analog synth lead voice with vintage warmth for 80s pop and soundtrack hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Portatone",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "mellow",
+        "flute-synth",
+        "vintage",
+        "lounge"
+      ],
+      "notes": "Nostalgic mellow vintage electronic lead tone reminiscent of classic early Yamaha keyboards"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "BigLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "supersaw",
+        "stadium",
+        "trance",
+        "anthem"
+      ],
+      "notes": "Massive stereo-detuned stadium synth lead for soaring Eurotrance and dance-pop choruses"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Warp",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "resonant",
+        "sweep",
+        "techno",
+        "acid"
+      ],
+      "notes": "Resonant filter-warping electronic synth for acid, techno, and futuristic club riffs"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Adrenaline",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "energetic",
+        "rave",
+        "trance",
+        "punchy"
+      ],
+      "notes": "High-impact rave/trance lead synth with sharp attack for driving club melodies"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Stardust",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-bell",
+        "sparkling",
+        "chime",
+        "dreamy",
+        "ballad"
+      ],
+      "notes": "Sparkling digital bell-synth voice for magical arpeggios, holiday tunes, and ballad intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "AeroLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "breathy",
+        "wind-synth",
+        "fusion",
+        "smooth"
+      ],
+      "notes": "Breathy wind-controller-style synth lead for expressive jazz-fusion solos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "MiniLead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "minimoog",
+        "fat",
+        "prog-rock",
+        "funk"
+      ],
+      "notes": "Iconic fat 70s Minimoog-style solo lead for prog-rock, funk, and classic R&B"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Impact",
+      "voiceType": "Regular",
+      "tags": [
+        "synth",
+        "bass-and-lead",
+        "punchy",
+        "80s",
+        "dance"
+      ],
+      "notes": "Hard-hitting bass-plus-lead synth voice for powerful unison riffs and dance hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "SunBell",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-bell",
+        "warm",
+        "pluck",
+        "tropical",
+        "new-age"
+      ],
+      "notes": "Warm, sunlit bell-pluck synth for upbeat pop countermelodies and relaxing instrumentals"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "UnderHeim",
+      "voiceType": "Regular",
+      "tags": [
+        "synth",
+        "analog",
+        "poly",
+        "80s",
+        "rock"
+      ],
+      "notes": "Punchy vintage analog bass-and-lead polysynth inspired by classic Oberheim tones"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "HiBias",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "lo-fi",
+        "tape",
+        "retro",
+        "indie"
+      ],
+      "notes": "Warm, tape-saturated analog square/pulse lead for indie electronic, chillwave, and hip-hop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Synth&FX",
+      "bankPage": null,
+      "name": "Vinylead",
+      "voiceType": "Regular",
+      "tags": [
+        "synth-lead",
+        "vintage",
+        "lo-fi",
+        "hip-hop",
+        "trip-hop"
+      ],
+      "notes": "Gritty vintage synth lead with lo-fi character suited for trip-hop and old-school beats"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Natural! Vibraphone",
+      "voiceType": "Natural!",
+      "tags": [
+        "vibraphone",
+        "mallet",
+        "jazz",
+        "lounge",
+        "warm"
+      ],
+      "notes": "Detailed stereo jazz vibraphone with natural metallic sustain for swing combos and bossa nova"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Natural! TremoloVibes",
+      "voiceType": "Natural!",
+      "tags": [
+        "vibraphone",
+        "tremolo",
+        "motor-on",
+        "jazz",
+        "ballad"
+      ],
+      "notes": "Lush motor-tremolo stereo vibraphone for shimmering jazz ballads and cocktail lounge"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Vibraphone",
+      "voiceType": "Regular",
+      "tags": [
+        "vibraphone",
+        "mallet",
+        "clean",
+        "jazz",
+        "pop"
+      ],
+      "notes": "Clean standard vibraphone voice for melodic mallet lines and doubling piano hooks"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "JazzVibes",
+      "voiceType": "Regular",
+      "tags": [
+        "vibraphone",
+        "mallet",
+        "dry",
+        "bebop",
+        "swing"
+      ],
+      "notes": "Crisp, focused jazz club vibraphone voiced for agile bebop and swing improvisations"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Marimba",
+      "voiceType": "Regular",
+      "tags": [
+        "marimba",
+        "wooden-mallet",
+        "latin",
+        "tropical",
+        "world"
+      ],
+      "notes": "Warm, resonant rosewood marimba for Latin melodies, tropical pop, and classical mallet works"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Xylophone",
+      "voiceType": "Regular",
+      "tags": [
+        "xylophone",
+        "bright-mallet",
+        "orchestral",
+        "novelty",
+        "ragtime"
+      ],
+      "notes": "Brisk, clattering wooden xylophone for lively novelty rags, polkas, and orchestral accents"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "SteelDrums",
+      "voiceType": "Regular",
+      "tags": [
+        "steel-drums",
+        "caribbean",
+        "calypso",
+        "island",
+        "tropical"
+      ],
+      "notes": "Sunny Trinidadian steelpan voice for calypso, soca, reggae, and island pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Celesta",
+      "voiceType": "Regular",
+      "tags": [
+        "celesta",
+        "bell",
+        "magical",
+        "classical",
+        "lullaby"
+      ],
+      "notes": "Delicate bell-plate celesta ('Nutcracker' tone) for lullabies, holiday songs, and magical intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Glocken",
+      "voiceType": "Regular",
+      "tags": [
+        "glockenspiel",
+        "bright-bell",
+        "orchestral",
+        "holiday",
+        "march"
+      ],
+      "notes": "Sparkling high metallic glockenspiel for doubling melodies, marches, and festive music"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "MusicBox",
+      "voiceType": "Regular",
+      "tags": [
+        "music-box",
+        "delicate",
+        "lullaby",
+        "nostalgic",
+        "chime"
+      ],
+      "notes": "Charming antique mechanical music-box tine sound for lullabies and intimate intros"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "TubularBell",
+      "voiceType": "Regular",
+      "tags": [
+        "tubular-bells",
+        "chimes",
+        "church",
+        "ceremonial",
+        "holiday"
+      ],
+      "notes": "Solemn orchestral church chimes (tubular bells) for weddings, holiday anthems, and grand finales"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Kalimba",
+      "voiceType": "Regular",
+      "tags": [
+        "kalimba",
+        "thumb-piano",
+        "african",
+        "world",
+        "gentle"
+      ],
+      "notes": "Plucked African thumb-piano (kalimba) with warm metallic tine resonance for world and pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Dulcimer",
+      "voiceType": "Regular",
+      "tags": [
+        "dulcimer",
+        "hammered",
+        "folk",
+        "celtic",
+        "acoustic"
+      ],
+      "notes": "Bright, ringing folk dulcimer suited for Celtic airs, medieval themes, and acoustic pop"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "Timpani",
+      "voiceType": "Regular",
+      "tags": [
+        "timpani",
+        "orchestral",
+        "kettledrum",
+        "classical",
+        "dramatic"
+      ],
+      "notes": "Thunderous pitched orchestral timpani for classical fanfares and dramatic cinematic rolls"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "StandardKit1",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "acoustic",
+        "pop",
+        "versatile"
+      ],
+      "notes": "Primary balanced acoustic drum kit mapped across the keyboard for general pop and rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "StandardKit2",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "acoustic",
+        "tight",
+        "studio"
+      ],
+      "notes": "Tighter alternate studio acoustic drum kit for crisp pop and R&B percussion"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "JazzKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "jazz",
+        "swing",
+        "acoustic"
+      ],
+      "notes": "Open, natural-tuned acoustic jazz drum kit for swing, bebop, and acoustic combos"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "BrushKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "brushes",
+        "ballad",
+        "jazz"
+      ],
+      "notes": "Intimate wire-brush snare drum kit for jazz ballads, bossa nova, and quiet lounge"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "HitKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "punchy",
+        "dance-pop",
+        "modern"
+      ],
+      "notes": "Punchy, processed modern pop/R&B drum kit with crisp snare hits"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "RoomKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "ambient-room",
+        "rock",
+        "live"
+      ],
+      "notes": "Live room-miked acoustic drum kit with natural ambience for classic rock and indie"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "RockKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "rock",
+        "heavy",
+        "powerful"
+      ],
+      "notes": "Hard-hitting rock drum kit with deep kick and cracking snare for rock and hard rock"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "ElectroKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "electronic",
+        "80s",
+        "synth-pop"
+      ],
+      "notes": "Classic 80s electronic Simmons/PCM drum kit for synth-pop, new wave, and boogie"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "AnalogKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "tr-808",
+        "hip-hop",
+        "electro"
+      ],
+      "notes": "Vintage analog TR-808/909-style drum machine kit for hip-hop, R&B, and electro"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "DanceKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "club",
+        "house",
+        "trance"
+      ],
+      "notes": "Punchy four-on-the-floor electronic club drum kit for house, trance, and Eurodance"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "SymphonyKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "orchestral",
+        "concert-percussion",
+        "classical"
+      ],
+      "notes": "Orchestral percussion kit featuring concert bass drum, crash cymbals, snare, and timpani"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "CubanKit",
+      "voiceType": "SFX Kit",
+      "tags": [
+        "percussion",
+        "kit",
+        "afro-cuban",
+        "salsa",
+        "latin"
+      ],
+      "notes": "Dedicated Afro-Cuban Latin percussion kit with congas, bongos, timbales, and claves"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "PopLatinKit",
+      "voiceType": "SFX Kit",
+      "tags": [
+        "percussion",
+        "kit",
+        "latin-pop",
+        "brazilian",
+        "world"
+      ],
+      "notes": "Modern Latin-pop and Brazilian percussion kit with shakers, surdo, pandeiro, and congas"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "ArabicKit",
+      "voiceType": "SFX Kit",
+      "tags": [
+        "percussion",
+        "kit",
+        "middle-eastern",
+        "darbuka",
+        "world"
+      ],
+      "notes": "Middle Eastern percussion kit featuring darbuka/doumbek, riq, frame drums, and finger cymbals"
+    },
+    {
+      "slotNumber": null,
+      "bankCategory": "Perc&Drum",
+      "bankPage": null,
+      "name": "StudioKit",
+      "voiceType": "Drums",
+      "tags": [
+        "drums",
+        "kit",
+        "studio",
+        "dry",
+        "funk"
+      ],
+      "notes": "Crisp, close-miked dry studio drum kit ideal for tight funk, fusion, and West Coast pop"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+Category,Voice Name,Voice Type
+Piano,GrandPiano1,Natural!
+Piano,GrandPiano2,Natural!
+Piano,BrightPiano,Natural!
+Piano,MellowPiano,Natural!
+Piano,RockPiano,Natural!
+Piano,HonkyTonk,Natural!
+Piano,Oct.Piano1,Natural!
+Piano,Oct.Piano2,Natural!
+Piano,Harpsichrd8',Natural!
+Piano,Hc8'+4',Natural!
+Piano,GrandPiano,Live!
+Piano,BrightPiano,Regular
+Piano,WarmGrand,Live!
+Piano,Oct.Piano1,Regular
+Piano,Oct.Piano2,Regular
+Piano,HonkyTonk,Regular
+Piano,Harpsichord,Regular
+Piano,GrandHarpsi,Regular
+Piano,MidiGrand,Regular
+Piano,Piano&Str,Natural!
+Piano,Piano&EP1,Natural!
+Piano,Harpsi&Str,Natural!
+Piano,CP80,Regular
+E.Piano,GalaxyEP,Cool!
+E.Piano,SuitcaseEP,Cool!
+E.Piano,PolarisEP,Regular
+E.Piano,JazzChorus,Regular
+E.Piano,HyperTines,Regular
+E.Piano,E.Piano,Cool!
+E.Piano,PhaseEP,Regular
+E.Piano,NewTines,Regular
+E.Piano,FunkEP,Regular
+E.Piano,ModernEP,Regular
+E.Piano,DX EP,Natural!
+E.Piano,E.Piano,Natural!
+E.Piano,TremoloEP,Natural!
+E.Piano,FunkyEP,Natural!
+E.Piano,StageEP,Regular
+E.Piano,DX Modern,Regular
+E.Piano,VintageEP,Regular
+E.Piano,VenusEP,Regular
+E.Piano,TremoloEP,Regular
+E.Piano,SuperDX,Regular
+E.Piano,Clavi,Regular
+E.Piano,WahClavi,Regular
+Strings,Strings,Live!
+Strings,Allegro,Live!
+Strings,Orchestra,Live!
+Strings,Symphon.Str,Regular
+Strings,Violin,Sweet!
+Strings,Orch.Horns,Regular
+Strings,Orch.Flute,Regular
+Strings,Orch.Oboe,Regular
+Strings,Tutti,Regular
+Strings,Strings,Regular
+Strings,OrchStrings,Regular
+Strings,Str.Quartet,Regular
+Strings,ConcertoStr,Regular
+Strings,AnalogStrs,Regular
+Strings,ChamberStrs,Regular
+Strings,BowStrings,Regular
+Strings,SlowStrings,Regular
+Strings,TremoloStrs,Regular
+Strings,MarcatoStrs,Regular
+Strings,SynStrings1,Regular
+Strings,SynStrings2,Regular
+Strings,PizzStrings,Regular
+Strings,Viola,Regular
+Strings,Cello,Regular
+Strings,Contrabass,Regular
+Strings,Harp,Regular
+Strings,Hackbrett,Regular
+Strings,Fiddle,Regular
+Strings,Banjo,Regular
+Strings,Sitar,Regular
+Strings,Koto,Regular
+Strings,Shamisen,Regular
+Strings,SoloViolin,Regular
+Strings,Orch.Hit,Regular
+Guitar&Bass,NylonGuitar,Live!
+Guitar&Bass,JazzGuitar,Cool!
+Guitar&Bass,Elec.Gtr,Cool!
+Guitar&Bass,SteelGuitar,Live!
+Guitar&Bass,DynoSteel1,Live!
+Guitar&Bass,Mandolin,Sweet!
+Guitar&Bass,FunkGuitar,Cool!
+Guitar&Bass,Stratsphere,Cool!
+Guitar&Bass,VintageLead,Cool!
+Guitar&Bass,PowerLead,Cool!
+Guitar&Bass,BluesGuitar,Cool!
+Guitar&Bass,RockGuitar,Regular
+Guitar&Bass,VintageStrum,Regular
+Guitar&Bass,12StrGuitar,Live!
+Guitar&Bass,DynoSteel2,Live!
+Guitar&Bass,CleanGuitar,Cool!
+Guitar&Bass,VodooLead,Regular
+Guitar&Bass,PowerChord,Regular
+Guitar&Bass,CampfireGtr,Regular
+Guitar&Bass,SolidGuitar,Regular
+Guitar&Bass,VintageAmp,Regular
+Guitar&Bass,AlohaGtr,Regular
+Guitar&Bass,CrunchGtr,Regular
+Guitar&Bass,SmoothLead,Regular
+Guitar&Bass,60'sClean,Regular
+Guitar&Bass,ClassicGtr,Live!
+Guitar&Bass,VintageOpen,Regular
+Guitar&Bass,FolkGuitar,Regular
+Guitar&Bass,SolidChord,Regular
+Guitar&Bass,VintageMute,Regular
+Guitar&Bass,PedalSteel,Regular
+Guitar&Bass,LeadGuitar,Regular
+Guitar&Bass,ChorusGtr,Regular
+Guitar&Bass,VintageTrem,Regular
+Guitar&Bass,OctaveGtr,Regular
+Guitar&Bass,DeepChorus,Regular
+Guitar&Bass,TremoloGtr,Regular
+Guitar&Bass,HeavyStack,Regular
+Guitar&Bass,BrightClean,Regular
+Guitar&Bass,WahGuitar,Regular
+Guitar&Bass,Distortion,Regular
+Guitar&Bass,Elec.12Str,Regular
+Guitar&Bass,FeedbackGtr,Regular
+Guitar&Bass,18String,Regular
+Guitar&Bass,MutedGuitar,Regular
+Guitar&Bass,FunkGuitar,Regular
+Guitar&Bass,Overdrive,Regular
+Guitar&Bass,SteelGuitar,MegaVoice
+Guitar&Bass,HiStringGtr,MegaVoice
+Guitar&Bass,12StrGuitar,MegaVoice
+Guitar&Bass,CleanGuitar,MegaVoice
+Guitar&Bass,Overdrive,MegaVoice
+Guitar&Bass,Distortion,MegaVoice
+Guitar&Bass,FingerBass,Cool!
+Guitar&Bass,Aco.Bass,Regular
+Guitar&Bass,DynoPickBass,Cool!
+Guitar&Bass,Fretless,Cool!
+Guitar&Bass,SlapBass,Regular
+Guitar&Bass,SubBass,Regular
+Guitar&Bass,HardBass,Regular
+Guitar&Bass,ResoBass,Regular
+Guitar&Bass,RockBass,Regular
+Guitar&Bass,SuperFretles,Regular
+Guitar&Bass,PickBass,Regular
+Guitar&Bass,FusionBass,Regular
+Guitar&Bass,Bass&Cymbal,Regular
+Guitar&Bass,AnalogBass,Regular
+Guitar&Bass,DrySynBass,Regular
+Guitar&Bass,80'sSynBass,Regular
+Guitar&Bass,HiQBass,Regular
+Guitar&Bass,FunkBass,Regular
+Guitar&Bass,MellowFinger,Regular
+Guitar&Bass,ClickBass,Regular
+Guitar&Bass,Aco.Bass,MegaVoice
+Guitar&Bass,FingerBass,MegaVoice
+Guitar&Bass,PickBass,MegaVoice
+Guitar&Bass,Fretless,MegaVoice
+Saxophone,TenorSax,Sweet!
+Saxophone,AltoSax,Sweet!
+Saxophone,SopranoSax,Sweet!
+Saxophone,GrowlSax,Regular
+Saxophone,BaritoneSax,Regular
+Saxophone,SaxSection,Live!
+Saxophone,SopranoSax,Regular
+Saxophone,TenorSax,Regular
+Saxophone,AltoSax,Regular
+Saxophone,SaxSection Soft,Live!
+Saxophone,SaxSection Hard,Live!
+Flute & Woodwind,Flute,Sweet!
+Flute & Woodwind,Clarinet,Sweet!
+Flute & Woodwind,PanFlute,Sweet!
+Flute & Woodwind,Oboe,Sweet!
+Flute & Woodwind,EnglishHorn,Regular
+Flute & Woodwind,Bassoon,Regular
+Flute & Woodwind,Class.Flute,Regular
+Flute & Woodwind,Piccolo,Regular
+Flute & Woodwind,EthnicFlute,Regular
+Flute & Woodwind,WoodwindEns,Regular
+Flute & Woodwind,Shakuhachi,Regular
+Flute & Woodwind,Clarinet,Regular
+Flute & Woodwind,Flute,Regular
+Flute & Woodwind,PanFlute,Regular
+Flute & Woodwind,Oboe,Regular
+Flute & Woodwind,Whistle,Regular
+Flute & Woodwind,Recorder,Regular
+Flute & Woodwind,Ocarina,Regular
+Flute & Woodwind,Bagpipe,Regular
+Organ,PipeOrganP,Natural!
+Organ,PipeOrgTu,Natural!
+Organ,Organ,Cool!
+Organ,JazzOrgan,Cool!
+Organ,RotorOrgan,Cool!
+Organ,FullRocker,Cool!
+Organ,StadiumOrg,Regular
+Organ,RotaryDrive,Regular
+Organ,RockOrgan1,Regular
+Organ,DanceOrgan,Regular
+Organ,GospelOrg,Regular
+Organ,JazzOrgan1,Regular
+Organ,PurpleOrg,Regular
+Organ,Elec.Organ,Regular
+Organ,DrawbarOrg,Regular
+Organ,JazzOrgan2,Regular
+Organ,RockOrgan2,Regular
+Organ,ClickOrgan,Regular
+Organ,MellowDraw,Regular
+Organ,BrightDraw,Regular
+Organ,60'sOrgan,Regular
+Organ,JazzOrgan3,Regular
+Organ,Tibia 16+4,Regular
+Organ,Tibia Full,Regular
+Organ,ChapelOrgn1,Regular
+Organ,ChapelOrgn2,Regular
+Organ,ChapelOrgn3,Regular
+Organ,PipeOrgan,Regular
+Organ,ReedOrgan,Regular
+OrganFlutes,JazzDraw!,Organ Flutes
+OrganFlutes,BluesOrgan!,Organ Flutes
+OrganFlutes,SixteenOne!,Organ Flutes
+OrganFlutes,EvenBars!,Organ Flutes
+OrganFlutes,PopOrgan!,Organ Flutes
+OrganFlutes,RockingOrg!,Organ Flutes
+OrganFlutes,Percussive!,Organ Flutes
+OrganFlutes,GospelOrg!,Organ Flutes
+OrganFlutes,PadOrgan!,Organ Flutes
+OrganFlutes,FullRanks!,Organ Flutes
+Trumpet,Trumpet,Sweet!
+Trumpet,Trombone,Sweet!
+Trumpet,MutedTrump,Sweet!
+Trumpet,FlugelHorn,Sweet!
+Trumpet,JazzTrumpet,Regular
+Trumpet,SoloTrumpet,Regular
+Trumpet,Trombone,Regular
+Trumpet,SoloTromb,Regular
+Trumpet,SoftTromb,Regular
+Trumpet,MellowTromb,Regular
+Trumpet,MutedTrump,Regular
+Trumpet,BaritonHorn,Regular
+Trumpet,BaritonHit,Regular
+Trumpet,AlpBass,Regular
+Trumpet,FlugelHorn,Regular
+Trumpet,Tuba,Regular
+Brass,HyperBrass,Live!
+Brass,PopBrass,Live!
+Brass,OctaveBrass,Live!
+Brass,FrenchHorns,Live!
+Brass,BrassCombo,Regular
+Brass,BrassSection,Regular
+Brass,NaturalBrass,Regular
+Brass,Sforzando,Regular
+Brass,BigBrass,Regular
+Brass,BallroomBrs,Regular
+Brass,BrightBrass,Regular
+Brass,MellowBrass,Regular
+Brass,80'sBrass,Regular
+Brass,SoftBrass,Regular
+Brass,FullHorns,Regular
+Brass,SmoothTromb,Regular
+Brass,HighBrass,Regular
+Brass,OberBrass,Regular
+Brass,TrumpetEns,Regular
+Brass,MellowHorns,Regular
+Brass,BigBandBrs,Regular
+Brass,PopBrass,Regular
+Brass,AnalogBrs,Regular
+Brass,Trb.Section,Regular
+Brass,SmallBrass,Regular
+Brass,SoftAnalog,Regular
+Brass,FunkyAnalog,Regular
+Brass,TechnoBrass,Regular
+Brass,SynthBrass,Regular
+Accordion & Harmonica,Musette,Regular
+Accordion & Harmonica,TuttiAccrd,Regular
+Accordion & Harmonica,SmallAccrd,Regular
+Accordion & Harmonica,Accordion,Regular
+Accordion & Harmonica,TangoAccrd,Regular
+Accordion & Harmonica,Steirisch,Regular
+Accordion & Harmonica,Bandoneon,Regular
+Accordion & Harmonica,SoftAccrd,Regular
+Accordion & Harmonica,Harmonica,Sweet!
+Accordion & Harmonica,ModernHarp,Regular
+Accordion & Harmonica,BluesHarp,Regular
+Choir&Pad,Gospel,Live!
+Choir&Pad,HahChoir,Regular
+Choir&Pad,SweetHeaven,Regular
+Choir&Pad,DreamHeaven,Regular
+Choir&Pad,GothicVox,Regular
+Choir&Pad,Choir,Regular
+Choir&Pad,AirChoir,Regular
+Choir&Pad,VoxHumana,Regular
+Choir&Pad,Voices,Regular
+Choir&Pad,Insomnia,Regular
+Choir&Pad,Skydiver,Regular
+Choir&Pad,NeoWarmPad,Regular
+Choir&Pad,CyberPad,Regular
+Choir&Pad,Wave2001,Regular
+Choir&Pad,FarEast,Regular
+Choir&Pad,Atmosphere,Regular
+Choir&Pad,XenonPad,Regular
+Choir&Pad,Equinox,Regular
+Choir&Pad,GlassPad,Regular
+Choir&Pad,Fantasia,Regular
+Choir&Pad,DX Pad,Regular
+Choir&Pad,Symbiont,Regular
+Choir&Pad,Stargate,Regular
+Choir&Pad,Area51,Regular
+Choir&Pad,DarkMoon,Regular
+Choir&Pad,Ionosphere,Regular
+Choir&Pad,GoldenAge,Regular
+Choir&Pad,Solaris,Regular
+Choir&Pad,TimeTravel,Regular
+Choir&Pad,Millennium,Regular
+Choir&Pad,Dunes,Regular
+Synth&FX,Oxygen,Regular
+Synth&FX,Matrix,Regular
+Synth&FX,WireLead,Regular
+Synth&FX,HipLead,Regular
+Synth&FX,HopLead,Regular
+Synth&FX,FireWire,Regular
+Synth&FX,Analogon,Regular
+Synth&FX,Blaster,Regular
+Synth&FX,SFXKit1,SFX Kit
+Synth&FX,SFXKit2,SFX Kit
+Synth&FX,Skyline,Regular
+Synth&FX,SquareLead,Regular
+Synth&FX,Saw.Lead,Regular
+Synth&FX,TinyLead,Regular
+Synth&FX,FunkyLead,Regular
+Synth&FX,Paraglide,Regular
+Synth&FX,Fargo,Regular
+Synth&FX,Portatone,Regular
+Synth&FX,BigLead,Regular
+Synth&FX,Warp,Regular
+Synth&FX,Adrenaline,Regular
+Synth&FX,Stardust,Regular
+Synth&FX,AeroLead,Regular
+Synth&FX,MiniLead,Regular
+Synth&FX,Impact,Regular
+Synth&FX,SunBell,Regular
+Synth&FX,UnderHeim,Regular
+Synth&FX,HiBias,Regular
+Synth&FX,Vinylead,Regular
+Perc&Drum,Vibraphone,Natural!
+Perc&Drum,TremoloVibes,Natural!
+Perc&Drum,Vibraphone,Regular
+Perc&Drum,JazzVibes,Regular
+Perc&Drum,Marimba,Regular
+Perc&Drum,Xylophone,Regular
+Perc&Drum,SteelDrums,Regular
+Perc&Drum,Celesta,Regular
+Perc&Drum,Glocken,Regular
+Perc&Drum,MusicBox,Regular
+Perc&Drum,TubularBell,Regular
+Perc&Drum,Kalimba,Regular
+Perc&Drum,Dulcimer,Regular
+Perc&Drum,Timpani,Regular
+Perc&Drum,StandardKit1,Drums
+Perc&Drum,StandardKit2,Drums
+Perc&Drum,JazzKit,Drums
+Perc&Drum,BrushKit,Drums
+Perc&Drum,HitKit,Drums
+Perc&Drum,RoomKit,Drums
+Perc&Drum,RockKit,Drums
+Perc&Drum,ElectroKit,Drums
+Perc&Drum,AnalogKit,Drums
+Perc&Drum,DanceKit,Drums
+Perc&Drum,SymphonyKit,Drums
+Perc&Drum,CubanKit,SFX Kit
+Perc&Drum,PopLatinKit,SFX Kit
+Perc&Drum,ArabicKit,SFX Kit
+Perc&Drum,StudioKit,Drums

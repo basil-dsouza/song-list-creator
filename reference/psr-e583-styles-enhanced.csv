@@ -1,0 +1,346 @@
+slotNumber,bankCategory,bankPage,name,styleClass,acmpOnly,genre,subGenre,timeSig,feel,defaultBpm,bpmMin,bpmMax,energyTags,notes
+1,Pop,,80s Guitar Pop,,No,Pop,80s Guitar Pop,4/4,straight,124,104,144,"upbeat, 80s, guitar, bright",Bright 80s jangle guitar pop backing
+2,Pop,,20s Electric Pop,,No,Pop,Modern Electropop,4/4,straight,118,100,136,"modern, 2020s, synth, polished",Contemporary 2020s synth-driven electric pop groove
+3,Pop,,20s Urban Latin,,No,Latin,Urban Latin Pop,4/4,latin,96,82,114,"modern, 2020s, groovy, dembow",Modern urban Latin pop beat with syncopated percussion
+4,Pop,,20s Dance Pop 1,,No,Dance & Electronic,2020s Dance Pop,4/4,straight,122,108,136,"upbeat, 2020s, danceable, punchy",Punchy modern four-on-the-floor dance-pop groove
+5,Pop,,20s Diva Pop,,No,Pop,Modern Diva Pop,4/4,straight,116,98,132,"polished, 2020s, vocal, confident",Sleek contemporary chart pop backing for expressive vocals
+6,Pop,,20s Synth Pop,,No,Pop,2020s Synth Pop,4/4,straight,114,96,132,"retro-modern, synth, 2020s, driving",Retro-inspired modern synthwave pop pulse
+7,Pop,,20s Dance Pop 2,,No,Dance & Electronic,2020s Dance Pop,4/4,straight,124,110,138,"energetic, club, 2020s, bright",Crisp modern dance-pop rhythm with driving bass
+8,Pop,,20s Dance Pop 3,,No,Dance & Electronic,2020s Dance Pop,4/4,straight,120,105,135,"groovy, modern, 2020s, funky",Syncopated 2020s dance-pop groove with funky bassline
+9,Pop,,80s Diva Pop,,No,Pop,80s Diva Pop,4/4,straight,118,100,136,"upbeat, 80s, synth, fun",Classic 80s dance-pop arrangement with gated drums and synths
+10,Pop,,2019 Dancehall Pop,,No,Pop,Dancehall Pop,4/4,latin,102,88,118,"groovy, tropical, syncopated",Late-2010s tropical dancehall-infused chart pop beat
+11,Pop,,Viva Pop,,No,Pop,Latin Chart Pop,4/4,latin,108,94,124,"upbeat, festive, rhythmic",Vibrant Latin-tinged pop groove with lively percussion
+12,Pop,,Dancehall Pop,,No,Pop,Dancehall Pop,4/4,latin,100,86,116,"bouncy, island, modern",Crossover island dancehall pop rhythm
+13,Pop,,8Beat Modern,,No,Pop,Modern 8-Beat Pop,4/4,straight,112,92,132,"versatile, clean, midtempo",All-purpose modern 8-beat pop accompaniment
+14,Pop,,Cool 8Beat,,No,Pop,Smooth 8-Beat Pop,4/4,straight,104,86,122,"smooth, laid-back, clean","Relaxed, polished 8-beat groove for soft pop songs"
+15,Pop,,Happy 8Beat,,No,Pop,Upbeat 8-Beat Pop,4/4,straight,126,108,144,"cheerful, bright, bouncy",Cheerful uptempo 8-beat backing for lighthearted pop
+16,Pop,,Shake 8Beat,,No,Pop,Shaker 8-Beat Pop,4/4,straight,116,98,134,"light, acoustic, rhythmic",8-beat pop groove propelled by steady shaker percussion
+17,Pop,,Boy Band Pop,,No,Pop,90s/00s Boy Band Pop,4/4,straight,102,86,118,"polished, 90s, vocal, anthemic",Polished midtempo pop production suited for vocal harmonies
+18,Pop,,Sweet Pop,,No,Pop,Soft Pop,4/4,straight,100,84,116,"gentle, warm, melodic",Gentle melodic pop backing for easy-listening songs
+19,Pop,,60s Guitar Pop,,No,Pop,60s Guitar Pop,4/4,straight,136,116,156,"retro, 60s, upbeat, jangle",Classic 1960s beat-group guitar pop rhythm
+20,Pop,,8Beat Adria,,No,Pop,Mediterranean Pop,4/4,straight,114,96,132,"melodic, acoustic, european",Warm Adriatic and Mediterranean-flavored 8-beat pop
+21,Pop,,60s 8Beat,,No,Pop,60s Vintage Pop,4/4,straight,128,110,146,"retro, 60s, light, nostalgic",Nostalgic 1960s 8-beat pop arrangement
+22,Pop,,Bubblegum Pop,,No,Pop,Bubblegum Pop,4/4,straight,130,112,148,"cheerful, retro, bouncy, fun","Playful, hooky bubblegum pop rhythm"
+23,Pop,,Brit Pop Swing,,No,Pop,Britpop Swing,4/4,swing,116,98,134,"bouncy, uk, swinging",Light swinging British pop groove
+24,Pop,,8Beat,,No,Pop,Standard 8-Beat,4/4,straight,116,94,138,"classic, versatile, steady",Foundational straight 8-beat pop-rock backing
+25,Pop,,Off Beat,,No,Pop,Off-Beat Pop,4/4,straight,114,96,132,"bouncy, skank, light",Pop groove accented on the off-beats with reggae-pop feel
+26,Pop,,16Beat,,No,Pop,Standard 16-Beat,4/4,straight,104,86,122,"busy, groovy, versatile",Crisp 16th-note hi-hat pop groove for midtempo songs
+27,Pop,,Classic 16Beat,,No,Pop,Classic 16-Beat,4/4,straight,98,82,116,"smooth, classic, groovy",Smooth classic 16-beat studio pop backing
+28,Pop,,Pop Shuffle 1,,No,Pop,Pop Shuffle,4/4,shuffle,118,100,138,"bouncy, shuffle, upbeat",Bouncy half-time/medium pop shuffle groove
+29,Pop,,Pop Shuffle 2,,No,Pop,Pop Shuffle,4/4,shuffle,126,106,146,"lively, shuffle, bright",Lively rhythmic pop shuffle with crisp snare
+30,Pop,,Guitar Pop,,No,Pop,Acoustic Guitar Pop,4/4,straight,112,94,130,"acoustic, strummed, warm",Strummed guitar-led pop accompaniment
+31,Pop,,Cinematic Pop,,No,Movie & Show,Cinematic Pop,4/4,straight,96,78,114,"cinematic, dramatic, lush",Atmospheric pop arrangement with sweeping orchestral pads
+32,Pop,,16Beat Uptempo,,No,Pop,Uptempo 16-Beat,4/4,straight,122,106,140,"energetic, driving, crisp",Brisk 16-beat pop groove with driving hi-hats
+33,Pop,,Kool Shuffle,,No,R&B & Soul,80s Pop-Funk Shuffle,4/4,shuffle,114,98,130,"funky, 80s, groovy",Tight horn-and-synth 16th-shuffle inspired by 80s pop-funk
+34,Pop,,70s Glam Piano,,No,Rock,70s Piano Pop-Rock,4/4,straight,120,100,138,"70s, piano, retro, upbeat",1970s piano-driven glam and pop-rock groove
+35,Pop,,6/8 Chart Ballad,,No,Ballad,6/8 Pop Ballad,6/8,triplet,72,58,88,"emotional, flowing, anthemic",Flowing 6/8 chart ballad for emotive vocals and worship
+36,Pop,,Unplugged Ballad,,No,Folk & Acoustic,Unplugged Acoustic Ballad,4/4,straight,82,66,98,"intimate, acoustic, warm",Intimate acoustic guitar and light percussion ballad
+37,Pop,,Epic Diva Ballad,,No,Ballad,Power Diva Ballad,4/4,straight,70,58,84,"dramatic, emotional, lush, soaring","Grand, building power ballad for dramatic vocal leads"
+38,Pop,,Pop Guitar Ballad,,No,Ballad,Guitar Ballad,4/4,straight,76,62,92,"gentle, guitar, warm",Warm arpeggiated guitar pop ballad
+39,Pop,,Piano Ballad,,No,Ballad,Piano Ballad,4/4,straight,72,58,88,"intimate, piano, reflective",Classic piano-led pop ballad accompaniment
+40,Pop,,Love Song,,No,Ballad,Romantic Ballad,4/4,straight,74,60,88,"romantic, soft, lush",Tender slow ballad suited for love songs and weddings
+41,Pop,,6/8 Modern EP,,No,Ballad,6/8 Electric Piano Ballad,6/8,triplet,68,56,84,"warm, soulful, epiano",Modern 6/8 ballad anchored by warm electric piano
+42,Pop,,6/8 Orchestra Ballad,,No,Ballad,6/8 Orchestral Ballad,6/8,triplet,66,54,82,"lush, orchestral, sweeping",Sweeping 6/8 ballad with rich strings and gentle rhythm
+43,Pop,,Organ Ballad,,No,Ballad,Organ Ballad,4/4,straight,72,58,88,"warm, soulful, worship",Sustained organ-backed slow ballad suited for hymns and soul
+44,Pop,,Pop Ballad,,No,Ballad,Standard Pop Ballad,4/4,straight,76,62,92,"soft, melodic, versatile",Versatile slow 8-beat pop ballad
+45,Pop,,16Beat Ballad 1,,No,Ballad,16-Beat Pop Ballad,4/4,straight,68,56,82,"smooth, lush, 90s",Lush 16th-subdivision studio ballad groove
+46,Pop,,16Beat Ballad 2,,No,Ballad,16-Beat Pop Ballad,4/4,straight,72,58,86,"gentle, flowing, expressive",Flowing 16-beat slow ballad with subtle percussion
+47,Rock,,Brit Pop Rock,,No,Rock,Britpop Rock,4/4,straight,118,100,138,"anthemic, 90s, uk, guitar",90s British guitar pop-rock anthem groove
+48,Rock,,80s Power Rock,,No,Rock,80s Arena Rock,4/4,straight,126,108,146,"driving, 80s, powerful, anthemic",Punchy 1980s arena power-rock beat
+49,Rock,,90s UK Rock,,No,Rock,90s UK Rock,4/4,straight,114,96,134,"anthemic, 90s, strummed",Midtempo 90s UK rock backing with open guitars
+50,Rock,,Grunge Rock,,No,Rock,90s Grunge Rock,4/4,straight,112,94,132,"gritty, 90s, heavy, raw",Raw 90s alternative grunge rock rhythm
+51,Rock,,UK Soft Rock,,No,Rock,UK Soft Rock,4/4,straight,108,90,126,"melodic, warm, midtempo",Melodic British soft-rock groove
+52,Rock,,80s Rock Pop,,No,Rock,80s Pop Rock,4/4,straight,128,110,146,"upbeat, 80s, energetic",Upbeat 80s radio rock-pop backing
+53,Rock,,90s Indie Rock,,No,Rock,90s Indie Rock,4/4,straight,124,106,142,"energetic, 90s, indie, guitar",Driving 90s indie guitar rock beat
+54,Rock,,Contemporary Rock,,No,Rock,Modern Rock,4/4,straight,116,98,136,"modern, driving, anthemic",Polished contemporary band rock groove
+55,Rock,,Stadium Rock,,No,Rock,Stadium Rock,4/4,straight,122,104,142,"anthemic, big, powerful",Big-drum stadium rock backing for crowd anthems
+56,Rock,,70s Rock,,No,Rock,70s Classic Rock,4/4,straight,120,102,140,"classic, 70s, guitar, groovy",Classic 1970s guitar-and-organ rock rhythm
+57,Rock,,Hard Rock 1,,No,Rock,Hard Rock,4/4,straight,132,112,154,"heavy, driving, aggressive",Driving distorted guitar hard-rock groove
+58,Rock,,Folkrock,,No,Folk & Acoustic,Folk Rock,4/4,straight,116,98,134,"acoustic, strummed, earthy",Strummed acoustic-electric folk-rock rhythm
+59,Rock,,60s Rock,,No,Rock,60s Garage/Beat Rock,4/4,straight,140,120,162,"retro, 60s, lively",Energetic 1960s classic rock-and-beat backing
+60,Rock,,Hard Rock 2,,No,Rock,Heavy Hard Rock,4/4,straight,124,106,144,"heavy, powerful, riff",Punchy mid-to-uptempo hard rock riff backing
+61,Rock,,Rock Shuffle,,No,Rock,Rock Shuffle,4/4,shuffle,128,108,148,"driving, shuffle, boogie",Driving Texas/classic rock shuffle groove
+62,Rock,,8Beat Rock,,No,Rock,8-Beat Rock,4/4,straight,122,102,142,"steady, classic, driving",Solid straight 8-beat rock band groove
+63,Rock,,Jazz Rock,,No,Jazz & Swing,Jazz-Rock Fusion,4/4,straight,112,94,132,"tight, fusion, groovy",Tight syncopated 70s/80s jazz-rock fusion backing
+64,Rock,,Orchestra Rock Ballad,,No,Ballad,Symphonic Rock Ballad,4/4,straight,76,62,92,"epic, orchestral, dramatic",Power rock ballad layered with orchestral strings
+65,Rock,,6/8 Slow Rock,,No,Blues,6/8 Slow Blues-Rock,6/8,triplet,64,50,80,"soulful, slow, vintage",Classic 6/8 slow rock and blues ballad triplet groove
+66,Dance1,,Hyper Pop,,No,Dance & Electronic,Hyperpop,4/4,straight,142,124,164,"bright, fast, futuristic, glitchy",High-energy maximalist electronic hyperpop beat
+67,Dance1,,Dance Pop 1,,No,Dance & Electronic,Chart Dance Pop,4/4,straight,124,110,138,"upbeat, club, modern",Mainstream radio dance-pop four-on-the-floor beat
+68,Dance1,,Dance Pop 2,,No,Dance & Electronic,Synth Dance Pop,4/4,straight,126,112,140,"energetic, danceable, bright",Driving synth-pop club backing
+69,Dance1,,Sky Pop,,No,Dance & Electronic,Uplifting EDM Pop,4/4,straight,128,114,142,"uplifting, anthemic, bright",Soaring festival-style EDM pop rhythm
+70,Dance1,,DJ Mix 2019,,No,Dance & Electronic,EDM Festival Mix,4/4,straight,126,112,138,"club, festival, punchy",Late-2010s DJ festival EDM groove
+71,Dance1,,DJ Mix 2017,,No,Dance & Electronic,Tropical/Future Bass EDM,4/4,straight,106,94,122,"modern, bouncy, edm",Midtempo late-2010s DJ pop-EDM beat
+72,Dance1,,Chart R&B,,No,R&B & Soul,Contemporary R&B,4/4,straight,94,78,110,"smooth, modern, groovy",Polished radio chart R&B groove
+73,Dance1,,Soul R&B,,No,R&B & Soul,Soulful R&B,4/4,straight,88,74,104,"warm, soulful, laid-back",Warm neo-soul and classic R&B pocket
+74,Dance1,,R&B Soul Ballad,,No,R&B & Soul,R&B Ballad,4/4,straight,72,58,86,"intimate, smooth, slow","Slow, silky R&B soul ballad backing"
+75,Dance1,,Pop R&B,,No,R&B & Soul,Pop R&B,4/4,straight,98,84,114,"catchy, smooth, midtempo",Light crossover pop-R&B beat
+76,Dance1,,Chart Pop,,No,Pop,Top-40 Chart Pop,4/4,straight,118,102,134,"radio, modern, upbeat",Punchy modern Top-40 chart pop groove
+77,Dance1,,Summer Jam,,No,Pop,Summer Pop-Reggae,4/4,straight,104,90,120,"sunny, breezy, upbeat",Breezy summertime island-tinged pop rhythm
+78,Dance1,,UK Pop,,No,Pop,UK Dance-Pop,4/4,straight,122,106,136,"upbeat, uk, modern",Crisp British radio dance-pop beat
+79,Dance1,,Future Trap,,No,Dance & Electronic,Future Trap,4/4,half_time,140,120,160,"modern, 808, edgy, half-time",Half-time electronic trap beat with 808 sub and rapid hats
+80,Dance1,,Electro Trap,,No,Dance & Electronic,Electro Trap,4/4,half_time,144,124,164,"aggressive, 808, electronic",Synth-heavy festival electro-trap groove
+81,Dance1,,Hip Hop Rap,,No,R&B & Soul,Hip Hop / Rap,4/4,straight,92,78,108,"boom-bap, urban, groovy",Head-nodding hip-hop beat for rap and urban vocals
+82,Dance1,,Hip Hop Trap,,No,Dance & Electronic,Trap Hip Hop,4/4,half_time,136,118,156,"808, dark, modern, urban",Modern trap hip-hop pattern with rolling hi-hats
+83,Dance1,,US Hip Hop,,No,R&B & Soul,US Hip Hop,4/4,straight,94,80,110,"confident, urban, punchy",Classic American studio hip-hop groove
+84,Dance1,,Hip Hop Light,,No,R&B & Soul,Chill Hip Hop,4/4,straight,88,74,104,"light, chill, relaxed","Light, airy hip-hop pocket suited for pop-rap"
+85,Dance1,,Mellow Hip Hop,,No,R&B & Soul,Lo-Fi / Mellow Hip Hop,4/4,swing,84,70,98,"mellow, chill, warm, jazzy",Laid-back jazzy hip-hop groove with warm keys
+86,Dance1,,New Hip Hop,,No,R&B & Soul,2000s/Modern Hip Hop,4/4,straight,96,82,112,"bouncy, urban, punchy",Bouncy modern club hip-hop beat
+87,Dance1,,Hip Hop Groove,,No,R&B & Soul,Groove Hip Hop,4/4,swing,92,78,108,"funky, pocket, groovy",Bass-driven hip-hop groove with slight swing
+88,Dance1,,Hip Shuffle,,No,R&B & Soul,New Jack / Hip Hop Shuffle,4/4,shuffle,104,90,118,"bouncy, 90s, shuffle",Swinging 90s New Jack and hip-hop shuffle
+89,Dance1,,Hip Hop Pop,,No,Pop,Hip Hop Pop,4/4,straight,98,84,114,"catchy, modern, crossover",Pop-friendly melodic hip-hop backing
+90,Dance1,,Jersey Club,,No,Dance & Electronic,Jersey Club,4/4,straight,138,126,150,"bouncy, fast, club, syncopated",Signature triplet-kick Jersey Club dance pattern
+91,Dance1,,Hyper Disco,,No,Dance & Electronic,Nu/Hyper Disco,4/4,straight,124,112,136,"energetic, funky, disco, modern",High-sheen modern synth-disco groove
+92,Dance1,,Funky Disco,,No,Dance & Electronic,Funky Disco,4/4,straight,120,106,134,"funky, groovy, danceable",Slap-bass and rhythm-guitar funky disco beat
+93,Dance1,,Nu Disco,,No,Dance & Electronic,Nu-Disco,4/4,straight,118,104,130,"sleek, funky, modern",French-touch / modern nu-disco four-on-the-floor groove
+94,Dance1,,Electro Disco,,No,Dance & Electronic,Electro Disco,4/4,straight,124,110,136,"electronic, retro-future, driving",Synth-bass electro-disco club rhythm
+95,Dance1,,20s Disco Pop,,No,Pop,2020s Disco Pop,4/4,straight,120,108,132,"upbeat, 2020s, funky, chart",Modern revival disco-pop groove with punchy bass
+96,Dance1,,20s Disco,,No,Dance & Electronic,2020s Modern Disco,4/4,straight,118,106,130,"polished, 2020s, danceable",Contemporary studio disco groove with tight drums
+97,Dance1,,Modern Disco,,No,Dance & Electronic,Modern Disco,4/4,straight,122,108,134,"bright, club, funky",Upbeat modern club disco backing
+98,Dance1,,70s Disco 1,,No,Dance & Electronic,70s Classic Disco,4/4,straight,120,106,134,"70s, retro, strings, party",Classic 1970s dancefloor disco with hi-hat bark and strings
+99,Dance1,,70s Disco 2,,No,Dance & Electronic,70s Funk Disco,4/4,straight,116,102,130,"70s, funky, retro, party",Groovy late-70s disco rhythm with syncopated guitar
+100,Dance1,,Disco Philly,,No,R&B & Soul,Philly Soul Disco,4/4,straight,118,104,132,"70s, lush, orchestral, soulful",Lush Philadelphia soul-disco groove with strings and horns
+101,Dance1,,Saturday Night,,No,Dance & Electronic,70s Night Fever Disco,4/4,straight,114,100,128,"70s, iconic, party, retro",Strutting late-70s disco beat inspired by classic dance films
+102,Dance1,,Disco Chocolate,,No,Dance & Electronic,70s Euro/Soul Disco,4/4,straight,122,108,136,"70s, upbeat, party",Vibrant 70s soul-disco party groove
+103,Dance1,,Disco Hands,,No,Dance & Electronic,Anthemic Disco,4/4,straight,124,110,136,"party, clap, upbeat",Hands-in-the-air party disco rhythm
+104,Dance1,,Latin Disco,,No,Latin,Latin Disco,4/4,latin,122,108,136,"festive, percussive, 70s",Four-on-the-floor disco fused with Latin percussion and brass
+105,Dance1,,Latin Pop 1,,No,Latin,Latin Pop,4/4,latin,106,92,122,"upbeat, catchy, rhythmic",Polished radio Latin pop accompaniment
+106,Dance1,,Latin Pop 2,,No,Latin,Uptempo Latin Pop,4/4,latin,120,104,136,"energetic, festive, danceable",Lively uptempo Latin pop dance beat
+107,Dance1,,Urban Latin,,No,Latin,Urban Reggaeton-Pop,4/4,latin,94,82,110,"modern, urban, groovy",Contemporary urban Latin rhythm with dembow pulse
+108,Dance1,,Club Latin,,No,Latin,Latin Club Dance,4/4,latin,124,110,136,"club, energetic, festive",Club-ready Latin dance-house crossover beat
+109,Dance1,,Dancehall,,No,World,Caribbean Dancehall,4/4,latin,98,84,114,"island, bouncy, syncopated",Jamaican dancehall riddim with punchy syncopated kick and snare
+110,Dance2,,Future House,,No,Dance & Electronic,Future House,4/4,straight,125,116,132,"modern, club, metallic-bass",Bouncy metallic-synth future house club groove
+111,Dance2,,Electro Club,,No,Dance & Electronic,Electro Club,4/4,straight,128,118,138,"punchy, club, synth",High-impact electro club four-on-the-floor rhythm
+112,Dance2,,Electro Dance,,No,Dance & Electronic,Electro Dance,4/4,straight,126,116,136,"driving, electronic, energetic",Driving electronic dance beat with pulsing synth bass
+113,Dance2,,Synth House,,No,Dance & Electronic,Synth House,4/4,straight,124,114,132,"warm, synth, club",Melodic synth-driven house groove
+114,Dance2,,Dance House,,No,Dance & Electronic,Classic Club House,4/4,straight,124,116,132,"club, four-on-the-floor, upbeat",Classic club house beat with piano chords and crisp hats
+115,Dance2,,Pop House,,No,Dance & Electronic,Vocal Pop House,4/4,straight,122,112,132,"radio, uplifting, danceable",Accessible radio-friendly vocal house backing
+116,Dance2,,Afro House,,No,Dance & Electronic,Afro House,4/4,latin,122,112,130,"percussive, hypnotic, deep",Deep polyrhythmic Afro-house groove rich in organic percussion
+117,Dance2,,Dance Floor,,No,Dance & Electronic,Mainstream Dancefloor,4/4,straight,126,116,136,"energetic, party, club",Peak-hour dancefloor club beat
+118,Dance2,,Agag Beat,,No,Dance & Electronic,Middle Eastern Club Dance,4/4,straight,126,112,140,"percussive, festive, energetic",Upbeat electronic party beat infused with regional percussion
+119,Dance2,,West Coast Dance,,No,Dance & Electronic,West Coast Nu-Funk Dance,4/4,straight,116,102,128,"sunny, funky, smooth",Breezy West Coast synth-funk dance groove
+120,Dance2,,Retro Club,,No,Dance & Electronic,90s Retro Club,4/4,straight,126,114,138,"90s, retro, eurodance",Nostalgic 1990s club dance beat
+121,Dance2,,Ibiza 2010,,No,Dance & Electronic,2010s Balearic House,4/4,straight,126,116,134,"euphoric, summer, club",2010s Ibiza festival progressive house groove
+122,Dance2,,Ibiza,,No,Dance & Electronic,Balearic Trance-House,4/4,straight,128,118,138,"sunny, euphoric, atmospheric",Classic Balearic island club rhythm
+123,Dance2,,Club Beat,,No,Dance & Electronic,Club Beat,4/4,straight,124,112,134,"steady, club, punchy","Tight, minimal club rhythm section"
+124,Dance2,,Funky House,,No,Dance & Electronic,Funky House,4/4,straight,124,114,132,"funky, groovy, upbeat",Filter-disco inspired funky house groove
+125,Dance2,,Dream Dance,,No,Dance & Electronic,90s Dream Dance,4/4,straight,134,122,144,"euphoric, 90s, melodic, piano",90s dream-trance beat with melodic piano and airy pads
+126,Dance2,,House Musik,,No,Dance & Electronic,European House,4/4,straight,125,115,134,"driving, club, electronic",Punchy European tech-house groove
+127,Dance2,,Swing House,,No,Dance & Electronic,Electro Swing House,4/4,swing,124,112,134,"bouncy, swinging, playful",Swinging house groove blending vintage bounce with club kick
+128,Dance2,,Clubdance,,No,Dance & Electronic,Euro Clubdance,4/4,straight,130,118,142,"high-energy, euro, anthemic",High-energy Euro clubdance anthem backing
+129,Dance2,,Garage 1,,No,Dance & Electronic,UK Garage (2-Step),4/4,shuffle,130,120,138,"skippy, uk, syncopated",Syncopated shuffling UK 2-step garage rhythm
+130,Dance2,,Garage 2,,No,Dance & Electronic,Speed/Bassline Garage,4/4,shuffle,132,122,140,"bouncy, uk, deep-bass",Punchy UK garage groove with warm sub-bass
+131,Dance2,,Main Floor,,No,Dance & Electronic,Big Room EDM,4/4,straight,128,120,136,"massive, festival, driving",Main-stage festival EDM beat
+132,Dance2,,Trance Electro,,No,Dance & Electronic,Electro Trance,4/4,straight,134,124,144,"driving, hypnotic, arpeggio",Driving electro-trance pulse with rolling bassline
+133,Dance2,,Euro Trance,,No,Dance & Electronic,Euro Trance,4/4,straight,138,128,148,"euphoric, fast, uplifting",Uplifting 16th-note Euro-trance anthem groove
+134,Dance2,,Trance Pop,,No,Dance & Electronic,Vocal Trance Pop,4/4,straight,132,120,142,"melodic, uplifting, bright",Melodic commercial trance-pop backing
+135,Dance2,,Techno Polis,,No,Dance & Electronic,Classic Techno,4/4,straight,134,124,146,"hypnotic, driving, synthetic",Propulsive futuristic synth-techno pulse
+136,Dance2,,Techno Party,,No,Dance & Electronic,Rave / Party Techno,4/4,straight,136,126,148,"high-energy, rave, fast",High-energy 90s/00s party techno rhythm
+137,Dance2,,Electronica,,No,Dance & Electronic,Electronica,4/4,straight,112,94,128,"atmospheric, textured, modern",Detailed midtempo electronic downtempo/indietronica groove
+138,Dance2,,Chillout,,No,Dance & Electronic,Chillout / Ambient Lounge,4/4,straight,88,72,104,"relaxed, ambient, dreamy",Laid-back Balearic chillout lounge beat
+139,Jazz & R&B,,Big Band Fast,,No,Jazz & Swing,Up-Tempo Big Band,4/4,swing,184,156,220,"brisk, brassy, energetic, swinging",Blazing up-tempo big band swing with punchy horn shouts
+140,Jazz & R&B,,Big Band Medium,,No,Jazz & Swing,Medium Big Band Swing,4/4,swing,132,110,156,"classic, brassy, swinging",Classic medium-tempo big band swing standard backing
+141,Jazz & R&B,,Big Band Ballad,,No,Jazz & Swing,Big Band Ballad,4/4,swing,68,54,84,"lush, romantic, vintage",Lush slow big band ballad with warm brass and sax pads
+142,Jazz & R&B,,Big Band Shuffle,,No,Jazz & Swing,Big Band Shuffle,4/4,shuffle,136,116,158,"driving, brassy, bouncy",Roaring big band shuffle groove
+143,Jazz & R&B,,Acoustic Jazz,,No,Jazz & Swing,Small-Group Acoustic Jazz,4/4,swing,136,108,168,"intimate, walking-bass, acoustic",Acoustic jazz combo with walking upright bass and ride cymbal
+144,Jazz & R&B,,Blue Jazz,,No,Jazz & Swing,Cool / Blue Note Jazz,4/4,swing,118,96,142,"cool, smoky, late-night",Smoky medium hard-bop / cool jazz club swing
+145,Jazz & R&B,,Acid Jazz,,No,Jazz & Swing,Acid Jazz,4/4,straight,106,92,122,"funky, 90s, jazzy, groovy",90s acid-jazz funk groove with Rhodes and horn stabs
+146,Jazz & R&B,,Jazz Club,,No,Jazz & Swing,Jazz Trio / Quartet,4/4,swing,124,100,150,"relaxed, lounge, swinging",Intimate jazz club combo swing
+147,Jazz & R&B,,Swing 1,,No,Jazz & Swing,Medium Jazz Swing,4/4,swing,138,112,166,"classic, walking-bass, standards",Versatile medium swing for Great American Songbook standards
+148,Jazz & R&B,,Swing 2,,No,Jazz & Swing,Light two-beat/four-beat Swing,4/4,swing,152,126,180,"upbeat, bouncy, classic","Bright, buoyant swing accompaniment"
+149,Jazz & R&B,,Orchestra Swing,,No,Jazz & Swing,Orchestral Swing,4/4,swing,126,104,148,"lush, crooner, cinematic",Lush studio orchestra swing suited for vocal crooner standards
+150,Jazz & R&B,,Five/Four,,No,Jazz & Swing,5/4 Cool Jazz,5/4,swing,164,136,188,"odd-meter, cool, sophisticated",Classic 5/4 West Coast jazz vamp inspired by Take Five
+151,Jazz & R&B,,Jazz Ballad,,No,Jazz & Swing,Jazz Ballad,4/4,swing,64,50,78,"intimate, brushes, late-night",Tender brush-drum jazz ballad for standards
+152,Jazz & R&B,,Dixieland,,No,Jazz & Swing,Dixieland Jazz,4/4,swing,176,148,204,"upbeat, new-orleans, vintage, cheerful",Lively New Orleans Dixieland two-beat jazz
+153,Jazz & R&B,,Ragtime,,No,Jazz & Swing,Ragtime,2/4,straight,104,88,122,"playful, vintage, syncopated",Jaunty turn-of-the-century syncopated ragtime rhythm
+154,Jazz & R&B,,Afro Cuban,,No,Latin,Afro-Cuban Jazz,4/4,latin,128,108,152,"percussive, fiery, jazz-latin",Energetic Afro-Cuban mambo-jazz groove with montuno piano
+155,Jazz & R&B,,Charleston,,No,Jazz & Swing,1920s Charleston,4/4,swing,188,160,216,"roaring-20s, playful, fast",Roaring 1920s Charleston dance rhythm
+156,Jazz & R&B,,Blues Rock,,No,Blues,Blues Rock,4/4,shuffle,116,96,138,"gritty, guitar, driving",Gritty electric guitar blues-rock shuffle
+157,Jazz & R&B,,UK Soul,,No,R&B & Soul,Modern UK Soul,4/4,straight,108,92,124,"retro-soul, warm, horns",Retro-tinged British soul groove
+158,Jazz & R&B,,Just R&B,,No,R&B & Soul,Smooth R&B,4/4,straight,92,78,108,"smooth, pocket, soulful","Clean, versatile contemporary R&B groove"
+159,Jazz & R&B,,Soul,,No,R&B & Soul,Classic 60s/70s Soul,4/4,straight,108,90,126,"warm, horns, motown",Classic horn-and-organ soul groove
+160,Jazz & R&B,,Detroit Pop 1,,No,R&B & Soul,Motown Pop-Soul,4/4,straight,128,112,146,"upbeat, 60s, motown, tambourine",Driving 1960s Detroit Motown four-on-the-snare soul beat
+161,Jazz & R&B,,60s Rock & Roll,,No,Rock,60s Rock & Roll,4/4,straight,156,134,180,"upbeat, retro, party, 60s",Classic early-60s dancefloor rock & roll
+162,Jazz & R&B,,6/8Soul,,No,R&B & Soul,6/8 Soul Ballad,6/8,triplet,66,52,80,"deep, soulful, emotional, vintage",Deep 6/8 classic soul ballad with organ and horn swells
+163,Jazz & R&B,,Modern R&B,,No,R&B & Soul,Modern R&B,4/4,straight,96,80,112,"polished, modern, groovy",Contemporary studio R&B accompaniment
+164,Jazz & R&B,,Croco Twist,,No,Rock,60s Twist,4/4,straight,158,138,178,"party, 60s, retro, fun",Energetic 1960s dance twist rhythm
+165,Jazz & R&B,,Rock & Roll,,No,Rock,50s Classic Rock & Roll,4/4,straight,164,140,188,"50s, energetic, boogie, party",Classic 1950s rock & roll with walking bass and piano
+166,Jazz & R&B,,Detroit Pop 2,,No,R&B & Soul,Motown Shuffle Soul,4/4,shuffle,124,108,140,"bouncy, 60s, motown, joyful",Upbeat 1960s Detroit soul shuffle
+167,Jazz & R&B,,Boogie Woogie,,No,Blues,Boogie Woogie,4/4,shuffle,152,130,176,"energetic, piano, rolling, vintage",Rolling eight-to-the-bar boogie-woogie shuffle
+168,Jazz & R&B,,Combo Boogie,,No,Blues,Jump Blues / Combo Boogie,4/4,shuffle,144,122,168,"swinging, lively, vintage",Small-combo jump-blues boogie groove
+169,Jazz & R&B,,6/8 Blues,,No,Blues,Slow 6/8 Blues,6/8,triplet,60,46,76,"gritty, slow, soulful, 12/8",Slow 12/8-feel blues triplet groove for expressive solos
+170,Jazz & R&B,,Worship Acoustic 1,,No,Worship & Gospel,Acoustic Worship,4/4,straight,78,66,94,"intimate, worship, acoustic, reflective",Strummed acoustic modern worship backing
+171,Jazz & R&B,,Worship Acoustic 2,,No,Worship & Gospel,Uptempo Acoustic Worship,4/4,straight,112,96,128,"uplifting, worship, acoustic, bright",Driving mid-to-uptempo contemporary praise & worship
+172,Jazz & R&B,,Worship Rock Ballad,,No,Worship & Gospel,Worship Rock Ballad,4/4,straight,74,62,88,"anthemic, worship, building, soaring",Anthemic modern worship rock ballad with ambient guitars
+173,World,,Country 8Beat,,No,Country,Country 8-Beat,4/4,straight,116,98,136,"steady, acoustic, nashville",Clean Nashville 8-beat country band backing
+174,World,,Country Pop,,No,Country,Country Pop,4/4,straight,112,96,130,"catchy, modern, bright",Polished crossover country-pop rhythm
+175,World,,Country Swing,,No,Country,Country Swing,4/4,swing,132,110,156,"upbeat, bouncy, western-swing",Walking-bass western country swing groove
+176,World,,Country Ballad,,No,Country,Country Ballad,4/4,straight,74,60,90,"warm, storytelling, pedal-steel",Gentle Nashville country ballad with warm guitar feel
+177,World,,Country 2/4,,No,Country,Train-Beat Country 2/4,2/4,straight,124,104,146,"brisk, train-beat, traditional",Classic two-beat / boom-chicka traditional country rhythm
+178,World,,Cowboy Boogie,,No,Country,Cowboy Boogie,4/4,shuffle,142,122,164,"lively, honky-tonk, boot-scoot",Rowdy honky-tonk line-dance country shuffle
+179,World,,Country Shuffle,,No,Country,Country Shuffle,4/4,shuffle,122,104,142,"bouncy, classic, honky-tonk",Classic honky-tonk medium country shuffle
+180,World,,Bluegrass,,No,Country,Bluegrass,2/4,straight,132,112,156,"fast, banjo, acoustic, lively",Brisk acoustic bluegrass breakdown with banjo and fiddle drive
+181,World,,Hawaiian,,No,World,Hawaiian,4/4,swing,104,88,122,"breezy, island, relaxed, ukulele",Gentle swaying Hawaiian island accompaniment
+182,World,,Celtic Dance,,No,Folk & Acoustic,Celtic Jig / Dance,6/8,triplet,116,98,136,"lively, irish, folk, festive",Sprightly 6/8 Celtic folk dance jig
+183,World,,Scottish Reel,,No,Folk & Acoustic,Scottish Reel,2/4,straight,116,100,134,"fast, celtic, ceilidh, lively",Energetic Scottish ceilidh reel dance rhythm
+184,World,,4/4 Standart,,No,Ballroom,4/4 Ballroom Standard,4/4,straight,120,102,138,"versatile, european, steady",European 4/4 social dance standard accompaniment
+185,World,,Rumba 2/4,,No,World,2/4 Folk Rumba,2/4,latin,108,92,126,"rhythmic, folk, danceable",Upbeat 2/4 Mediterranean/Balkan folk-rumba groove
+186,World,,Saeidy,,No,World,Egyptian Saidï,4/4,straight,108,92,126,"arabic, percussive, dum-tak, folk",Traditional Upper Egyptian Saidï rhythm with double-dum pulse
+187,World,,Wehda Saghira,,No,World,Arabic Wehda Saghira,4/4,straight,96,80,114,"arabic, flowing, lyrical",Classic Arabic 4/4 Wehda Saghira accompaniment for tarab melodies
+188,World,,Laff,,No,World,Arabic Malfuf / Laff,2/4,straight,118,100,138,"arabic, driving, 2/4, percussive",Driving 2/4 Levantine/Arabic Laff (Malfuf) percussion groove
+189,World,,Iranian Elec,,No,World,Persian 6/8 Pop,6/8,triplet,128,112,146,"persian, festive, electronic, dance",Upbeat Iranian 6/8 Bandari/Shad electronic pop dance beat
+190,World,,Emarati,,No,World,Khaleeji / Emirati,6/8,triplet,112,96,130,"gulf, arabic, percussive, swaying",Rolling Gulf Khaleeji / Emirati percussion groove
+191,World,,Indian Pop,,No,World,Indian Filmi Pop,4/4,straight,114,96,132,"bollywood, melodic, modern",Contemporary Indian film-pop rhythm blending dholak and kit
+192,World,,Bhangra,,No,World,Punjabi Bhangra,4/4,triplet,132,114,152,"high-energy, dhol, festive, punjabi",Infectious dhol-driven Punjabi Bhangra celebration groove
+193,World,,Bhajan,,No,World,Indian Bhajan (Keherwa),4/4,straight,104,86,124,"devotional, tabla, spiritual, indian","Devotional Indian Bhajan rhythm on tabla, dholak, and manjira"
+194,World,,Bolly Mix,,No,World,Bollywood Dance Mix,4/4,straight,124,108,140,"bollywood, party, energetic",High-energy modern Bollywood dance fusion beat
+195,World,,Tamil,,No,World,South Indian Tamil Beat,6/8,triplet,124,106,142,"energetic, percussive, south-indian",Vibrant Tamil cinema kuthu/folk 6/8 percussion rhythm
+196,World,,Kerala,,No,World,Kerala Folk / Melam,6/8,triplet,112,94,130,"percussive, festive, south-indian",Traditional Kerala folk-pop rhythm with resonant Indian percussion
+197,World,,Goan Pop,,No,World,Goan Masala Pop,6/8,triplet,122,106,140,"festive, upbeat, coastal, dance",Lively Goan party rhythm with brass and 6/8 lilt
+198,World,,Rajasthan,,No,World,Rajasthani Folk,4/4,straight,116,98,134,"earthy, dholak, folk, indian",Earthy Rajasthani dholak folk rhythm
+199,World,,Dandiya,,No,World,Gujarati Garba / Dandiya,6/8,triplet,126,108,146,"festive, navratri, energetic, dance",Driving Gujarati Dandiya Raas festival dance beat
+200,World,,Qawwali,,No,World,Sufi Qawwali,4/4,straight,114,94,136,"spiritual, handclaps, dholak, driving","Sufi Qawwali rhythm driven by dholak, tabla, and synchronized claps"
+201,World,,Folk Hills,,No,World,Himalayan / Pahadi Folk,6/8,triplet,108,92,126,"folk, breezy, madal, lilting",Lilting Himalayan hill-folk groove with madal percussion
+202,World,,Modern Dangdut 1,,No,World,Modern Dangdut,4/4,straight,126,110,142,"indonesian, kendang, danceable",Contemporary Indonesian Dangdut beat with signature kendang
+203,World,,Keroncong,,No,World,Indonesian Keroncong,4/4,straight,88,72,104,"nostalgic, plucked, indonesian, gentle",Flowing Javanese Keroncong interlocking plucked-string style
+204,World,,Modern Dangdut 2,,No,World,Upbeat Modern Dangdut,4/4,straight,130,114,146,"indonesian, upbeat, party",Punchy modern Indonesian pop-dangdut arrangement
+205,World,,Dangdut Umum,,No,World,Classic Dangdut,4/4,straight,122,106,138,"indonesian, classic, kendang",All-purpose classic Indonesian Dangdut accompaniment
+206,World,,Dangdut Slow Legend,,No,World,Slow Dangdut Ballad,4/4,straight,86,72,102,"indonesian, melodic, slow",Slow classic Dangdut ballad with expressive suling/kendang feel
+207,World,,Dangdut 3/4,,No,World,3/4 Dangdut Waltz,3/4,waltz,114,96,132,"indonesian, 3/4, swaying",3/4 triple-meter Indonesian Dangdut groove
+208,World,,Koplo Rampak,,No,World,Dangdut Koplo Rampak,4/4,straight,136,120,152,"indonesian, fast, percussive, energetic",High-energy East Javanese Koplo with rapid rampak kendang
+209,World,,Langgam Modern,,No,World,Javanese Langgam,4/4,straight,92,76,108,"indonesian, traditional, graceful",Modernized Javanese Langgam campursari accompaniment
+210,World,,Dangdut Jawa,,No,World,Javanese Dangdut,4/4,straight,124,108,140,"indonesian, javanese, groovy",Javanese campursari-flavored Dangdut groove
+211,World,,Congdut,,No,World,Keroncong Dangdut (Congdut),4/4,straight,116,100,132,"indonesian, hybrid, bouncy",Hybrid Indonesian Congdut blending Keroncong strings and kendang
+212,World,,Koplo Jaranan,,No,World,Jaranan Koplo,4/4,straight,134,118,150,"indonesian, trance-folk, driving",Driving Javanese Jaranan folk-gamelan fused with Koplo drums
+213,World,,Dangdut Slow Koplo,,No,World,Slow Dangdut Koplo,4/4,straight,104,88,120,"indonesian, groovy, midtempo",Relaxed midtempo Koplo rhythm for melodic Indonesian ballads
+214,World,,Dangdut Rock,,No,World,Dangdut Rock,4/4,straight,132,116,148,"indonesian, rock, driving",Distorted rock guitar fused with Indonesian Dangdut kendang
+215,World,,Dangdut Manual,,No,World,Acoustic/Traditional Dangdut,4/4,straight,120,104,136,"indonesian, organic, classic",Organic traditional hand-played kendang Dangdut backing
+216,World,,Jaipong Jawa Slow,,No,World,Sundanese Jaipongan,4/4,straight,98,82,116,"indonesian, sundanese, percussive",Dynamic West Javanese Sundanese Jaipong kendang groove
+217,World,,Vietnamese Pop Ballad,,No,Ballad,Vietnamese Pop Ballad,4/4,straight,74,60,88,"vietnamese, lyrical, sentimental",Sentimental Vietnamese V-Pop / Bolero-pop ballad
+218,World,,Vietnamese 6/8 Ballad,,No,Ballad,Vietnamese 6/8 Slow Rock,6/8,triplet,66,54,80,"vietnamese, nostalgic, flowing",Classic Vietnamese 6/8 slow ballad accompaniment
+219,World,,Vietnamese Guitar Ballad,,No,Ballad,Vietnamese Guitar Ballad,4/4,straight,76,62,90,"vietnamese, acoustic, intimate",Arpeggiated acoustic guitar Vietnamese ballad
+220,World,,Vietnamese 16Beat Ballad,,No,Ballad,Vietnamese 16-Beat Ballad,4/4,straight,70,58,84,"vietnamese, lush, modern",Polished 16-beat contemporary V-Pop ballad
+221,World,,Vietnamese Slow Ballad,,No,Ballad,Vietnamese Bolero / Slow Ballad,4/4,latin,72,58,86,"vietnamese, bolero, nostalgic",Slow nostalgic Vietnamese Nhạc Vàng / Bolero ballad
+222,World,,Vietnamese Latin Pop,,No,Latin,Vietnamese Cha-Cha / Latin Pop,4/4,latin,118,102,134,"vietnamese, upbeat, festive",Lively Vietnamese Latin-pop party groove
+223,World,,Xi Qing Luo Gu,,No,World,Chinese Festival Percussion,2/4,straight,118,100,138,"chinese, festive, gongs-drums, celebratory",Celebratory Chinese Luo Gu gongs-and-drums festival rhythm
+224,World,,Jing Ju Jie Zou,,No,World,Peking Opera Rhythm,2/4,straight,112,94,132,"chinese, theatrical, traditional",Traditional Beijing Opera bangu and gong accompaniment
+225,World,,Yi Zu Min Ge,,No,World,Yi Folk Song,4/4,straight,108,92,126,"chinese, folk, pentatonic, lively",Southwestern Chinese Yi minority folk dance song backing
+226,Africa,,Afrobeats,,No,World,Modern Afrobeats,4/4,latin,104,92,118,"afrobeats, groovy, modern, syncopated",Contemporary West African Afrobeats log-drum and shaker groove
+227,Africa,,Amapiano 1,,No,Dance & Electronic,Amapiano,4/4,straight,113,106,120,"amapiano, log-drum, deep, hypnotic",South African Amapiano groove with signature pitched log-drum bass
+228,Africa,,Amapiano 2,,No,Dance & Electronic,Upbeat Amapiano,4/4,straight,115,108,122,"amapiano, log-drum, groovy, club",Soulful South African Amapiano dancefloor groove
+229,Africa,,Fuji 1,,No,World,Nigerian Fuji,4/4,triplet,118,102,134,"nigerian, talking-drum, percussive, festive",Yoruba Fuji percussion ensemble driven by talking drums and shekere
+230,Africa,,Fuji 2,,No,World,Modern Nigerian Fuji,4/4,triplet,122,106,138,"nigerian, talking-drum, high-energy",Lively party Fuji rhythm with layered talking drums
+231,Africa,,Ariaria 1,,No,World,Nigerian Ariaria Highlife,4/4,straight,118,104,134,"nigerian, igbo, danceable, joyful",Eastern Nigerian Ariaria praise and party groove
+232,Africa,,Ariaria 2,,No,World,Upbeat Ariaria,4/4,straight,122,108,138,"nigerian, festive, upbeat, praise",Energetic Ariaria dance rhythm popular in Nigerian celebrations
+233,Africa,,High Life 3,,No,World,West African Highlife,4/4,straight,114,98,130,"highlife, guitar, horns, sunny",Breezy West African guitar-and-horn Highlife groove
+234,Africa,,Afro Beat 1,,No,World,70s Afrobeat,4/4,straight,112,96,128,"afrobeat, funky, horns, polyrhythmic",Classic Fela-inspired polyrhythmic funk-horn Afrobeat
+235,Africa,,Party Juju,,No,World,Nigerian Jùjú,4/4,straight,114,98,130,"nigerian, juju, talking-drum, guitar",Celebratory Yoruba Jùjú groove with interlocking guitars and talking drum
+236,Africa,,African Gospel Reggae,,No,Worship & Gospel,African Gospel Reggae,4/4,straight,88,74,104,"gospel, reggae, african, uplifting",Warm off-beat African church gospel reggae
+237,Africa,,High Life 1,,No,World,Classic Ghanaian/Nigerian Highlife,4/4,straight,110,94,126,"highlife, classic, warm, joyful",Classic West African Highlife two-finger guitar groove
+238,Africa,,African Gospel,,No,Worship & Gospel,African Praise Gospel,4/4,straight,122,106,138,"gospel, joyful, praise, african",Joyful uptempo African church praise & worship groove
+239,Africa,,Makossa,,No,World,Cameroonian Makossa,4/4,straight,122,106,138,"makossa, bass-driven, danceable, cameroon",Infectious Cameroonian Makossa dance groove with funky bass
+240,Africa,,Modern Afrobeat,,No,World,Contemporary Afrobeats,4/4,latin,102,90,116,"afrobeats, smooth, modern, radio",Sleek modern Afropop / Afrobeats radio groove
+241,Africa,,High Life 2,,No,World,Medium Highlife,4/4,straight,116,100,132,"highlife, groovy, guitar",Swinging West African Highlife band accompaniment
+242,Africa,,Igbo High Life,,No,World,Igbo Highlife,4/4,straight,118,102,134,"nigerian, igbo, highlife, ogene",Eastern Nigerian Igbo Highlife with ogene bell and clean lead guitar
+243,Africa,,Soca,,No,Latin,Caribbean Soca,4/4,latin,136,118,158,"carnival, fast, festive, caribbean",High-energy Trinidadian carnival Soca party beat
+244,Africa,,Seben,,No,World,Congolese Sebene,4/4,latin,128,114,144,"soukous, congolese, guitar, fast",Exhilarating Congolese Soukous climax (Sebene) guitar dance groove
+245,Africa,,Lingala,,No,World,Congolese Lingala Rumba,4/4,latin,112,96,128,"congolese, rumba, melodic, guitar",Flowing Congolese Lingala rumba-soukous groove
+246,Africa,,Afro Beat 2,,No,World,Polyrhythmic Afrobeat,4/4,straight,116,100,132,"afrobeat, hypnotic, funky",Driving West African Afrobeat funk pocket
+247,Africa,,Gospel Kwaito,,No,Worship & Gospel,South African Gospel Kwaito,4/4,straight,108,96,120,"south-african, gospel, kwaito, groovy",Chugging South African Kwaito-infused gospel groove
+248,Africa,,African Rumba,,No,World,African Rumba,4/4,latin,106,92,122,"swaying, congolese, warm, guitar",Warm Central African guitar rumba
+249,Africa,,Benga,,No,World,Kenyan Benga,4/4,straight,132,116,148,"kenyan, fast, syncopated-bass, joyful",Fast East African Kenyan Benga with bouncy bass and picking guitar
+250,Africa,,Maskandi,,No,World,Zulu Maskandi,4/4,straight,118,102,134,"south-african, zulu, guitar, folk",South African Zulu Maskandi picking-guitar and concertina groove
+251,Africa,,Gqom,,No,Dance & Electronic,South African Gqom,4/4,straight,126,118,134,"gqom, dark, broken-beat, hypnotic","Raw, minimal Durban Gqom broken-beat club percussion"
+252,Africa,,Itende,,No,Worship & Gospel,Southern/Central African Praise,6/8,triplet,118,102,134,"african, praise, joyful, 6/8",Lively 6/8 African church celebration rhythm
+253,Latin,,Brazilian Samba,,No,Latin,Brazilian Samba,2/4,latin,104,90,122,"brazilian, carnival, percussive, festive",Authentic Brazilian samba batucada and cavaquinho groove
+254,Latin,,Brazilian Bossa,,No,Latin,Brazilian Bossa Nova,4/4,latin,128,108,148,"brazilian, smooth, nylon-guitar, breezy",Classic Rio Bossa Nova with nylon guitar and rim-click groove
+255,Latin,,Bossa Nova,,No,Latin,Classic Bossa Nova,4/4,latin,124,104,144,"smooth, jazzy, relaxed, lounge",Smooth jazz-club Bossa Nova accompaniment
+256,Latin,,Pop Bossa,,No,Latin,Pop Bossa,4/4,latin,118,100,136,"light, modern, breezy",Contemporary pop-inflected Bossa Nova groove
+257,Latin,,Forro,,No,Latin,Brazilian Forró,2/4,latin,112,96,130,"brazilian, accordion, festive, dance","Northeastern Brazilian Forró dance beat with zabumba, triangle, and accordion"
+258,Latin,,Sertanejo 1,,No,Latin,Brazilian Sertanejo,4/4,straight,122,106,138,"brazilian, country-pop, upbeat",Popular Brazilian Sertanejo Universitário acoustic-pop rhythm
+259,Latin,,Sertanejo 2,,No,Latin,Sertanejo Arrocha/Ballad,4/4,latin,114,96,132,"brazilian, romantic, acoustic",Romantic midtempo Brazilian Sertanejo backing
+260,Latin,,Baião,,No,Latin,Brazilian Baião,2/4,latin,106,90,124,"brazilian, syncopated, accordion, earthy",Syncopated Northeastern Brazilian Baião groove
+261,Latin,,Tango Argentino,,No,Latin,Argentine Tango,4/4,march,120,102,138,"dramatic, bandoneon, passionate",Passionate Buenos Aires tango with bandoneon and marcato strings
+262,Latin,,Vidala,,No,Latin,Argentine Vidala,3/4,waltz,82,68,98,"andean, bombo, poetic, folk",Poetic Northwestern Argentine Vidala on bombo legüero and guitar
+263,Latin,,Cumbia Peruana 2,,No,Latin,Peruvian Cumbia (Chicha),4/4,latin,102,88,118,"peruvian, cumbia, guitar, festive",Bright Peruvian Cumbia groove with surf-tinged electric guitar
+264,Latin,,Cumbia Peruana 1,,No,Latin,Classic Peruvian Cumbia,4/4,latin,98,86,114,"peruvian, cumbia, danceable",Steady tropical Peruvian Cumbia percussion and bass groove
+265,Latin,,Cumbia Colombiana 2,,No,Latin,Colombian Cumbia,4/4,latin,96,84,112,"colombian, cumbia, accordion, traditional","Traditional Colombian Cumbia with alegre drum, guache, and gaita/accordion"
+266,Latin,,Cumbia Colombiana 1,,No,Latin,Modern Colombian Cumbia,4/4,latin,100,88,116,"colombian, cumbia, festive, brass",Festive orchestral/band Colombian Cumbia dance beat
+267,Latin,,Vallenato,,No,Latin,Colombian Vallenato,4/4,latin,114,98,132,"colombian, accordion, caja, joyful","Lively Colombian Vallenato paseo with accordion, caja, and guacharaca"
+268,Latin,,Joropo,,No,Latin,Venezuelan/Colombian Joropo,3/4,waltz,156,136,180,"fast, harp, cuatro, virtuosic","Brisk 3/4-against-6/8 Llanero Joropo with harp, cuatro, and maracas"
+269,Latin,,Parranda,,No,Latin,Holiday/Folk Parranda,2/4,latin,118,102,136,"festive, street-party, caribbean, folk",Joyful Venezuelan/Puerto Rican street-party Parranda rhythm
+270,Latin,,Bachata,,No,Latin,Dominican Bachata,4/4,latin,126,110,142,"romantic, requinto-guitar, bongos, sensual","Romantic Dominican Bachata with syncopated bongo, güira, and crisp guitar"
+271,Latin,,Cuban Son,,No,Latin,Cuban Son Montuno,4/4,latin,112,96,130,"cuban, clave, tres, classic",Classic Buena Vista-style Cuban Son with tumbao bass and tres
+272,Latin,,Guajira,,No,Latin,Cuban Guajira,4/4,latin,104,88,120,"cuban, rustic, relaxed, melodic",Relaxed rural Cuban Guajira-Son cha-cha feel
+273,Latin,,Merengue Pop,,No,Latin,Merengue Pop,4/4,latin,132,118,150,"high-energy, party, brass, catchy",Radio-friendly crossover Merengue-pop party groove
+274,Latin,,Merengue,,No,Latin,Dominican Merengue,2/4,latin,142,124,164,"fast, tambora, guira, festive","Blazing Dominican Merengue driven by tambora, güira, and punchy horns"
+275,Latin,,Reggaeton 1,,No,Latin,Classic Reggaeton,4/4,latin,94,84,108,"dembow, urban, punchy, club",Driving classic dembow Reggaeton club rhythm
+276,Latin,,Reggaeton 2,,No,Latin,Modern Reggaeton,4/4,latin,92,82,106,"dembow, modern, 808, groovy",Polished modern Latin-chart Reggaeton beat
+277,Latin,,Reggaeton Pop,,No,Latin,Reggaeton Pop,4/4,latin,96,84,110,"catchy, melodic, dembow",Melodic acoustic-guitar and synth Reggaeton-pop groove
+278,Latin,,Reggaeton Slow Jam,,No,Latin,Slow Romantic Reggaeton,4/4,latin,84,74,96,"sensual, slow, smooth, dembow",Laid-back romantic slow-jam Reggaeton pocket
+279,Latin,,Tijuana,,No,Latin,Norteño / Tijuana Brass,2/4,march,122,106,140,"mexican, brass, upbeat, polka-latin",Jaunty Mexican border brass / Norteño two-beat groove
+280,Latin,,Paso Duranguense,,No,Latin,Regional Mexican Duranguense,2/4,march,136,120,154,"mexican, fast, horns, bouncy","Fast, bouncy Mexican Pasito Duranguense tamborazo-horn rhythm"
+281,Latin,,Cumbia Cometa,,No,Latin,Mexican Cumbia,4/4,latin,96,84,112,"mexican, cumbia, synth-brass, dance",Popular Mexican Sonidera/tropical Cumbia groove
+282,Latin,,Cumbia Grupera 2,,No,Latin,Cumbia Grupera,4/4,latin,98,86,114,"mexican, grupera, synth, romantic",90s/00s Mexican Grupera keyboard-and-guitar Cumbia
+283,Latin,,Cumbia Grupera 1,,No,Latin,Upbeat Cumbia Grupera,4/4,latin,102,88,118,"mexican, grupera, festive",Lively dancehall Mexican Cumbia Grupera
+284,Latin,,Nueva Ska,,No,Latin,Latin Ska,4/4,straight,146,128,168,"upbeat, horns, off-beat, party",High-energy Latin ska-fusion party beat with horn punches
+285,Latin,,Bolero Trio,,No,Latin,Bolero Trio,4/4,latin,84,68,100,"romantic, intimate, requinto, nostalgic",Intimate three-guitar and maracas Latin Bolero trio
+286,Latin,,Balada Banda,,No,Latin,Mexican Banda Ballad,4/4,straight,78,64,94,"mexican, banda, brass, emotional",Romantic Sinaloan Banda brass-and-tuba ballad
+287,Latin,,Mexican Mambo,,No,Latin,Big-Band Mambo,4/4,latin,148,128,172,"brassy, 50s, festive, mambo",Classic Perez Prado-style Mexican/Cuban big-band Mambo
+288,Latin,,Disco Latin,,No,Latin,70s/90s Latin Disco,4/4,latin,124,110,138,"party, percussive, horns",Upbeat Latin disco celebration rhythm
+289,Latin,,Mambo,,No,Latin,Cuban Mambo,4/4,latin,144,124,168,"fiery, horns, timbales, dance","Energetic Cuban Mambo with cowbell, timbales, and brass"
+290,Latin,,Salsa,,No,Latin,Salsa,4/4,latin,180,156,208,"fiery, montuno, horns, dancefloor","Driving salsa dura with piano montuno, tumbao bass, and tight brass"
+291,Latin,,Beguine,,No,Ballroom,Beguine,4/4,latin,108,92,124,"vintage, swaying, ballroom, elegant",Elegant vintage Caribbean-ballroom Beguine for standards
+292,Latin,,Guitar Rumba,,No,Latin,Flamenco Guitar Rumba,4/4,latin,116,100,134,"spanish, nylon-guitar, palmas, passionate",Catalan/Spanish Gypsy guitar rumba with ventilador strumming and palmas
+293,Latin,,Rumba Flamenco,,No,Latin,Rumba Flamenca,4/4,latin,122,104,140,"spanish, cajon, fiery, festive","Lively Rumba Flamenca driven by cajón, handclaps, and Spanish guitars"
+294,Latin,,Rumba Island,,No,World,Tropical Island Rumba,4/4,latin,110,94,126,"breezy, tropical, relaxed",Sunny island resort rumba accompaniment
+295,Latin,,Reggae,,No,World,Roots Reggae,4/4,straight,78,66,94,"reggae, one-drop, laid-back, island",Authentic Jamaican one-drop reggae groove with organ bubble and skank
+296,Entertainment,,String Adagio,,No,Classical & Orchestral,String Adagio,4/4,straight,62,48,76,"orchestral, solemn, cinematic, lush","Slow, expressive string orchestra adagio backing"
+297,Entertainment,,Slow Waltz,,No,Ballroom,Slow Waltz,3/4,waltz,88,76,102,"graceful, ballroom, 3/4, flowing",Graceful slow 3/4 ballroom waltz
+298,Entertainment,,Ethereal Movie,,No,Movie & Show,Ethereal Film Score,4/4,straight,76,60,94,"cinematic, dreamy, atmospheric, pads",Atmospheric soundtrack backing with shimmering pads and strings
+299,Entertainment,,Viennese Waltz,,No,Ballroom,Viennese Waltz,3/4,waltz,176,156,196,"elegant, orchestral, whirling, classical",Sweeping fast 3/4 Strauss-style Viennese ballroom waltz
+300,Entertainment,,English Waltz,,No,Ballroom,English Ballroom Waltz,3/4,waltz,90,82,98,"elegant, ballroom, lyrical, strict-tempo",Strict-tempo international standard English slow waltz
+301,Entertainment,,Slowfox,,No,Ballroom,Slow Foxtrot,4/4,swing,114,104,126,"smooth, elegant, ballroom","Smooth, gliding international standard Slowfox"
+302,Entertainment,,Foxtrot,,No,Ballroom,Classic Foxtrot,4/4,swing,128,112,144,"classy, vintage, swinging, ballroom",Bouncy social ballroom Foxtrot
+303,Entertainment,,Quickstep,,No,Ballroom,Quickstep,4/4,swing,200,180,216,"brisk, sparkling, ballroom, energetic",Effervescent up-tempo ballroom Quickstep
+304,Entertainment,,Tango,,No,Ballroom,Ballroom Tango,4/4,march,126,114,138,"dramatic, staccato, ballroom",Crisp staccato international ballroom Tango
+305,Entertainment,,Pasodoble,,No,Ballroom,Spanish Pasodoble,2/4,march,122,112,132,"dramatic, spanish, brass, theatrical",Bold Spanish bullring Pasodoble march
+306,Entertainment,,Samba,,No,Ballroom,Ballroom Samba,2/4,latin,100,90,112,"bouncy, ballroom, festive",Strict-tempo international Latin ballroom Samba
+307,Entertainment,,Cha Cha Cha,,No,Ballroom,Ballroom Cha-Cha-Cha,4/4,latin,124,112,134,"playful, crisp, ballroom, latin",Crisp ballroom Cha-Cha-Cha rhythm
+308,Entertainment,,Rumba,,No,Ballroom,Ballroom Rumba,4/4,latin,104,92,116,"romantic, sensual, ballroom",Slow romantic international ballroom Rumba
+309,Entertainment,,Jive,,No,Ballroom,Ballroom Jive,4/4,swing,172,152,188,"lively, bouncy, retro, ballroom",Energetic rock-and-roll inspired ballroom Jive
+310,Entertainment,,US March,,No,March & Polka,American Sousa March,2/4,march,120,108,134,"patriotic, brassy, crisp, parade",Stirring American concert band parade march
+311,Entertainment,,6/8 March,,No,March & Polka,6/8 Military/Parade March,6/8,march,118,106,132,"jaunty, parade, brassy, 6/8",Buoyant 6/8 parade band march
+312,Entertainment,,German March,,No,March & Polka,German Blasmusik March,2/4,march,116,104,130,"bavarian, brass-band, festive",Traditional German brass-band march
+313,Entertainment,,Polka Pop,,No,March & Polka,Pop Polka,2/4,march,126,112,142,"cheerful, party, oom-pah, upbeat",Upbeat modern party polka
+314,Entertainment,,Oberkrainer Polka,,No,March & Polka,Alpine Oberkrainer Polka,2/4,march,124,110,140,"alpine, accordion, cheerful, folk","Lively Alpine accordion, clarinet, and baritone-horn polka"
+315,Entertainment,,Tarantella,,No,World,Italian Tarantella,6/8,triplet,142,124,164,"italian, whirling, accordion, festive",Whirling Southern Italian 6/8 Tarantella folk dance
+316,Entertainment,,Showtune,,No,Movie & Show,Broadway Showtune,4/4,swing,136,116,158,"theatrical, broadway, brassy, cheerful",Bright Broadway musical theater pit-orchestra swing
+317,Entertainment,,Christmas Swing,,No,Holiday,Christmas Swing,4/4,swing,134,114,154,"christmas, sleigh-bells, festive, cozy",Festive holiday big-band swing with sleigh bells
+318,Entertainment,,Christmas Waltz,,No,Holiday,Christmas Waltz,3/4,waltz,104,88,122,"christmas, sleigh-bells, warm, 3/4",Warm 3/4 Yuletide waltz with sleigh bells and chimes
+319,Entertainment,,Italian Waltz,,No,World,Italian Valzer Liscio,3/4,waltz,156,136,178,"italian, accordion, romantic, 3/4",Charming Italian accordion café waltz
+320,Entertainment,,Vals Mexicano,,No,Latin,Mexican Ranchera Waltz,3/4,waltz,132,112,152,"mexican, mariachi, 3/4, festive",Traditional Mexican Mariachi Vals Ranchero with trumpets and guitarrón
+321,Entertainment,,Guitar Serenade,,Yes,Folk & Acoustic,Acoustic Guitar Serenade,4/4,straight,88,72,106,"intimate, guitar, drumless, serenade",No rhythm part when ACMP is off; drumless plucked guitar serenade (requires ACMP + chords)
+322,Entertainment,,Swing Waltz,,No,Jazz & Swing,Jazz Swing Waltz,3/4,waltz,138,116,164,"jazzy, swinging, 3/4, elegant",Swinging 3/4 jazz combo waltz
+323,Entertainment,,Jazz Waltz 1,,No,Jazz & Swing,Medium Jazz Waltz,3/4,waltz,132,110,156,"smooth, jazzy, 3/4, brushes",Relaxed brush-drum 3/4 jazz waltz
+324,Entertainment,,Jazz Waltz 2,,No,Jazz & Swing,Upbeat Jazz Waltz,3/4,waltz,156,132,180,"lively, jazzy, 3/4, walking-bass",Brisk 3/4 jazz trio waltz
+325,Entertainment,,Country Waltz,,No,Country,Country Waltz,3/4,waltz,102,86,120,"warm, nashville, 3/4, acoustic",Gentle 3/4 traditional country waltz
+326,Entertainment,,Oberkrainer Walzer,,No,March & Polka,Alpine Oberkrainer Waltz,3/4,waltz,138,118,158,"alpine, accordion, 3/4, folk",Cheerful Alpine folk waltz with accordion and guitar
+327,Entertainment,,Musette,,No,World,French Café Musette,3/4,waltz,158,136,180,"parisian, accordion, 3/4, nostalgic",Romantic Parisian accordion Valse Musette
+328,Entertainment,,Learning 2/4,,No,Pop,2/4 Practice Rhythm,2/4,straight,108,80,140,"simple, educational, clear, 2/4","Clear, uncluttered 2/4 accompaniment ideal for rhythm training and children's songs"
+329,Entertainment,,Learning 4/4,,No,Pop,4/4 Practice Rhythm,4/4,straight,108,80,140,"simple, educational, clear, 4/4","Simple, steady 4/4 backing for practice and beginner repertoire"
+330,Entertainment,,Learning 6/8,,No,Pop,6/8 Practice Rhythm,6/8,triplet,76,58,98,"simple, educational, clear, 6/8",Clear 6/8 compound-meter backing for teaching and folk tunes
+331,Entertainment,,Fun 3/4,,No,Holiday,Playful 3/4 Novelty,3/4,waltz,126,106,148,"playful, children, lighthearted, 3/4",Playful 3/4 accompaniment suited for children's and novelty songs
+332,Entertainment,,Fun 4/4,,No,Pop,Playful 4/4 Novelty,4/4,straight,120,102,140,"playful, children, cheerful, bouncy",Cheerful 4/4 novelty backing for sing-alongs and kids' tunes
+333,Entertainment,,Stride,,Yes,Pianist / FreePlay,Stride Piano,4/4,swing,148,124,176,"pianist, stride, vintage, drumless",No rhythm part when ACMP is off; solo stride piano accompaniment (requires ACMP + chords)
+334,Entertainment,,Piano Blues 1,,Yes,Pianist / FreePlay,Solo Blues Piano,4/4,shuffle,96,76,118,"pianist, blues, shuffle, drumless",No rhythm part when ACMP is off; drumless blues piano backing (requires ACMP + chords)
+335,Entertainment,,Piano Blues 2,,No,Blues,Blues Piano Combo,4/4,shuffle,104,84,124,"blues, piano, groovy, shuffle",Piano-led blues shuffle with rhythm accompaniment
+336,Entertainment,,Piano Ragtime,,Yes,Pianist / FreePlay,Ragtime Piano,2/4,straight,102,86,120,"pianist, ragtime, vintage, drumless",No rhythm part when ACMP is off; solo ragtime piano pattern (requires ACMP + chords)
+337,Entertainment,,Piano Rock & Roll,,Yes,Pianist / FreePlay,Rock & Roll Piano,4/4,straight,156,134,178,"pianist, 50s, energetic, drumless",No rhythm part when ACMP is off; driving 50s rock & roll piano backing (requires ACMP + chords)
+338,Entertainment,,Piano Boogie,,Yes,Pianist / FreePlay,Boogie-Woogie Piano,4/4,shuffle,148,126,172,"pianist, boogie, rolling, drumless",No rhythm part when ACMP is off; rolling boogie-woogie piano left/right pattern (requires ACMP + chords)
+339,Entertainment,,Piano Jazz Waltz,,Yes,Pianist / FreePlay,Jazz Waltz Piano,3/4,waltz,136,112,160,"pianist, jazz-waltz, 3/4, drumless",No rhythm part when ACMP is off; solo jazz waltz piano accompaniment (requires ACMP + chords)
+340,Entertainment,,Piano Jazz Ballad,,Yes,Pianist / FreePlay,Jazz Ballad Piano,4/4,swing,66,52,82,"pianist, intimate, ballad, drumless",No rhythm part when ACMP is off; lush cocktail jazz piano ballad backing (requires ACMP + chords)
+341,Entertainment,,Arpeggio,,Yes,Pianist / FreePlay,Flowing Piano Arpeggio,4/4,straight,76,58,98,"pianist, arpeggio, flowing, drumless",No rhythm part when ACMP is off; flowing broken-chord piano arpeggios for ballads and hymns (requires ACMP + chords)
+342,Entertainment,,Musical,,Yes,Pianist / FreePlay,Musical Theater Piano,4/4,swing,124,102,146,"pianist, showtune, theatrical, drumless",No rhythm part when ACMP is off; rehearsal/cabaret showtune piano backing (requires ACMP + chords)
+343,Entertainment,,Slow Rock,,Yes,Pianist / FreePlay,6/8 Slow Rock Piano,6/8,triplet,64,50,80,"pianist, 6/8, triplet, drumless",No rhythm part when ACMP is off; 6/8 triplet piano ballad pattern (requires ACMP + chords)
+344,Entertainment,,8Beat Piano Ballad,,Yes,Pianist / FreePlay,8-Beat Pop Ballad Piano,4/4,straight,74,58,92,"pianist, ballad, worship, drumless",No rhythm part when ACMP is off; chordal 8-beat pop/worship piano accompaniment (requires ACMP + chords)
+345,Entertainment,,Piano Swing,,Yes,Pianist / FreePlay,Swing Jazz Piano,4/4,swing,132,108,158,"pianist, swing, lounge, drumless",No rhythm part when ACMP is off; swinging lounge piano accompaniment (requires ACMP + chords)

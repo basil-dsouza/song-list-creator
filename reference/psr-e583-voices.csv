@@ -1,0 +1,891 @@
+Voice No,Category,Voice Name,Voice Type
+1,PIANO,Live! Concert Grand Piano,Live!
+2,PIANO,Rock Piano,Regular
+3,PIANO,Warm Piano,Regular
+4,PIANO,Ambient Piano,Regular
+5,PIANO,Stereo Grand Piano,Regular
+6,PIANO,Octave Piano,Dual
+7,PIANO,Bright Piano,Regular
+8,PIANO,S.Art Lite Harpsichord,S.Art Lite
+9,PIANO,Harpsichord,Regular
+10,PIANO,Octave Harpsichord,Dual
+11,PIANO,Honky Tonk Piano,Regular
+12,PIANO,MIDI Grand Piano,Regular
+13,PIANO,CP80,Regular
+14,PIANO,Piano & Strings,Dual
+15,PIANO,Piano Pad 1,Dual
+16,PIANO,Piano Pad 2,Dual
+17,PIANO,Piano Pad 3,Dual
+18,PIANO,Piano Pad 4,Dual
+19,PIANO,Piano Pad 5,Dual
+20,PIANO,Ballad Comp & Piano,Regular
+21,PIANO,Trancy Piano Pad,Regular
+22,PIANO,Soft Piano Pad,Regular
+23,PIANO,VP Soft Piano Pad,Dual
+24,PIANO,Chorus Smooth Electric Piano,Regular
+25,PIANO,Phaser Smooth Electric Piano,Regular
+26,PIANO,Tremolo Smooth Electric Piano,Regular
+27,PIANO,Pan Smooth Electric Piano,Regular
+28,PIANO,Cool! Suitcase Electric Piano,Cool!
+29,PIANO,Jazz Chorus Electric Piano,Regular
+30,PIANO,Phaser Electric Piano,Regular
+31,PIANO,Cool! Tremolo Electric Piano,Cool!
+32,PIANO,Cool! Electric Piano,Cool!
+33,PIANO,Stage Electric Piano,Regular
+34,PIANO,Vintage Electric Piano,Regular
+35,PIANO,Cool! Galaxy Electric Piano,Cool!
+36,PIANO,Hyper Tines,Regular
+37,PIANO,Tiny Electric Piano,Dual
+38,PIANO,Funky Electric Piano,Regular
+39,PIANO,DX Modern Electric Piano,Regular
+40,PIANO,Venus Electric Piano,Regular
+41,PIANO,Hyper MIDI Grand,Dual
+42,PIANO,Small Electric Piano Pad,Dual
+43,PIANO,Electric Piano & Celesta,Dual
+44,PIANO,Electric Piano Pad 1,Dual
+45,PIANO,Electric Piano Pad 2,Dual
+46,PIANO,Electric Piano Pad 3,Dual
+47,PIANO,Electric Piano Pad 4,Dual
+48,PIANO,Electric Piano Pad 5,Dual
+49,PIANO,Clavi,Regular
+50,PIANO,Wah Clavi,Regular
+51,ORGAN,Progressive,Regular
+52,ORGAN,Jazz Lead,Regular
+53,ORGAN,Gospel Shout,Regular
+54,ORGAN,Hard Rock,Regular
+55,ORGAN,Clean Amp,Regular
+56,ORGAN,Jazz Swish,Regular
+57,ORGAN,Jazz Light,Regular
+58,ORGAN,Gospel Worship,Regular
+59,ORGAN,8Feet,Regular
+60,ORGAN,White Bar,Regular
+61,ORGAN,S.Art Lite Organ,S.Art Lite
+62,ORGAN,Cool! Organ,Cool!
+63,ORGAN,Cool! Rotor Organ,Cool!
+64,ORGAN,Jazz Organ 1,Regular
+65,ORGAN,Jazz Organ 1 + Rotary Fast,Regular
+66,ORGAN,Jazz Organ 2,Regular
+67,ORGAN,Jazz Organ 2 + Rotary Fast,Regular
+68,ORGAN,Rock Organ,Regular
+69,ORGAN,Octave Shift Organ,Regular
+70,ORGAN,Purple Organ,Regular
+71,ORGAN,Itende Organ,Regular
+72,ORGAN,Click Organ,Regular
+73,ORGAN,Bright Organ,Regular
+74,ORGAN,Theater Organ,Regular
+75,ORGAN,16' + 2' Organ,Regular
+76,ORGAN,16' + 4' Organ,Regular
+77,ORGAN,Full Organ,Dual
+78,ORGAN,S.Art Lite Pipe Organ,S.Art Lite
+79,ORGAN,Cathedral,Regular
+80,ORGAN,Small Organ,Regular
+81,ORGAN,Pipe Organ,Regular
+82,ORGAN,Reed Organ,Regular
+83,ORGAN,Musette Accordion,Regular
+84,ORGAN,Tutti Accordion,Regular
+85,ORGAN,Bandoneon,Regular
+86,ORGAN,Sweet! Harmonica,Sweet!
+87,ORGAN,Modern Harp,Regular
+88,ORGAN,Blues Harmonica,Regular
+89,ORGAN,Harmonica,Regular
+90,GUITAR & BASS,S.Art Lite Nylon Guitar Harmonics,S.Art Lite
+91,GUITAR & BASS,S.Art Lite Steel Guitar Harmonics,S.Art Lite
+92,GUITAR & BASS,S.Art Lite Nylon Guitar Slide,S.Art Lite
+93,GUITAR & BASS,S.Art Lite Steel Guitar Slide,S.Art Lite
+94,GUITAR & BASS,S.Art Lite Distortion Guitar,S.Art Lite
+95,GUITAR & BASS,Dynamic Nylon Guitar,Regular
+96,GUITAR & BASS,Dynamic Overdriven,Regular
+97,GUITAR & BASS,Dynamic Distortion Guitar,Regular
+98,GUITAR & BASS,Nylon Guitar,Regular
+99,GUITAR & BASS,Classical Guitar,Regular
+100,GUITAR & BASS,Steel Guitar,Regular
+101,GUITAR & BASS,Folk Guitar,Regular
+102,GUITAR & BASS,Jazz Guitar,Regular
+103,GUITAR & BASS,Octave Jazz Guitar,Dual
+104,GUITAR & BASS,60s Clean Guitar,Regular
+105,GUITAR & BASS,Chorus 60s Clean Guitar,Regular
+106,GUITAR & BASS,Wah 60s Clean Guitar,Regular
+107,GUITAR & BASS,Tremolo 60s Clean Guitar,Regular
+108,GUITAR & BASS,12Strings Guitar,Regular
+109,GUITAR & BASS,Bright Clean Guitar,Regular
+110,GUITAR & BASS,Overdrive Bright Guitar,Regular
+111,GUITAR & BASS,Amp Simulate Bright Guitar,Regular
+112,GUITAR & BASS,Tremolo Bright Guitar,Regular
+113,GUITAR & BASS,Phaser Bright Guitar,Regular
+114,GUITAR & BASS,Clean Guitar,Regular
+115,GUITAR & BASS,Wah Guitar,Regular
+116,GUITAR & BASS,Octave Guitar,Regular
+117,GUITAR & BASS,Muted Guitar,Regular
+118,GUITAR & BASS,Overdriven Guitar,Regular
+119,GUITAR & BASS,Power Distortion Guitar,Regular
+120,GUITAR & BASS,Distortion Guitar,Regular
+121,GUITAR & BASS,Wah Distortion Guitar,Regular
+122,GUITAR & BASS,S.Art Lite Slap Bass,S.Art Lite
+123,GUITAR & BASS,Dynamic Electric Bass,Regular
+124,GUITAR & BASS,Finger Bass,Regular
+125,GUITAR & BASS,Acoustic Bass,Regular
+126,GUITAR & BASS,Pick Bass,Regular
+127,GUITAR & BASS,Fretless Bass,Regular
+128,GUITAR & BASS,Slap Bass,Regular
+129,GUITAR & BASS,Multi Saw Bass,Regular
+130,GUITAR & BASS,Phaser Multi Saw Bass,Regular
+131,GUITAR & BASS,Deep Sub,Regular
+132,GUITAR & BASS,DX100 Bass,Regular
+133,GUITAR & BASS,Ramp Bass,Regular
+134,GUITAR & BASS,Dark Core Bass,Regular
+135,GUITAR & BASS,Fat Lo Bass,Regular
+136,GUITAR & BASS,Bleep Bass,Regular
+137,GUITAR & BASS,Funk Bass,Regular
+138,GUITAR & BASS,Synth Bass,Regular
+139,GUITAR & BASS,Hi-Q Bass,Regular
+140,GUITAR & BASS,Dance Bass,Regular
+141,GUITAR & BASS,Click Organ Bass,Regular
+142,STRINGS,S.Art Lite Strings,S.Art Lite
+143,STRINGS,Live! Strings,Live!
+144,STRINGS,Studio Strings,Regular
+145,STRINGS,Strings,Regular
+146,STRINGS,Chamber Strings,Regular
+147,STRINGS,Marcato Strings,Regular
+148,STRINGS,Slow Strings,Regular
+149,STRINGS,Octave Strings,Dual
+150,STRINGS,Orchestra Section,Dual
+151,STRINGS,Strings & Brass,Dual
+152,STRINGS,Orchestra Tutti,Dual
+153,STRINGS,Tremolo Strings,Regular
+154,STRINGS,Synth Strings,Regular
+155,STRINGS,Pizzicato Strings,Regular
+156,STRINGS,Orchestra Pizzicato Strings,Regular
+157,STRINGS,Octave Pizzicato Strings,Dual
+158,STRINGS,Sweet! Violin,Sweet!
+159,STRINGS,Violin,Regular
+160,STRINGS,Cello,Regular
+161,STRINGS,Strings Session,Dual
+162,STRINGS,Contrabass,Regular
+163,STRINGS,Harp,Regular
+164,STRINGS,Octave Harp,Dual
+165,STRINGS,Orchestra Hit,Regular
+166,STRINGS,Orchestra Hit & Timpani,Dual
+167,STRINGS,S.Art Lite Shoo Bee Do Bah,S.Art Lite
+168,STRINGS,S.Art Lite Da Ba Scat,S.Art Lite
+169,STRINGS,S.Art Lite Gospel Hmm & Wow,S.Art Lite
+170,STRINGS,S.Art Lite Gospel Hmm & Aah,S.Art Lite
+171,STRINGS,Choir,Regular
+172,STRINGS,Gospel Hmm,Regular
+173,STRINGS,Gospel Wow,Regular
+174,STRINGS,Gospel Aah,Regular
+175,STRINGS,Vocal Ensemble,Regular
+176,STRINGS,Air Choir,Regular
+177,STRINGS,Octave Choir,S.Art Lite
+178,STRINGS,Vox Humana,Regular
+179,BRASS,S.Art Lite Brass Section,S.Art Lite
+180,BRASS,S.Art Lite Brass & Shake,S.Art Lite
+181,BRASS,Live! Brass,Live!
+182,BRASS,Brass Section,Regular
+183,BRASS,Big Band Brass,Regular
+184,BRASS,Octave Brass,Regular
+185,BRASS,Ballroom Brass,Dual
+186,BRASS,Jazz Brass Section,Dual
+187,BRASS,Jazz Section,Dual
+188,BRASS,Brass Tutti,Dual
+189,BRASS,Orchestra Brass,Dual
+190,BRASS,Brass Shake,Regular
+191,BRASS,Brass Hit,Regular
+192,BRASS,80s Brass,Regular
+193,BRASS,Fat Synth Brass,Dual
+194,BRASS,Mellow Horns,Regular
+195,BRASS,Funky Brass,Regular
+196,BRASS,Techno Brass,Regular
+197,BRASS,Synth Brass,Regular
+198,BRASS,Sweet! Trumpet,Sweet!
+199,BRASS,Sweet! Trombone,Sweet!
+200,BRASS,Trumpet,Regular
+201,BRASS,Distortion Trumpet,Regular
+202,BRASS,Trombone,Regular
+203,BRASS,Trombone Section,Regular
+204,BRASS,Trumpet & Trombone,Dual
+205,BRASS,Muted Trumpet,Regular
+206,BRASS,French Horn,Regular
+207,BRASS,Octave French Horns,Dual
+208,BRASS,Tuba,Regular
+209,WOODWIND,S.Art Lite Tenor Sax,S.Art Lite
+210,WOODWIND,Sweet! Tenor Sax,Sweet!
+211,WOODWIND,Sweet! Soprano Sax,Sweet!
+212,WOODWIND,Sax Section,Regular
+213,WOODWIND,Small Sax Section,Regular
+214,WOODWIND,Ballroom Sax Ensemble,Dual
+215,WOODWIND,Sax & Trombone,Dual
+216,WOODWIND,Tenor Sax,Regular
+217,WOODWIND,Alto Sax,Regular
+218,WOODWIND,Soprano Sax,Regular
+219,WOODWIND,Baritone Sax,Regular
+220,WOODWIND,Breathy Tenor Sax,Regular
+221,WOODWIND,Growl Tenor Sax,Regular
+222,WOODWIND,Clarinet,Regular
+223,WOODWIND,Oboe,Regular
+224,WOODWIND,English Horn,Regular
+225,WOODWIND,Bassoon,Regular
+226,WOODWIND,Woodwind Ensemble,Regular
+227,WOODWIND,Woodwind Ensemble & Strings,Dual
+228,WOODWIND,S.Art Lite Flute,S.Art Lite
+229,WOODWIND,Sweet! Flute,Sweet!
+230,WOODWIND,Sweet! Classical Flute,Sweet!
+231,WOODWIND,Sweet! Pan Flute,Sweet!
+232,WOODWIND,Flute,Regular
+233,WOODWIND,Flute & Clarinet,Dual
+234,WOODWIND,Flute & Oboe,Dual
+235,WOODWIND,Piccolo,Regular
+236,WOODWIND,Pan Flute,Regular
+237,WOODWIND,Recorder,Regular
+238,WOODWIND,Ocarina,Regular
+239,WORLD,Oja Flute,Regular
+240,WORLD,Quena,Regular
+241,WORLD,Charango,Regular
+242,WORLD,Banjo,Regular
+243,WORLD,Fiddle,Regular
+244,WORLD,Trompeta Banda,Regular
+245,WORLD,Trombon Banda,Regular
+246,WORLD,Bagpipe,Regular
+247,WORLD,Dulcimer 1,Regular
+248,WORLD,Dulcimer 2,Regular
+249,WORLD,Cimbalom,Regular
+250,WORLD,Tremolo Cimbalom,Harmony
+251,WORLD,Tambra,Regular
+252,WORLD,Santur,Regular
+253,WORLD,Kanoon,Regular
+254,WORLD,Oud,Regular
+255,WORLD,Rabab,Regular
+256,WORLD,Kalimba,Regular
+257,WORLD,Harmonium 1 (Single Reed),Regular
+258,WORLD,Harmonium 2 (Double Reed),Regular
+259,WORLD,Harmonium 3 (Triple Reed),Regular
+260,WORLD,Tanpura,Regular
+261,WORLD,Sitar 1,Regular
+262,WORLD,Detuned Sitar,Regular
+263,WORLD,Sitar 2,Regular
+264,WORLD,Shehnai,Regular
+265,WORLD,Pungi,Regular
+266,WORLD,Bansuri,Regular
+267,WORLD,Gopichant,Regular
+268,WORLD,Tabla,Regular
+269,WORLD,Er Hu,Regular
+270,WORLD,Di Zi,Regular
+271,WORLD,Pi Pa,Regular
+272,WORLD,Gu Zheng,Regular
+273,WORLD,Yang Qin,Regular
+274,WORLD,Tremolo Yang Qin,Harmony
+275,WORLD,Morin Khuur,Regular
+276,WORLD,Suling,Regular
+277,WORLD,Shamisen,Regular
+278,WORLD,Koto,Regular
+279,WORLD,Taisho-kin,Regular
+280,WORLD,Hichiriki,Regular
+281,SYNTH,Gemini,Regular
+282,SYNTH,Hands Up!,Regular
+283,SYNTH,VP Soft,Regular
+284,SYNTH,Dark Fat Saw,Regular
+285,SYNTH,RS Saw Lead 1,Regular
+286,SYNTH,RS Saw Lead 2,Regular
+287,SYNTH,RS Dist Lead,Regular
+288,SYNTH,RS Dual Square,Regular
+289,SYNTH,RS Ramp Lead,Regular
+290,SYNTH,RS Tech Saw,Regular
+291,SYNTH,RS Quack Lead,Regular
+292,SYNTH,RS Dual Saw,Regular
+293,SYNTH,RS Sync 1,Regular
+294,SYNTH,RS Sync 2,Regular
+295,SYNTH,Bright Decay,Regular
+296,SYNTH,Square Lead,Regular
+297,SYNTH,Distorted Square Lead,Regular
+298,SYNTH,Pure Sawtooth Lead,Regular
+299,SYNTH,Sawtooth Lead,Regular
+300,SYNTH,S.Art Lite Square & Saw,S.Art Lite
+301,SYNTH,Square & Saw,Dual
+302,SYNTH,Under Heim,Regular
+303,SYNTH,Portatone,Regular
+304,SYNTH,Itende Synth,Dual
+305,SYNTH,Analogon,Regular
+306,SYNTH,Fargo,Regular
+307,SYNTH,Voice Lead,Regular
+308,SYNTH,Funky Lead,Regular
+309,SYNTH,Octave Lead,Dual
+310,SYNTH,Wah Square Lead,Dual
+311,SYNTH,Resonance Lead,Dual
+312,SYNTH,Quack Lead,Dual
+313,SYNTH,5th Wah Lead,Dual
+314,SYNTH,Super 5th Lead,Dual
+315,SYNTH,Noise,Regular
+316,SYNTH,Dynamic Chime,Regular
+317,SYNTH,Trancy Chordz,Regular
+318,SYNTH,Punchy Chordz,Regular
+319,SYNTH,Ballad Comp,Regular
+320,SYNTH,Dual Chordz,Dual
+321,SYNTH,Fat Chordz,Dual
+322,SYNTH,RS Analog Pad,Regular
+323,SYNTH,RS Synth Pad,Regular
+324,SYNTH,RS Warm Pad,Regular
+325,SYNTH,RS Short Resonance,Regular
+326,SYNTH,RS Noise Pad,Regular
+327,SYNTH,RS Tekno Man,Regular
+328,SYNTH,Atmospheric Pad,Regular
+329,SYNTH,Sweet Heaven,Regular
+330,SYNTH,Dream Heaven,Regular
+331,SYNTH,Symbiont,Regular
+332,SYNTH,Stardust,Regular
+333,SYNTH,Xenon Pad,Regular
+334,SYNTH,Equinox,Regular
+335,SYNTH,Fantasia,Regular
+336,SYNTH,Dark Moon,Regular
+337,SYNTH,Brightness,Regular
+338,SYNTH,Bell Pad,Regular
+339,SYNTH,Wind Chime Pad,Dual
+340,PERC. & DRUMS,Vibraphone,Regular
+341,PERC. & DRUMS,Jazz Vibes,Regular
+342,PERC. & DRUMS,Marimba,Regular
+343,PERC. & DRUMS,Tremolo Marimba,Harmony
+344,PERC. & DRUMS,Xylophone,Regular
+345,PERC. & DRUMS,Tremolo Xylophone,Harmony
+346,PERC. & DRUMS,Steel Drums,Regular
+347,PERC. & DRUMS,Tremolo Steel Drums,Harmony
+348,PERC. & DRUMS,Celesta,Regular
+349,PERC. & DRUMS,Music Box,Regular
+350,PERC. & DRUMS,Tubular Bells,Regular
+351,PERC. & DRUMS,Timpani,Regular
+352,PERC. & DRUMS,Timpani Roll,Harmony
+353,PERC. & DRUMS,Real Drum Kit,Drum Kit
+354,PERC. & DRUMS,HipHop Kit,Drum Kit
+355,PERC. & DRUMS,Dubstep Kit,Drum Kit
+356,PERC. & DRUMS,Punchy Kit,Drum Kit
+357,PERC. & DRUMS,Trap Kit,Drum Kit
+358,PERC. & DRUMS,Power Kit,Drum Kit
+359,PERC. & DRUMS,Standard Kit 1,Drum Kit
+360,PERC. & DRUMS,Standard Kit 2,Drum Kit
+361,PERC. & DRUMS,Room Kit,Drum Kit
+362,PERC. & DRUMS,Rock Kit,Drum Kit
+363,PERC. & DRUMS,Electronic Kit,Drum Kit
+364,PERC. & DRUMS,House Kit,Drum Kit
+365,PERC. & DRUMS,T8 Kit,Drum Kit
+366,PERC. & DRUMS,T9 Kit,Drum Kit
+367,PERC. & DRUMS,Analog Kit,Drum Kit
+368,PERC. & DRUMS,Dance Kit,Drum Kit
+369,PERC. & DRUMS,Jazz Kit,Drum Kit
+370,PERC. & DRUMS,Brush Kit,Drum Kit
+371,PERC. & DRUMS,Symphony Kit,Drum Kit
+372,PERC. & DRUMS,SFX Kit 1,SFX Kit
+373,PERC. & DRUMS,SFX Kit 2,SFX Kit
+374,PERC. & DRUMS,Bass Drum Kit,Drum Kit
+375,PERC. & DRUMS,Reverse Bass Drum Kit,Drum Kit
+376,PERC. & DRUMS,China Kit 1,Drum Kit
+377,PERC. & DRUMS,China Kit 2,Drum Kit
+378,PERC. & DRUMS,Indonesian Kit 1,Drum Kit
+379,PERC. & DRUMS,Indonesian Kit 2,Drum Kit
+380,PERC. & DRUMS,Indonesian Kit 3,Drum Kit
+381,PERC. & DRUMS,Indian Kit 1,Drum Kit
+382,PERC. & DRUMS,Indian Kit 2,Drum Kit
+383,PERC. & DRUMS,Arabic Kit,Drum Kit
+384,PERC. & DRUMS,African Kit 1,Drum Kit
+385,PERC. & DRUMS,African Kit 2,Drum Kit
+386,PERC. & DRUMS,African Big Kit,Drum Kit
+387,PERC. & DRUMS,Cuban Kit,Drum Kit
+388,PERC. & DRUMS,Cuban Hand Kit,Drum Kit
+389,PERC. & DRUMS,Cuban Stick Kit,Drum Kit
+390,PERC. & DRUMS,Argentina Kit,Drum Kit
+391,PERC. & DRUMS,Colombia Kit,Drum Kit
+392,PERC. & DRUMS,Uruguay Kit,Drum Kit
+393,ARP. & XGlite,Concerto,Arpeggio
+394,ARP. & XGlite,Chambers,Arpeggio
+395,ARP. & XGlite,Pizzicato Strings,Arpeggio
+396,ARP. & XGlite,Latin Rock,Arpeggio
+397,ARP. & XGlite,Brass Section 1,Arpeggio
+398,ARP. & XGlite,Brass Section 2,Arpeggio
+399,ARP. & XGlite,Funk Brass,Arpeggio
+400,ARP. & XGlite,Piano Chord,Arpeggio
+401,ARP. & XGlite,Piano Ballad,Arpeggio
+402,ARP. & XGlite,Piano Arpeggio,Arpeggio
+403,ARP. & XGlite,Hybrid,Arpeggio
+404,ARP. & XGlite,Synth Sequence,Arpeggio
+405,ARP. & XGlite,Guitarist,Arpeggio
+406,ARP. & XGlite,Strum,Arpeggio (Dual)
+407,ARP. & XGlite,Pickin',Arpeggio
+408,ARP. & XGlite,Spanish,Arpeggio
+409,ARP. & XGlite,Synth Chords,Arpeggio
+410,ARP. & XGlite,Funky Clavi,Arpeggio
+411,ARP. & XGlite,Reggae Organ,Arpeggio
+412,ARP. & XGlite,Harpeggio,Arpeggio
+413,ARP. & XGlite,Analog Sequence,Arpeggio
+414,ARP. & XGlite,Sawtooth,Arpeggio
+415,ARP. & XGlite,Percussion Arpeggio,Arpeggio
+416,ARP. & XGlite,Trill,Arpeggio
+417,ARP. & XGlite,Club Beat,Arpeggio
+418,ARP. & XGlite,R&B Loop,Arpeggio
+419,ARP. & XGlite,Club Adds,Arpeggio
+420,ARP. & XGlite,Samba,Arpeggio
+421,ARP. & XGlite,Indian,Arpeggio
+422,ARP. & XGlite,Arabic,Arpeggio
+423,ARP. & XGlite,Finger Bass Left,Arpeggio
+424,ARP. & XGlite,Combo Jazz Left,Arpeggio
+425,ARP. & XGlite,Paul's Bass Left,Arpeggio
+426,ARP. & XGlite,Trance Bass Left,Arpeggio
+427,ARP. & XGlite,Acid Bass Left,Arpeggio
+428,ARP. & XGlite,Piano Ballad Left,Arpeggio
+429,ARP. & XGlite,Salsa Piano Left,Arpeggio
+430,ARP. & XGlite,Piano Arpeggio Left,Arpeggio
+431,ARP. & XGlite,Guitar Arpeggio Left,Arpeggio
+432,ARP. & XGlite,Strum Left,Arpeggio
+433,ARP. & XGlite,Grand Piano,XGlite
+434,ARP. & XGlite,Grand Piano KSP,XGlite
+435,ARP. & XGlite,Mellow Grand Piano,XGlite
+436,ARP. & XGlite,Piano Strings,XGlite
+437,ARP. & XGlite,Dream,XGlite
+438,ARP. & XGlite,Bright Piano,XGlite
+439,ARP. & XGlite,Bright Piano KSP,XGlite
+440,ARP. & XGlite,Electric Grand Piano,XGlite
+441,ARP. & XGlite,Electric Grand Piano KSP,XGlite
+442,ARP. & XGlite,Detuned CP80,XGlite
+443,ARP. & XGlite,Layered CP 1,XGlite
+444,ARP. & XGlite,Layered CP 2,XGlite
+445,ARP. & XGlite,Honky Tonk Piano,XGlite
+446,ARP. & XGlite,Honky Tonk Piano KSP,XGlite
+447,ARP. & XGlite,Electric Piano 1,XGlite
+448,ARP. & XGlite,Electric Piano 1 KSP,XGlite
+449,ARP. & XGlite,Mellow Electric Piano,XGlite
+450,ARP. & XGlite,Chorus Electric Piano 1,XGlite
+451,ARP. & XGlite,Hard Electric Piano,XGlite
+452,ARP. & XGlite,Velocity Crossfade Electric Piano 1,XGlite
+453,ARP. & XGlite,60s Electric Piano,XGlite
+454,ARP. & XGlite,Electric Piano 2,XGlite
+455,ARP. & XGlite,Electric Piano 2 KSP,XGlite
+456,ARP. & XGlite,Chorus Electric Piano 2,XGlite
+457,ARP. & XGlite,DX Electric Piano Hard,XGlite
+458,ARP. & XGlite,DX Legend Electric Piano,XGlite
+459,ARP. & XGlite,DX Phase Electric Piano,XGlite
+460,ARP. & XGlite,DX + Analog Electric Piano,XGlite
+461,ARP. & XGlite,DX Koto Electric Piano,XGlite
+462,ARP. & XGlite,Velocity Crossfade Electric Piano 2,XGlite
+463,ARP. & XGlite,Harpsichord 1,XGlite
+464,ARP. & XGlite,Harpsichord KSP,XGlite
+465,ARP. & XGlite,Harpsichord 2,XGlite
+466,ARP. & XGlite,Harpsichord 3,XGlite
+467,ARP. & XGlite,Clavi,XGlite
+468,ARP. & XGlite,Clavi KSP,XGlite
+469,ARP. & XGlite,Clavi Wah,XGlite
+470,ARP. & XGlite,Pulse Clavi,XGlite
+471,ARP. & XGlite,Pierce Clavi,XGlite
+472,ARP. & XGlite,Celesta,XGlite
+473,ARP. & XGlite,Glockenspiel,XGlite
+474,ARP. & XGlite,Music Box 1,XGlite
+475,ARP. & XGlite,Music Box 2,XGlite
+476,ARP. & XGlite,Vibraphone,XGlite
+477,ARP. & XGlite,Vibraphone KSP,XGlite
+478,ARP. & XGlite,Hard Vibraphone,XGlite
+479,ARP. & XGlite,Marimba,XGlite
+480,ARP. & XGlite,Marimba KSP,XGlite
+481,ARP. & XGlite,Sine Marimba,XGlite
+482,ARP. & XGlite,Balimba,XGlite
+483,ARP. & XGlite,Log Drums,XGlite
+484,ARP. & XGlite,Xylophone,XGlite
+485,ARP. & XGlite,Tubular Bells,XGlite
+486,ARP. & XGlite,Church Bells,XGlite
+487,ARP. & XGlite,Carillon,XGlite
+488,ARP. & XGlite,Drawbar Organ 1,XGlite
+489,ARP. & XGlite,Detuned Drawbar Organ,XGlite
+490,ARP. & XGlite,60s Drawbar Organ 1,XGlite
+491,ARP. & XGlite,60s Drawbar Organ 2,XGlite
+492,ARP. & XGlite,70s Drawbar Organ 1,XGlite
+493,ARP. & XGlite,Drawbar Organ 2,XGlite
+494,ARP. & XGlite,60s Drawbar Organ 3,XGlite
+495,ARP. & XGlite,Even Bar Organ,XGlite
+496,ARP. & XGlite,16' + 2 2/3' Organ,XGlite
+497,ARP. & XGlite,Organ Bass,XGlite
+498,ARP. & XGlite,70s Drawbar Organ 2,XGlite
+499,ARP. & XGlite,Cheezy Organ,XGlite
+500,ARP. & XGlite,Drawbar Organ 3,XGlite
+501,ARP. & XGlite,Percussive Organ 1,XGlite
+502,ARP. & XGlite,70s Percussive Organ,XGlite
+503,ARP. & XGlite,Detuned Percussive Organ,XGlite
+504,ARP. & XGlite,Light Organ,XGlite
+505,ARP. & XGlite,Percussive Organ 2,XGlite
+506,ARP. & XGlite,Rock Organ,XGlite
+507,ARP. & XGlite,Rotary Organ,XGlite
+508,ARP. & XGlite,Slow Rotary Organ,XGlite
+509,ARP. & XGlite,Fast Rotary Organ,XGlite
+510,ARP. & XGlite,Church Organ 1,XGlite
+511,ARP. & XGlite,Church Organ 3,XGlite
+512,ARP. & XGlite,Church Organ 2,XGlite
+513,ARP. & XGlite,Notre Dame,XGlite
+514,ARP. & XGlite,Organ Flute,XGlite
+515,ARP. & XGlite,Tremolo Organ Flute,XGlite
+516,ARP. & XGlite,Reed Organ,XGlite
+517,ARP. & XGlite,Puff Organ,XGlite
+518,ARP. & XGlite,Accordion,XGlite
+519,ARP. & XGlite,Accord It,XGlite
+520,ARP. & XGlite,Harmonica 1,XGlite
+521,ARP. & XGlite,Harmonica 2,XGlite
+522,ARP. & XGlite,Tango Accordion 1,XGlite
+523,ARP. & XGlite,Tango Accordion 2,XGlite
+524,ARP. & XGlite,Nylon Guitar 1,XGlite
+525,ARP. & XGlite,Nylon Guitar 2,XGlite
+526,ARP. & XGlite,Nylon Guitar 3,XGlite
+527,ARP. & XGlite,Velocity Guitar Harmonics,XGlite
+528,ARP. & XGlite,Ukulele,XGlite
+529,ARP. & XGlite,Steel Guitar 1,XGlite
+530,ARP. & XGlite,Steel Guitar 2,XGlite
+531,ARP. & XGlite,12Strings Guitar,XGlite
+532,ARP. & XGlite,Nylon & Steel Guitar,XGlite
+533,ARP. & XGlite,Steel Guitar with Body Sound,XGlite
+534,ARP. & XGlite,Mandolin,XGlite
+535,ARP. & XGlite,Jazz Guitar,XGlite
+536,ARP. & XGlite,Mellow Guitar,XGlite
+537,ARP. & XGlite,Jazz Amp,XGlite
+538,ARP. & XGlite,Clean Guitar,XGlite
+539,ARP. & XGlite,Chorus Guitar,XGlite
+540,ARP. & XGlite,Muted Guitar,XGlite
+541,ARP. & XGlite,Funk Guitar 1,XGlite
+542,ARP. & XGlite,Muted Steel Guitar,XGlite
+543,ARP. & XGlite,Funk Guitar 2,XGlite
+544,ARP. & XGlite,Jazz Man,XGlite
+545,ARP. & XGlite,Overdriven Guitar,XGlite
+546,ARP. & XGlite,Guitar Pinch,XGlite
+547,ARP. & XGlite,Distortion Guitar,XGlite
+548,ARP. & XGlite,Feedback Guitar 1,XGlite
+549,ARP. & XGlite,Feedback Guitar 2,XGlite
+550,ARP. & XGlite,Guitar Harmonics 1,XGlite
+551,ARP. & XGlite,Guitar Feedback,XGlite
+552,ARP. & XGlite,Guitar Harmonics 2,XGlite
+553,ARP. & XGlite,Acoustic Bass,XGlite
+554,ARP. & XGlite,Jazz Rhythm,XGlite
+555,ARP. & XGlite,Velocity Crossfade Upright Bass,XGlite
+556,ARP. & XGlite,Finger Bass 1,XGlite
+557,ARP. & XGlite,Finger Bass Dark,XGlite
+558,ARP. & XGlite,Flange Bass,XGlite
+559,ARP. & XGlite,Bass & Distorted Guitar,XGlite
+560,ARP. & XGlite,Finger Slap Bass,XGlite
+561,ARP. & XGlite,Finger Bass 2,XGlite
+562,ARP. & XGlite,Modulated Bass,XGlite
+563,ARP. & XGlite,Pick Bass,XGlite
+564,ARP. & XGlite,Muted Pick Bass,XGlite
+565,ARP. & XGlite,Fretless Bass 1,XGlite
+566,ARP. & XGlite,Fretless Bass 2,XGlite
+567,ARP. & XGlite,Fretless Bass 3,XGlite
+568,ARP. & XGlite,Fretless Bass 4,XGlite
+569,ARP. & XGlite,Synth Fretless,XGlite
+570,ARP. & XGlite,Smooth Fretless,XGlite
+571,ARP. & XGlite,Slap Bass 1,XGlite
+572,ARP. & XGlite,Resonant Slap,XGlite
+573,ARP. & XGlite,Punch Thumb Bass,XGlite
+574,ARP. & XGlite,Slap Bass 2,XGlite
+575,ARP. & XGlite,Velocity Switch Slap,XGlite
+576,ARP. & XGlite,Synth Bass 1,XGlite
+577,ARP. & XGlite,Synth Bass 1 Dark,XGlite
+578,ARP. & XGlite,Fast Resonant Bass,XGlite
+579,ARP. & XGlite,Acid Bass,XGlite
+580,ARP. & XGlite,Clavi Bass,XGlite
+581,ARP. & XGlite,Techno Synth Bass,XGlite
+582,ARP. & XGlite,Orbiter,XGlite
+583,ARP. & XGlite,Square Bass,XGlite
+584,ARP. & XGlite,Rubber Bass,XGlite
+585,ARP. & XGlite,Hammer,XGlite
+586,ARP. & XGlite,Synth Bass 2,XGlite
+587,ARP. & XGlite,Mellow Synth Bass,XGlite
+588,ARP. & XGlite,Sequenced Bass,XGlite
+589,ARP. & XGlite,Click Synth Bass,XGlite
+590,ARP. & XGlite,Synth Bass 2 Dark,XGlite
+591,ARP. & XGlite,Smooth Synth Bass,XGlite
+592,ARP. & XGlite,Modular Synth Bass,XGlite
+593,ARP. & XGlite,DX Bass,XGlite
+594,ARP. & XGlite,X Wire Bass,XGlite
+595,ARP. & XGlite,Violin,XGlite
+596,ARP. & XGlite,Slow Violin,XGlite
+597,ARP. & XGlite,Viola,XGlite
+598,ARP. & XGlite,Cello,XGlite
+599,ARP. & XGlite,Contrabass,XGlite
+600,ARP. & XGlite,Tremolo Strings,XGlite
+601,ARP. & XGlite,Slow Tremolo Strings,XGlite
+602,ARP. & XGlite,Suspense Strings,XGlite
+603,ARP. & XGlite,Pizzicato Strings,XGlite
+604,ARP. & XGlite,Orchestral Harp,XGlite
+605,ARP. & XGlite,Timpani,XGlite
+606,ARP. & XGlite,Strings 1,XGlite
+607,ARP. & XGlite,Stereo Strings,XGlite
+608,ARP. & XGlite,Slow Strings,XGlite
+609,ARP. & XGlite,Arco Strings,XGlite
+610,ARP. & XGlite,60s Strings,XGlite
+611,ARP. & XGlite,Orchestra 1,XGlite
+612,ARP. & XGlite,Orchestra 2,XGlite
+613,ARP. & XGlite,Tremolo Orchestra,XGlite
+614,ARP. & XGlite,Velocity Strings,XGlite
+615,ARP. & XGlite,Strings 2,XGlite
+616,ARP. & XGlite,Stereo Slow Strings,XGlite
+617,ARP. & XGlite,Legato Strings,XGlite
+618,ARP. & XGlite,Warm Strings,XGlite
+619,ARP. & XGlite,Kingdom,XGlite
+620,ARP. & XGlite,70s Strings,XGlite
+621,ARP. & XGlite,Strings 3,XGlite
+622,ARP. & XGlite,Synth Strings 1,XGlite
+623,ARP. & XGlite,Resonant Strings,XGlite
+624,ARP. & XGlite,Synth Strings 4,XGlite
+625,ARP. & XGlite,Synth Strings 5,XGlite
+626,ARP. & XGlite,Synth Strings 2,XGlite
+627,ARP. & XGlite,Choir Aahs 1,XGlite
+628,ARP. & XGlite,Stereo Choir,XGlite
+629,ARP. & XGlite,Mellow Choir,XGlite
+630,ARP. & XGlite,Choir Aahs 2,XGlite
+631,ARP. & XGlite,Choir Strings,XGlite
+632,ARP. & XGlite,Voice Oohs,XGlite
+633,ARP. & XGlite,Synth Voice 1,XGlite
+634,ARP. & XGlite,Synth Voice 2,XGlite
+635,ARP. & XGlite,Choral,XGlite
+636,ARP. & XGlite,Analog Voice,XGlite
+637,ARP. & XGlite,Orchestra Hit 1,XGlite
+638,ARP. & XGlite,Orchestra Hit 2,XGlite
+639,ARP. & XGlite,Impact,XGlite
+640,ARP. & XGlite,Trumpet 1,XGlite
+641,ARP. & XGlite,Trumpet 2,XGlite
+642,ARP. & XGlite,Bright Trumpet,XGlite
+643,ARP. & XGlite,Warm Trumpet,XGlite
+644,ARP. & XGlite,Trombone 1,XGlite
+645,ARP. & XGlite,Trombone 2,XGlite
+646,ARP. & XGlite,Tuba 1,XGlite
+647,ARP. & XGlite,Tuba 2,XGlite
+648,ARP. & XGlite,Muted Trumpet,XGlite
+649,ARP. & XGlite,French Horn 1,XGlite
+650,ARP. & XGlite,French Horn Solo,XGlite
+651,ARP. & XGlite,French Horn 2,XGlite
+652,ARP. & XGlite,Horn Orchestra,XGlite
+653,ARP. & XGlite,Brass Section 1,XGlite
+654,ARP. & XGlite,Trumpet & Trombone Section,XGlite
+655,ARP. & XGlite,Brass Section 2,XGlite
+656,ARP. & XGlite,High Brass,XGlite
+657,ARP. & XGlite,Mellow Brass,XGlite
+658,ARP. & XGlite,Synth Brass 1,XGlite
+659,ARP. & XGlite,Quack Brass,XGlite
+660,ARP. & XGlite,Resonant Synth Brass,XGlite
+661,ARP. & XGlite,Poly Brass,XGlite
+662,ARP. & XGlite,Synth Brass 3,XGlite
+663,ARP. & XGlite,Jump Brass,XGlite
+664,ARP. & XGlite,Analog Velocity Brass 1,XGlite
+665,ARP. & XGlite,Analog Brass 1,XGlite
+666,ARP. & XGlite,Synth Brass 2,XGlite
+667,ARP. & XGlite,Soft Brass,XGlite
+668,ARP. & XGlite,Synth Brass 4,XGlite
+669,ARP. & XGlite,Choir Brass,XGlite
+670,ARP. & XGlite,Analog Velocity Brass 2,XGlite
+671,ARP. & XGlite,Analog Brass 2,XGlite
+672,ARP. & XGlite,Soprano Sax,XGlite
+673,ARP. & XGlite,Alto Sax,XGlite
+674,ARP. & XGlite,Sax Section,XGlite
+675,ARP. & XGlite,Hyper Alto Sax,XGlite
+676,ARP. & XGlite,Tenor Sax 1,XGlite
+677,ARP. & XGlite,Breathy Tenor Sax,XGlite
+678,ARP. & XGlite,Soft Tenor Sax,XGlite
+679,ARP. & XGlite,Tenor Sax 2,XGlite
+680,ARP. & XGlite,Baritone Sax,XGlite
+681,ARP. & XGlite,Oboe,XGlite
+682,ARP. & XGlite,English Horn,XGlite
+683,ARP. & XGlite,Bassoon,XGlite
+684,ARP. & XGlite,Clarinet,XGlite
+685,ARP. & XGlite,Piccolo,XGlite
+686,ARP. & XGlite,Flute,XGlite
+687,ARP. & XGlite,Recorder,XGlite
+688,ARP. & XGlite,Pan Flute,XGlite
+689,ARP. & XGlite,Blown Bottle,XGlite
+690,ARP. & XGlite,Shakuhachi,XGlite
+691,ARP. & XGlite,Whistle,XGlite
+692,ARP. & XGlite,Ocarina,XGlite
+693,ARP. & XGlite,Square Lead 1,XGlite
+694,ARP. & XGlite,Square Lead 2,XGlite
+695,ARP. & XGlite,LM Square,XGlite
+696,ARP. & XGlite,Hollow,XGlite
+697,ARP. & XGlite,Shroud,XGlite
+698,ARP. & XGlite,Mellow,XGlite
+699,ARP. & XGlite,Solo Sine,XGlite
+700,ARP. & XGlite,Sine Lead,XGlite
+701,ARP. & XGlite,Sawtooth Lead 1,XGlite
+702,ARP. & XGlite,Sawtooth Lead 2,XGlite
+703,ARP. & XGlite,Thick Sawtooth,XGlite
+704,ARP. & XGlite,Dynamic Sawtooth,XGlite
+705,ARP. & XGlite,Digital Sawtooth,XGlite
+706,ARP. & XGlite,Big Lead,XGlite
+707,ARP. & XGlite,Heavy Synth,XGlite
+708,ARP. & XGlite,Waspy Synth,XGlite
+709,ARP. & XGlite,Pulse Sawtooth,XGlite
+710,ARP. & XGlite,Dr. Lead,XGlite
+711,ARP. & XGlite,Velocity Lead,XGlite
+712,ARP. & XGlite,Sequenced Analog,XGlite
+713,ARP. & XGlite,Calliope Lead,XGlite
+714,ARP. & XGlite,Pure Lead,XGlite
+715,ARP. & XGlite,Chiff Lead,XGlite
+716,ARP. & XGlite,Rubby,XGlite
+717,ARP. & XGlite,Charang Lead,XGlite
+718,ARP. & XGlite,Distorted Lead,XGlite
+719,ARP. & XGlite,Wire Lead,XGlite
+720,ARP. & XGlite,Voice Lead,XGlite
+721,ARP. & XGlite,Synth Aahs,XGlite
+722,ARP. & XGlite,Vox Lead,XGlite
+723,ARP. & XGlite,Fifths Lead,XGlite
+724,ARP. & XGlite,Big Five,XGlite
+725,ARP. & XGlite,Bass & Lead,XGlite
+726,ARP. & XGlite,Big & Low,XGlite
+727,ARP. & XGlite,Fat & Perky,XGlite
+728,ARP. & XGlite,Soft Whirl,XGlite
+729,ARP. & XGlite,New Age Pad,XGlite
+730,ARP. & XGlite,Fantasy,XGlite
+731,ARP. & XGlite,Warm Pad,XGlite
+732,ARP. & XGlite,Thick Pad,XGlite
+733,ARP. & XGlite,Soft Pad,XGlite
+734,ARP. & XGlite,Sine Pad,XGlite
+735,ARP. & XGlite,Horn Pad,XGlite
+736,ARP. & XGlite,Rotary Strings,XGlite
+737,ARP. & XGlite,Poly Synth Pad,XGlite
+738,ARP. & XGlite,Poly Pad 80,XGlite
+739,ARP. & XGlite,Click Pad,XGlite
+740,ARP. & XGlite,Analog Pad,XGlite
+741,ARP. & XGlite,Square Pad,XGlite
+742,ARP. & XGlite,Choir Pad,XGlite
+743,ARP. & XGlite,Heaven,XGlite
+744,ARP. & XGlite,Itopia,XGlite
+745,ARP. & XGlite,CC Pad,XGlite
+746,ARP. & XGlite,Bowed Pad,XGlite
+747,ARP. & XGlite,Glacier,XGlite
+748,ARP. & XGlite,Glass Pad,XGlite
+749,ARP. & XGlite,Metallic Pad,XGlite
+750,ARP. & XGlite,Tine Pad,XGlite
+751,ARP. & XGlite,Pan Pad,XGlite
+752,ARP. & XGlite,Halo Pad,XGlite
+753,ARP. & XGlite,Sweep Pad,XGlite
+754,ARP. & XGlite,Shwimmer,XGlite
+755,ARP. & XGlite,Converge,XGlite
+756,ARP. & XGlite,Polar Pad,XGlite
+757,ARP. & XGlite,Celestial,XGlite
+758,ARP. & XGlite,Rain,XGlite
+759,ARP. & XGlite,Clavi Pad,XGlite
+760,ARP. & XGlite,Harmo Rain,XGlite
+761,ARP. & XGlite,African Wind,XGlite
+762,ARP. & XGlite,Carib,XGlite
+763,ARP. & XGlite,Sound Track,XGlite
+764,ARP. & XGlite,Prologue,XGlite
+765,ARP. & XGlite,Ancestral,XGlite
+766,ARP. & XGlite,Crystal,XGlite
+767,ARP. & XGlite,Synth Drum Comp,XGlite
+768,ARP. & XGlite,Popcorn,XGlite
+769,ARP. & XGlite,Tiny Bells,XGlite
+770,ARP. & XGlite,Round Glockenspiel,XGlite
+771,ARP. & XGlite,Glockenspiel Chimes,XGlite
+772,ARP. & XGlite,Clear Bells,XGlite
+773,ARP. & XGlite,Chorus Bells,XGlite
+774,ARP. & XGlite,Synth Mallet,XGlite
+775,ARP. & XGlite,Soft Crystal,XGlite
+776,ARP. & XGlite,Loud Glockenspiel,XGlite
+777,ARP. & XGlite,Christmas Bells,XGlite
+778,ARP. & XGlite,Vibraphone Bells,XGlite
+779,ARP. & XGlite,Digital Bells,XGlite
+780,ARP. & XGlite,Air Bells,XGlite
+781,ARP. & XGlite,Bell Harp,XGlite
+782,ARP. & XGlite,Gamelimba,XGlite
+783,ARP. & XGlite,Atmosphere,XGlite
+784,ARP. & XGlite,Warm Atmosphere,XGlite
+785,ARP. & XGlite,Hollow Release,XGlite
+786,ARP. & XGlite,Nylon Electric Piano,XGlite
+787,ARP. & XGlite,Nylon Harp,XGlite
+788,ARP. & XGlite,Harp Vox,XGlite
+789,ARP. & XGlite,Atmosphere Pad,XGlite
+790,ARP. & XGlite,Planet,XGlite
+791,ARP. & XGlite,Brightness,XGlite
+792,ARP. & XGlite,Fantasy Bells,XGlite
+793,ARP. & XGlite,Smokey,XGlite
+794,ARP. & XGlite,Goblins,XGlite
+795,ARP. & XGlite,Goblins Synth,XGlite
+796,ARP. & XGlite,Creeper,XGlite
+797,ARP. & XGlite,Ring Pad,XGlite
+798,ARP. & XGlite,Ritual,XGlite
+799,ARP. & XGlite,To Heaven,XGlite
+800,ARP. & XGlite,Night,XGlite
+801,ARP. & XGlite,Glisten,XGlite
+802,ARP. & XGlite,Bell Choir,XGlite
+803,ARP. & XGlite,Echoes 1,XGlite
+804,ARP. & XGlite,Echoes 2,XGlite
+805,ARP. & XGlite,Echo Pan,XGlite
+806,ARP. & XGlite,Echo Bells,XGlite
+807,ARP. & XGlite,Big Pan,XGlite
+808,ARP. & XGlite,Synth Piano,XGlite
+809,ARP. & XGlite,Creation,XGlite
+810,ARP. & XGlite,Stardust,XGlite
+811,ARP. & XGlite,Resonant & Panning,XGlite
+812,ARP. & XGlite,Sci-Fi,XGlite
+813,ARP. & XGlite,Starz,XGlite
+814,ARP. & XGlite,Banjo,XGlite
+815,ARP. & XGlite,Muted Banjo,XGlite
+816,ARP. & XGlite,Shanai,XGlite
+817,ARP. & XGlite,Tamboura,XGlite
+818,ARP. & XGlite,Santur,XGlite
+819,ARP. & XGlite,Tinkle Bell,XGlite
+820,ARP. & XGlite,Bonang,XGlite
+821,ARP. & XGlite,Altair,XGlite
+822,ARP. & XGlite,Gamelan Gongs,XGlite
+823,ARP. & XGlite,Stereo Gamelan Gongs,XGlite
+824,ARP. & XGlite,Rama Cymbal,XGlite
+825,ARP. & XGlite,Asian Bells,XGlite
+826,ARP. & XGlite,Agogo,XGlite
+827,ARP. & XGlite,Steel Drums,XGlite
+828,ARP. & XGlite,Glass Percussion,XGlite
+829,ARP. & XGlite,Thai Bells,XGlite
+830,ARP. & XGlite,Woodblock,XGlite
+831,ARP. & XGlite,Castanets,XGlite
+832,ARP. & XGlite,Taiko Drum,XGlite
+833,ARP. & XGlite,Gran Cassa,XGlite
+834,ARP. & XGlite,Melodic Tom 1,XGlite
+835,ARP. & XGlite,Melodic Tom 2,XGlite
+836,ARP. & XGlite,Real Tom,XGlite
+837,ARP. & XGlite,Rock Tom,XGlite
+838,ARP. & XGlite,Synth Drum,XGlite
+839,ARP. & XGlite,Analog Tom,XGlite
+840,ARP. & XGlite,Electronic Percussion,XGlite
+841,ARP. & XGlite,Reverse Cymbal,XGlite
+842,ARP. & XGlite,Fret Noise,XGlite
+843,ARP. & XGlite,Breath Noise,XGlite
+844,ARP. & XGlite,Seashore,XGlite
+845,ARP. & XGlite,Bird Tweet 1,XGlite
+846,ARP. & XGlite,Telephone Ring 1,XGlite
+847,ARP. & XGlite,Helicopter,XGlite
+848,ARP. & XGlite,Applause,XGlite
+849,ARP. & XGlite,Gunshot,XGlite
+850,ARP. & XGlite,Cutting Noise 1,XGlite
+851,ARP. & XGlite,Cutting Noise 2,XGlite
+852,ARP. & XGlite,String Slap,XGlite
+853,ARP. & XGlite,Flute Key Click,XGlite
+854,ARP. & XGlite,Shower,XGlite
+855,ARP. & XGlite,Thunder,XGlite
+856,ARP. & XGlite,Wind,XGlite
+857,ARP. & XGlite,Stream,XGlite
+858,ARP. & XGlite,Bubble,XGlite
+859,ARP. & XGlite,Feed,XGlite
+860,ARP. & XGlite,Dog,XGlite
+861,ARP. & XGlite,Horse,XGlite
+862,ARP. & XGlite,Bird Tweet 2,XGlite
+863,ARP. & XGlite,Maou,XGlite
+864,ARP. & XGlite,Phone Call,XGlite
+865,ARP. & XGlite,Door Squeak,XGlite
+866,ARP. & XGlite,Door Slam,XGlite
+867,ARP. & XGlite,Scratch Cut,XGlite
+868,ARP. & XGlite,Scratch Split,XGlite
+869,ARP. & XGlite,Wind Chime,XGlite
+870,ARP. & XGlite,Telephone Ring 2,XGlite
+871,ARP. & XGlite,Car Engine Ignition,XGlite
+872,ARP. & XGlite,Car Tires Squeal,XGlite
+873,ARP. & XGlite,Car Passing,XGlite
+874,ARP. & XGlite,Car Crash,XGlite
+875,ARP. & XGlite,Siren,XGlite
+876,ARP. & XGlite,Train,XGlite
+877,ARP. & XGlite,Jet Plane,XGlite
+878,ARP. & XGlite,Starship,XGlite
+879,ARP. & XGlite,Burst,XGlite
+880,ARP. & XGlite,Roller Coaster,XGlite
+881,ARP. & XGlite,Submarine,XGlite
+882,ARP. & XGlite,Laugh,XGlite
+883,ARP. & XGlite,Scream,XGlite
+884,ARP. & XGlite,Punch,XGlite
+885,ARP. & XGlite,Heartbeat,XGlite
+886,ARP. & XGlite,Footsteps,XGlite
+887,ARP. & XGlite,Machine Gun,XGlite
+888,ARP. & XGlite,Laser Gun,XGlite
+889,ARP. & XGlite,Explosion,XGlite
+890,ARP. & XGlite,Firework,XGlite

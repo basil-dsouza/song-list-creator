@@ -1,0 +1,891 @@
+slotNumber,bankCategory,bankPage,name,voiceType,tags,notes
+1,Piano,,Live! Concert Grand Piano,Live!,"piano, acoustic, grand, ballad, solo","Flagship stereo-sampled concert grand for solo piano, ballads, and worship"
+2,Piano,,Rock Piano,Regular,"piano, bright, rock, pop, punchy","Bright, punchy acoustic piano that cuts through rock and pop mixes"
+3,Piano,,Warm Piano,Regular,"piano, warm, mellow, ballad, intimate","Mellow, rounded grand piano tone suited for intimate ballads and jazz"
+4,Piano,,Ambient Piano,Regular,"piano, ambient, spacious, worship, cinematic",Spacious reverberant piano ideal for modern worship and atmospheric intros
+5,Piano,,Stereo Grand Piano,Regular,"piano, acoustic, stereo, versatile, classic","Balanced stereo grand piano for general pop, classical, and accompaniment"
+6,Piano,,Octave Piano,Dual,"piano, octave, layered, bright, pop",Pre-layered octave grand piano (auto-enables Dual) for bold pop leads and hooks
+7,Piano,,Bright Piano,Regular,"piano, bright, crisp, upbeat, pop","Crisp, bright acoustic piano for upbeat pop, Latin, and rock comping"
+8,Piano,,S.Art Lite Harpsichord,S.Art Lite,"harpsichord, baroque, classical, plucked, articulation",Baroque harpsichord with S.Art Lite key-off release nuance via [ARTICULATION]
+9,Piano,,Harpsichord,Regular,"harpsichord, baroque, classical, bright, plucked",Classic plucked harpsichord for baroque repertoire and retro pop
+10,Piano,,Octave Harpsichord,Dual,"harpsichord, octave, baroque, coupled, bright",Coupled octave harpsichord layer (auto-enables Dual) for full baroque texture
+11,Piano,,Honky Tonk Piano,Regular,"piano, honky-tonk, ragtime, detuned, vintage","Detuned saloon upright piano for ragtime, boogie-woogie, and country"
+12,Piano,,MIDI Grand Piano,Regular,"piano, bright, layered, midi, pop",Classic bright 80s/90s MIDI-style grand piano for pop and dance tracks
+13,Piano,,CP80,Regular,"piano, cp80, electric-grand, 80s, rock",Yamaha CP80 electro-acoustic grand tone for 80s pop-rock and fusion
+14,Piano,,Piano & Strings,Dual,"piano, strings, layered, ballad, worship",Grand piano layered with warm strings (auto-enables Dual) for ballads and hymns
+15,Piano,,Piano Pad 1,Dual,"piano, pad, layered, worship, warm",Acoustic piano layered with a soft synth pad (Dual) for contemporary worship
+16,Piano,,Piano Pad 2,Dual,"piano, pad, layered, ambient, ballad",Grand piano paired with an airy pad layer (Dual) for spacious ballads
+17,Piano,,Piano Pad 3,Dual,"piano, pad, layered, lush, cinematic",Expressive piano and lush pad combination (Dual) for emotional chord progressions
+18,Piano,,Piano Pad 4,Dual,"piano, pad, layered, bright, modern",Modern piano and shimmering synth pad layer (Dual) for pop and praise
+19,Piano,,Piano Pad 5,Dual,"piano, pad, layered, deep, worship",Warm piano with deep atmospheric pad (Dual) for reflective worship intros
+20,Piano,,Ballad Comp & Piano,Regular,"piano, comp, ballad, layered, pop",Blended piano and synth comping texture for 80s/90s pop ballads
+21,Piano,,Trancy Piano Pad,Regular,"piano, pad, trance, dance, electronic",Bright dance piano fused with a trance synth pad for EDM progressions
+22,Piano,,Soft Piano Pad,Regular,"piano, pad, soft, warm, worship",Gentle acoustic piano cushioned by a warm pad for quiet backing
+23,Piano,,VP Soft Piano Pad,Dual,"piano, pad, vocal-pad, airy, worship",Piano layered with a soft vocal-choir pad (Dual) for worship and ballads
+24,Piano,,Chorus Smooth Electric Piano,Regular,"epiano, chorus, smooth, ballad, r&b",Silky electric piano with lush stereo chorus for R&B and 90s ballads
+25,Piano,,Phaser Smooth Electric Piano,Regular,"epiano, phaser, vintage, soul, 70s","Swirling phaser electric piano suited for 70s soul, funk, and neo-soul"
+26,Piano,,Tremolo Smooth Electric Piano,Regular,"epiano, tremolo, vintage, warm, jazz",Smooth electric piano with stereo tremolo pulse for soul and jazz ballads
+27,Piano,,Pan Smooth Electric Piano,Regular,"epiano, auto-pan, stereo, smooth, lounge",Smooth electric piano with wide stereo panning motion
+28,Piano,,Cool! Suitcase Electric Piano,Cool!,"epiano, suitcase, tine, vintage, jazz",Expressive velocity-switched vintage suitcase tine electric piano
+29,Piano,,Jazz Chorus Electric Piano,Regular,"epiano, chorus, jazz, fusion, warm",Warm chorus-drenched electric piano tailored for jazz and fusion
+30,Piano,,Phaser Electric Piano,Regular,"epiano, phaser, funk, 70s, groovy",Classic phase-shifted tine electric piano for 70s funk and disco
+31,Piano,,Cool! Tremolo Electric Piano,Cool!,"epiano, tremolo, suitcase, soul, vintage",Dynamic vintage tine electric piano with classic stereo tremolo
+32,Piano,,Cool! Electric Piano,Cool!,"epiano, tine, expressive, soul, pop",Dynamic velocity-sensitive electric piano transitioning from warm to bark
+33,Piano,,Stage Electric Piano,Regular,"epiano, stage, 70s, rock, soul",Punchy stage electric piano with clear midrange bite
+34,Piano,,Vintage Electric Piano,Regular,"epiano, reed, vintage, 60s, funky",70s reed-style vintage electric piano with crisp bark for classic rock and soul
+35,Piano,,Cool! Galaxy Electric Piano,Cool!,"epiano, 80s, chorus, ballad, pop",Rich 80s LA-studio layered tine/FM electric piano for power ballads
+36,Piano,,Hyper Tines,Regular,"epiano, fm, tines, bright, 80s",Bright bell-like FM tine electric piano for 80s pop and gospel
+37,Piano,,Tiny Electric Piano,Dual,"epiano, bell, delicate, layered, ballad","Delicate, crystalline layered electric piano (Dual) for gentle intros"
+38,Piano,,Funky Electric Piano,Regular,"epiano, funky, percussive, clav-like, groove","Snappy, percussive electric piano for funk and R&B comping"
+39,Piano,,DX Modern Electric Piano,Regular,"epiano, dx7, fm, 80s, ballad",Iconic 1980s Yamaha DX7 FM electric piano for classic pop ballads
+40,Piano,,Venus Electric Piano,Regular,"epiano, shimmer, chorus, dreamy, ballad",Dreamy chorus-modulated electric piano for lush slow songs
+41,Piano,,Hyper MIDI Grand,Dual,"piano, epiano, layered, 80s, bright",Bright layered MIDI grand and FM electric piano stack (Dual) for 80s hits
+42,Piano,,Small Electric Piano Pad,Dual,"epiano, pad, compact, warm, ballad",Intimate electric piano and soft pad layer (Dual) for gentle chords
+43,Piano,,Electric Piano & Celesta,Dual,"epiano, celesta, bell, sparkling, ballad",Electric piano layered with sparkling celesta (Dual) for dreamy melodies
+44,Piano,,Electric Piano Pad 1,Dual,"epiano, pad, layered, worship, warm",Warm electric piano and synth pad layer (Dual) for worship and R&B
+45,Piano,,Electric Piano Pad 2,Dual,"epiano, pad, layered, smooth, ballad",Smooth electric piano with sustained pad backing (Dual) for slow ballads
+46,Piano,,Electric Piano Pad 3,Dual,"epiano, pad, layered, airy, ambient",Electric piano paired with an airy atmospheric pad (Dual)
+47,Piano,,Electric Piano Pad 4,Dual,"epiano, pad, layered, lush, soul",Rich chorus electric piano and warm pad combination (Dual)
+48,Piano,,Electric Piano Pad 5,Dual,"epiano, pad, layered, shimmer, modern",Modern FM/tine electric piano with shimmering pad layer (Dual)
+49,Piano,,Clavi,Regular,"clavinet, funk, percussive, 70s, staccato","Crisp, funky clavinet for rhythmic 70s funk, soul, and reggae"
+50,Piano,,Wah Clavi,Regular,"clavinet, wah, funk, 70s, groovy",Auto-wah clavinet for expressive funk riffs and clav comping
+51,Organ,,Progressive,Regular,"organ, prog-rock, overdrive, rotary, lead",Gritty progressive-rock tonewheel organ for solos and classic rock
+52,Organ,,Jazz Lead,Regular,"organ, jazz, drawbar, lead, percussive",Punchy jazz drawbar lead organ with harmonic percussion
+53,Organ,,Gospel Shout,Regular,"organ, gospel, rotary, shout, worship",Full-drawbar fast-rotary gospel organ built for upbeat praise and shout music
+54,Organ,,Hard Rock,Regular,"organ, hard-rock, distorted, 70s, heavy",Overdriven 70s hard-rock Hammond-style organ that roars with guitar riffs
+55,Organ,,Clean Amp,Regular,"organ, clean, drawbar, soul, pop","Clean amp tonewheel organ for classic pop, reggae bubble, and soul"
+56,Organ,,Jazz Swish,Regular,"organ, jazz, rotary, warm, groove",Swirling rotary jazz organ with breathy key-click character
+57,Organ,,Jazz Light,Regular,"organ, jazz, mellow, lounge, chordal","Light, airy drawbar setting suited for jazz comping and bossa nova"
+58,Organ,,Gospel Worship,Regular,"organ, gospel, warm, worship, ballad","Warm, reverent gospel tonewheel organ for worship ballads and altar calls"
+59,Organ,,8Feet,Regular,"organ, 8-foot, flute-stop, pure, reggae",Pure single-drawbar 8' organ tone ideal for reggae bubble and subtle pads
+60,Organ,,White Bar,Regular,"organ, drawbar, bright, classic, soul",Classic white-drawbar registration with clear fundamental and octave harmonics
+61,Organ,,S.Art Lite Organ,S.Art Lite,"organ, tonewheel, rotary, articulation, soul",Expressive tonewheel organ using [ARTICULATION] to toggle rotary speed
+62,Organ,,Cool! Organ,Cool!,"organ, rotary, vintage, soul, rock",Rich vintage tonewheel organ with authentic rotary speaker character
+63,Organ,,Cool! Rotor Organ,Cool!,"organ, rotary, spinning, gospel, rock",Dynamic rotor-cabinet organ with lush Doppler chorus motion
+64,Organ,,Jazz Organ 1,Regular,"organ, jazz, percussive, swing, trio",Classic B3-style jazz trio organ with 3rd-harmonic percussion
+65,Organ,,Jazz Organ 1 + Rotary Fast,Regular,"organ, jazz, fast-rotary, energetic, solo",Jazz drawbar organ with fast-spinning rotary horn for energetic solos
+66,Organ,,Jazz Organ 2,Regular,"organ, jazz, mellow, blues, comping",Alternative jazz drawbar registration with fuller midrange warmth
+67,Organ,,Jazz Organ 2 + Rotary Fast,Regular,"organ, jazz, fast-rotary, blues, soul",Full-bodied jazz organ with fast rotary tremolo for blues and soul swells
+68,Organ,,Rock Organ,Regular,"organ, rock, full-drawbar, driving, classic",Classic rock organ with bright upper drawbars and mild drive
+69,Organ,,Octave Shift Organ,Regular,"organ, rock, octave, thick, 70s",Thick octave-coupled rock organ for heavy 70s riffs
+70,Organ,,Purple Organ,Regular,"organ, hard-rock, overdriven, 70s, classic",Deep Purple-inspired overdriven British hard-rock tonewheel organ
+71,Organ,,Itende Organ,Regular,"organ, african-gospel, itende, praise, bright",Signature Southern African Itende praise-and-worship organ voice
+72,Organ,,Click Organ,Regular,"organ, click, percussive, funk, reggae",Punchy key-click tonewheel organ for funk stabs and ska/reggae
+73,Organ,,Bright Organ,Regular,"organ, bright, pop, 60s, combo",Bright combo/drawbar organ that cuts cleanly through upbeat arrangements
+74,Organ,,Theater Organ,Regular,"organ, theater, tremulant, vintage, showtune",Nostalgic mighty theater pipe organ with rich tibias and tremulant
+75,Organ,,16' + 2' Organ,Regular,"organ, pipe, baroque, 16+2, classical",Baroque 16' + 2' pipe organ registration with crisp upper octave
+76,Organ,,16' + 4' Organ,Regular,"organ, pipe, church, 16+4, hymn",Traditional 16' + 4' church pipe organ for hymns and chorales
+77,Organ,,Full Organ,Dual,"organ, pipe, full, majestic, classical",Majestic full-rank church pipe organ layer (Dual) for grand liturgical pieces
+78,Organ,,S.Art Lite Pipe Organ,S.Art Lite,"organ, pipe, cathedral, classical, articulation",Classical pipe organ with S.Art Lite articulation detail
+79,Organ,,Cathedral,Regular,"organ, pipe, cathedral, reverberant, liturgical",Grand cathedral pipe organ with spacious sanctuary resonance
+80,Organ,,Small Organ,Regular,"organ, pipe, chamber, gentle, baroque",Intimate positiv/chamber pipe organ for baroque continuo
+81,Organ,,Pipe Organ,Regular,"organ, pipe, church, traditional, hymn",Classic church principal pipe organ for hymns and weddings
+82,Organ,,Reed Organ,Regular,"organ, reed, pump-organ, folk, hymn",Warm parlor pump/reed organ suited for traditional hymns and folk
+83,Organ,,Musette Accordion,Regular,"accordion, french, musette, waltz, folk",Shimmering wet-tuned Parisian musette accordion for waltzes and café tunes
+84,Organ,,Tutti Accordion,Regular,"accordion, full, european, folk, polka","Full master-register accordion for polkas, tangos, and European folk"
+85,Organ,,Bandoneon,Regular,"bandoneon, tango, argentine, expressive, reeds",Plaintive Argentine bandoneon for tango melodies and dramatic solos
+86,Organ,,Sweet! Harmonica,Sweet!,"harmonica, expressive, vibrato, folk, pop",Expressive chromatic harmonica with natural Sweet! vibrato for lyrical leads
+87,Organ,,Modern Harp,Regular,"harmonica, blues-harp, modern, country, solo","Bright diatonic harmonica for country, pop, and folk hooks"
+88,Organ,,Blues Harmonica,Regular,"harmonica, blues, gritty, bent, roots",Earthy blues harp tone suited for Chicago blues and folk-rock
+89,Organ,,Harmonica,Regular,"harmonica, clean, folk, melodic, classic",Standard harmonica voice for folk melodies and campfire songs
+90,Guitar & Bass,,S.Art Lite Nylon Guitar Harmonics,S.Art Lite,"guitar, nylon, acoustic, harmonics, articulation",Nylon classical guitar triggering natural bell harmonics via [ARTICULATION]
+91,Guitar & Bass,,S.Art Lite Steel Guitar Harmonics,S.Art Lite,"guitar, steel, acoustic, harmonics, articulation",Steel-string acoustic guitar with on-demand harmonics via [ARTICULATION]
+92,Guitar & Bass,,S.Art Lite Nylon Guitar Slide,S.Art Lite,"guitar, nylon, acoustic, slide, articulation",Expressive nylon guitar with S.Art Lite fret slide articulation
+93,Guitar & Bass,,S.Art Lite Steel Guitar Slide,S.Art Lite,"guitar, steel, acoustic, slide, articulation",Steel-string acoustic guitar with S.Art Lite pitch-slide nuance
+94,Guitar & Bass,,S.Art Lite Distortion Guitar,S.Art Lite,"guitar, electric, distortion, rock, articulation",Searing rock distortion guitar with S.Art Lite pinch/slide articulation
+95,Guitar & Bass,,Dynamic Nylon Guitar,Regular,"guitar, nylon, dynamic, classical, latin",Velocity-layered nylon guitar with realistic soft-to-accented attack
+96,Guitar & Bass,,Dynamic Overdriven,Regular,"guitar, electric, overdrive, blues, dynamic",Touch-responsive overdriven electric guitar for expressive blues and rock
+97,Guitar & Bass,,Dynamic Distortion Guitar,Regular,"guitar, electric, distortion, lead, dynamic",Dynamic high-gain distortion guitar tailored for rock solos
+98,Guitar & Bass,,Nylon Guitar,Regular,"guitar, nylon, warm, bossa, ballad",Warm fingerpicked nylon-string guitar for bossa nova and ballads
+99,Guitar & Bass,,Classical Guitar,Regular,"guitar, nylon, classical, spanish, solo",Traditional classical nylon guitar for Spanish repertoire and gentle arpeggios
+100,Guitar & Bass,,Steel Guitar,Regular,"guitar, steel, acoustic, bright, country","Crisp steel-string acoustic guitar for country, folk, and pop strumming"
+101,Guitar & Bass,,Folk Guitar,Regular,"guitar, folk, acoustic, warm, strummed",Balanced dreadnought folk guitar for singer-songwriter accompaniment
+102,Guitar & Bass,,Jazz Guitar,Regular,"guitar, electric, jazz, hollowbody, warm",Warm hollowbody archtop electric guitar for jazz chords and bebop lines
+103,Guitar & Bass,,Octave Jazz Guitar,Dual,"guitar, jazz, octave, wes-style, smooth",Wes Montgomery-style octave jazz guitar layer (Dual) for smooth jazz leads
+104,Guitar & Bass,,60s Clean Guitar,Regular,"guitar, electric, clean, 60s, vintage","Twangy 1960s clean single-coil electric guitar for surf, beat, and country"
+105,Guitar & Bass,,Chorus 60s Clean Guitar,Regular,"guitar, electric, clean, chorus, 80s",Shimmering chorus-treated 60s clean guitar for 80s ballads and African pop
+106,Guitar & Bass,,Wah 60s Clean Guitar,Regular,"guitar, electric, wah, 60s, funky",Vintage clean electric guitar routed through a resonant wah effect
+107,Guitar & Bass,,Tremolo 60s Clean Guitar,Regular,"guitar, electric, tremolo, 60s, surf","Pulsing vintage tremolo clean guitar for 60s ballads, surf, and Americana"
+108,Guitar & Bass,,12Strings Guitar,Regular,"guitar, 12-string, acoustic, jangle, folk-rock",Shimmering 12-string guitar for folk-rock jangle and lush strumming
+109,Guitar & Bass,,Bright Clean Guitar,Regular,"guitar, electric, clean, bright, funk","Sparkling single-coil clean guitar ideal for funk rhythm, soukous, and pop"
+110,Guitar & Bass,,Overdrive Bright Guitar,Regular,"guitar, electric, overdrive, crunch, rock",Crisp edge-of-breakup bright overdrive guitar for indie and pop-rock
+111,Guitar & Bass,,Amp Simulate Bright Guitar,Regular,"guitar, electric, amp-sim, clean, punchy",Amp-modeled bright electric guitar with realistic cabinet warmth
+112,Guitar & Bass,,Tremolo Bright Guitar,Regular,"guitar, electric, tremolo, bright, indie",Bright clean electric guitar with rhythmic stereo tremolo
+113,Guitar & Bass,,Phaser Bright Guitar,Regular,"guitar, electric, phaser, funk, swirling","Phase-modulated bright clean guitar for funk, disco, and country"
+114,Guitar & Bass,,Clean Guitar,Regular,"guitar, electric, clean, versatile, pop",All-purpose clean solidbody electric guitar for pop and rhythm parts
+115,Guitar & Bass,,Wah Guitar,Regular,"guitar, electric, wah, funk, 70s",Touch-wah electric guitar for 70s funk chicken-scratch and disco
+116,Guitar & Bass,,Octave Guitar,Regular,"guitar, electric, octave, jazz, lead",Single-voice octave electric guitar for smooth jazz and fusion melodies
+117,Guitar & Bass,,Muted Guitar,Regular,"guitar, electric, palm-muted, pop, rhythmic",Palm-muted clean/crunch electric guitar for tight 8th/16th-note pop-rock grooves
+118,Guitar & Bass,,Overdriven Guitar,Regular,"guitar, electric, overdrive, blues, classic-rock",Warm tube-style overdriven guitar for blues leads and classic rock
+119,Guitar & Bass,,Power Distortion Guitar,Regular,"guitar, electric, distortion, heavy, power-chord",Thick high-gain distortion guitar built for heavy rock riffs and power chords
+120,Guitar & Bass,,Distortion Guitar,Regular,"guitar, electric, distortion, rock, lead",Classic singing rock distortion guitar for solos and riffs
+121,Guitar & Bass,,Wah Distortion Guitar,Regular,"guitar, electric, distortion, wah, solo",Screaming wah-distortion lead guitar for expressive rock solos
+122,Guitar & Bass,,S.Art Lite Slap Bass,S.Art Lite,"bass, electric, slap, funk, articulation",Punchy slap electric bass with S.Art Lite pop/slide articulation
+123,Guitar & Bass,,Dynamic Electric Bass,Regular,"bass, electric, fingered, dynamic, groovy",Velocity-layered fingerstyle electric bass with expressive pop on hard hits
+124,Guitar & Bass,,Finger Bass,Regular,"bass, electric, fingered, warm, versatile","Round, punchy fingered electric bass for pop, rock, soul, and Latin"
+125,Guitar & Bass,,Acoustic Bass,Regular,"bass, acoustic, upright, jazz, walking","Woody upright acoustic double bass for jazz swing, country, and acoustic sets"
+126,Guitar & Bass,,Pick Bass,Regular,"bass, electric, picked, rock, punchy",Crisp plectrum-picked electric bass with bright attack for rock and punk
+127,Guitar & Bass,,Fretless Bass,Regular,"bass, electric, fretless, smooth, fusion","Singing, expressive fretless electric bass for jazz fusion and 80s ballads"
+128,Guitar & Bass,,Slap Bass,Regular,"bass, electric, slap, funk, disco","Snappy thumb-slap bass for funk, disco, and city-pop grooves"
+129,Guitar & Bass,,Multi Saw Bass,Regular,"bass, synth, saw, edm, modern","Wide detuned multi-saw synth bass for EDM, dance-pop, and trance"
+130,Guitar & Bass,,Phaser Multi Saw Bass,Regular,"bass, synth, phaser, saw, electro",Phase-swept multi-saw synth bass for electro-house and nu-disco
+131,Guitar & Bass,,Deep Sub,Regular,"bass, synth, sub, 808, hip-hop","Deep chest-rattling sub-bass for trap, hip-hop, R&B, and dancehall"
+132,Guitar & Bass,,DX100 Bass,Regular,"bass, synth, fm, 80s, funky","Punchy Yamaha DX100 solid FM bass classic in 80s pop, house, and garage"
+133,Guitar & Bass,,Ramp Bass,Regular,"bass, synth, analog, electro, punchy",Snappy ramp-wave analog synth bass for synth-pop and electro
+134,Guitar & Bass,,Dark Core Bass,Regular,"bass, synth, dark, club, techno","Dark, weighty electronic bass for techno, deep house, and dark pop"
+135,Guitar & Bass,,Fat Lo Bass,Regular,"bass, synth, fat, analog, hip-hop","Thick low-end analog synth bass for R&B, funk, and hip-hop"
+136,Guitar & Bass,,Bleep Bass,Regular,"bass, synth, resonant, electro, acid","Short, punchy resonant bleep synth bass for minimal techno and electro"
+137,Guitar & Bass,,Funk Bass,Regular,"bass, synth, funk, boogie, 80s",Squashy envelope-filtered analog funk synth bass for 80s boogie
+138,Guitar & Bass,,Synth Bass,Regular,"bass, synth, classic, pop, dance",Classic punchy analog synth bass for synthwave and 80s pop
+139,Guitar & Bass,,Hi-Q Bass,Regular,"bass, synth, resonant, acid, dance",High-resonance filter-swept synth bass for acid house and dance
+140,Guitar & Bass,,Dance Bass,Regular,"bass, synth, dance, club, tight","Tight, driving club synth bass for house and Eurodance"
+141,Guitar & Bass,,Click Organ Bass,Regular,"bass, organ, deep, house, 90s",Classic 90s house percussive organ bass (M1/drawbar style)
+142,Strings,,S.Art Lite Strings,S.Art Lite,"strings, ensemble, orchestral, legato, articulation",Lush string section with S.Art Lite expressive articulation via [ARTICULATION]
+143,Strings,,Live! Strings,Live!,"strings, ensemble, stereo, lush, cinematic","Rich stereo-sampled Live! string ensemble for ballads, worship, and film scores"
+144,Strings,,Studio Strings,Regular,"strings, studio, intimate, pop, warm","Tight, close-miked studio string section ideal for pop, disco, and R&B"
+145,Strings,,Strings,Regular,"strings, ensemble, versatile, pad, ballad",Balanced orchestral string ensemble for layering and sustained pads
+146,Strings,,Chamber Strings,Regular,"strings, chamber, classical, intimate, baroque","Smaller, detailed chamber string ensemble for classical and acoustic songs"
+147,Strings,,Marcato Strings,Regular,"strings, marcato, attack, dramatic, orchestral",Bow-accented marcato strings for dramatic rhythmic passages and tango
+148,Strings,,Slow Strings,Regular,"strings, slow-attack, pad, lush, worship",Slow-swelling string pad that blooms gently behind piano or vocals
+149,Strings,,Octave Strings,Dual,"strings, octave, sweeping, cinematic, layered",Rich octave-doubled string section (Dual) for sweeping melodic lines
+150,Strings,,Orchestra Section,Dual,"orchestra, strings, symphonic, layered, cinematic",Full orchestral string and woodwind/brass blend (Dual) for symphonic backing
+151,Strings,,Strings & Brass,Dual,"strings, brass, orchestral, majestic, layered",Lush strings layered with warm orchestral brass (Dual) for fanfares and hymns
+152,Strings,,Orchestra Tutti,Dual,"orchestra, tutti, epic, cinematic, layered",Powerful full-orchestra tutti stack (Dual) for epic film-score moments
+153,Strings,,Tremolo Strings,Regular,"strings, tremolo, suspense, dramatic, cinematic",Rapidly bowed tremolo strings for suspenseful and dramatic builds
+154,Strings,,Synth Strings,Regular,"strings, synth-strings, 80s, vintage, pad","Warm analog string-machine pad for 70s/80s pop, disco, and worship"
+155,Strings,,Pizzicato Strings,Regular,"strings, pizzicato, plucked, playful, light",Plucked pizzicato string ensemble for playful melodies and hip-hop/pop hooks
+156,Strings,,Orchestra Pizzicato Strings,Regular,"strings, pizzicato, orchestral, resonant, classical",Full concert-hall orchestral pizzicato strings
+157,Strings,,Octave Pizzicato Strings,Dual,"strings, pizzicato, octave, plucked, layered",Octave-doubled pizzicato strings (Dual) for prominent plucked themes
+158,Strings,,Sweet! Violin,Sweet!,"violin, solo, expressive, vibrato, classical",Expressive solo violin with natural Sweet! vibrato for lyrical melodies
+159,Strings,,Violin,Regular,"violin, solo, classical, folk, melodic","Clear solo violin tone for classical, folk, and ballad leads"
+160,Strings,,Cello,Regular,"cello, solo, warm, expressive, ballad","Deep, resonant solo cello for emotional counter-melodies and ballads"
+161,Strings,,Strings Session,Dual,"strings, disco, octave, pop, layered",Tight multi-layered pop/disco studio strings session (Dual)
+162,Strings,,Contrabass,Regular,"contrabass, bowed, orchestral, low, dramatic",Bowed orchestral double bass section for deep symphonic foundation
+163,Strings,,Harp,Regular,"harp, orchestral, plucked, ethereal, classical","Concert pedal harp for delicate arpeggios, glissandi, and ballads"
+164,Strings,,Octave Harp,Dual,"harp, octave, shimmering, ethereal, layered","Octave-layered concert harp (Dual) for rich, shimmering arpeggios"
+165,Strings,,Orchestra Hit,Regular,"orchestra-hit, stab, 80s, dance, dramatic","Classic sampled orchestral stab for 80s pop, hip-hop, and dance accents"
+166,Strings,,Orchestra Hit & Timpani,Dual,"orchestra-hit, timpani, epic, dramatic, layered",Dramatic orchestra hit reinforced with timpani boom (Dual)
+167,Strings,,S.Art Lite Shoo Bee Do Bah,S.Art Lite,"vocal, jazz-scat, choir, swing, articulation",Jazz vocal scat voice ('Shoo Bee Do Bah') with S.Art Lite articulation
+168,Strings,,S.Art Lite Da Ba Scat,S.Art Lite,"vocal, jazz-scat, bop, swing, articulation",Expressive 'Da Ba' jazz scat vocal with S.Art Lite syllable switching
+169,Strings,,S.Art Lite Gospel Hmm & Wow,S.Art Lite,"choir, gospel, vocal, worship, articulation",Soulful gospel choir switching between 'Hmm' and 'Wow' swells via [ARTICULATION]
+170,Strings,,S.Art Lite Gospel Hmm & Aah,S.Art Lite,"choir, gospel, vocal, worship, articulation",Expressive gospel choir transitioning from hummed 'Hmm' to open 'Aah'
+171,Strings,,Choir,Regular,"choir, vocal, classical, choral, pad","Blended choral 'Aah' ensemble for hymns, classical, and cinematic pads"
+172,Strings,,Gospel Hmm,Regular,"choir, gospel, hum, warm, worship",Warm hummed gospel choir pad for gentle worship backing
+173,Strings,,Gospel Wow,Regular,"choir, gospel, swell, uplifting, worship",Dynamic swelling gospel vocal ensemble for praise choruses
+174,Strings,,Gospel Aah,Regular,"choir, gospel, open-aah, powerful, worship",Full open-vowel gospel choir for uplifting church arrangements
+175,Strings,,Vocal Ensemble,Regular,"choir, vocal, smooth, jazz, pad",Smooth close-harmony vocal ensemble for ballads and jazz standards
+176,Strings,,Air Choir,Regular,"choir, airy, ambient, ethereal, pad","Breathy, ethereal vocal choir pad for ambient, new-age, and worship"
+177,Strings,,Octave Choir,S.Art Lite,"choir, octave, majestic, layered, cinematic",Full octave-layered choir pad (printed *** with no MIDI select in Data List)
+178,Strings,,Vox Humana,Regular,"choir, synth-voice, vintage, 80s, pad",Classic synthetic Vox Humana choir pad
+179,Brass,,S.Art Lite Brass Section,S.Art Lite,"brass, section, horns, punchy, articulation",Tight horn section with S.Art Lite fall/doit articulation via [ARTICULATION]
+180,Brass,,S.Art Lite Brass & Shake,S.Art Lite,"brass, section, shake, big-band, articulation",Punchy brass section adding exciting lip-shake trills via [ARTICULATION]
+181,Brass,,Live! Brass,Live!,"brass, section, stereo, funk, pop","Vibrant stereo-sampled Live! brass section for funk, soul, salsa, and pop"
+182,Brass,,Brass Section,Regular,"brass, section, versatile, pop, horns",Balanced multi-horn brass section for general pop and rock horn lines
+183,Brass,,Big Band Brass,Regular,"brass, big-band, swing, jazz, punchy",Full big-band trumpet and trombone section for swing shouts
+184,Brass,,Octave Brass,Regular,"brass, octave, bold, salsa, funk",Bold octave-stacked brass section for commanding salsa and funk stabs
+185,Brass,,Ballroom Brass,Dual,"brass, ballroom, warm, big-band, layered",Smooth layered ballroom brass ensemble (Dual) for foxtrots and tangos
+186,Brass,,Jazz Brass Section,Dual,"brass, jazz, swing, horns, layered",Rich layered jazz brass section (Dual) for big-band arrangements
+187,Brass,,Jazz Section,Dual,"brass, sax, jazz-horns, funk, layered","Blended brass and saxophone horn section (Dual) for R&B, soul, and swing"
+188,Brass,,Brass Tutti,Dual,"brass, tutti, powerful, fanfare, layered",Full-ensemble brass tutti layer (Dual) for triumphant fanfares
+189,Brass,,Orchestra Brass,Dual,"brass, orchestral, symphonic, majestic, layered",Noble symphonic horns and low brass stack (Dual) for film scores
+190,Brass,,Brass Shake,Regular,"brass, shake, big-band, salsa, energetic",Bright brass section ending phrases with energetic trumpet shakes
+191,Brass,,Brass Hit,Regular,"brass, hit, stab, funk, disco","Short, punchy horn-section stab for funk, disco, and hip-hop accents"
+192,Brass,,80s Brass,Regular,"brass, synth-brass, 80s, pop, retro",Iconic 1980s analog/FM hybrid brass for 80s pop and rock hooks
+193,Brass,,Fat Synth Brass,Dual,"brass, synth-brass, fat, 80s, layered","Wide, detuned dual synth-brass stack (Dual) for huge 80s riffs"
+194,Brass,,Mellow Horns,Regular,"brass, horns, mellow, warm, ballad",Warm flugelhorn/French-horn blend for smooth ballads and jazz
+195,Brass,,Funky Brass,Regular,"brass, synth-brass, funky, punchy, boogie","Snappy synth-and-horn brass for 80s boogie, funk, and R&B"
+196,Brass,,Techno Brass,Regular,"brass, synth-brass, techno, dance, rave",Edgy electronic synth brass for 90s Eurodance and club leads
+197,Brass,,Synth Brass,Regular,"brass, synth-brass, analog, 80s, classic",Classic warm analog polysynth brass pad and stab voice
+198,Brass,,Sweet! Trumpet,Sweet!,"trumpet, solo, expressive, vibrato, jazz","Lyrical solo trumpet with natural Sweet! vibrato for ballads, jazz, and mariachi"
+199,Brass,,Sweet! Trombone,Sweet!,"trombone, solo, warm, vibrato, jazz","Smooth, expressive solo trombone with Sweet! vibrato for swing and Latin"
+200,Brass,,Trumpet,Regular,"trumpet, solo, bright, classical, fanfare","Clear, bright solo trumpet for fanfares, classical, and Latin melodies"
+201,Brass,,Distortion Trumpet,Regular,"trumpet, distorted, fusion, edgy, lead",Overdriven Miles-inspired fusion trumpet for edgy jazz-rock solos
+202,Brass,,Trombone,Regular,"trombone, solo, warm, brass, swing","Round solo tenor trombone for jazz, ska, and brass ensembles"
+203,Brass,,Trombone Section,Regular,"trombone, section, warm, big-band, salsa",Rich multi-trombone choir for big-band pads and heavy salsa mambos
+204,Brass,,Trumpet & Trombone,Dual,"trumpet, trombone, horn-duo, funk, layered",Punchy trumpet and trombone unison/octave layer (Dual) for soul and Latin
+205,Brass,,Muted Trumpet,Regular,"trumpet, muted, harmon-mute, jazz, cool",Intimate Harmon-muted jazz trumpet for smoky late-night standards
+206,Brass,,French Horn,Regular,"french-horn, orchestral, noble, warm, cinematic",Warm orchestral French horn for heroic themes and lush chorales
+207,Brass,,Octave French Horns,Dual,"french-horn, octave, heroic, cinematic, layered",Epic octave-doubled French horn section (Dual) for film-score melodies
+208,Brass,,Tuba,Regular,"tuba, low-brass, polka, banda, march","Deep, resonant tuba for marches, polkas, Dixieland, and Mexican Banda bass"
+209,Woodwind,,S.Art Lite Tenor Sax,S.Art Lite,"saxophone, tenor-sax, expressive, jazz, articulation",Expressive tenor sax with S.Art Lite bend/fall articulation via [ARTICULATION]
+210,Woodwind,,Sweet! Tenor Sax,Sweet!,"saxophone, tenor-sax, vibrato, ballad, jazz","Warm, breathy Sweet! tenor sax ideal for jazz standards and pop ballads"
+211,Woodwind,,Sweet! Soprano Sax,Sweet!,"saxophone, soprano-sax, smooth-jazz, lyrical, ballad",Singing Sweet! soprano sax tailored for smooth jazz and romantic leads
+212,Woodwind,,Sax Section,Regular,"saxophone, section, big-band, swing, reeds",Full big-band saxophone reed section for classic swing arrangements
+213,Woodwind,,Small Sax Section,Regular,"saxophone, section, combo, soul, r&b","Tight small-combo sax section for soul, jump blues, and rock & roll"
+214,Woodwind,,Ballroom Sax Ensemble,Dual,"saxophone, ballroom, smooth, ensemble, layered",Silky ballroom saxophone section (Dual) for foxtrots and slow dances
+215,Woodwind,,Sax & Trombone,Dual,"saxophone, trombone, horns, soul, layered",Warm tenor sax and trombone horn pairing (Dual) for R&B and ska
+216,Woodwind,,Tenor Sax,Regular,"saxophone, tenor-sax, solo, rock, jazz","Punchy solo tenor saxophone for rock, blues, and swing solos"
+217,Woodwind,,Alto Sax,Regular,"saxophone, alto-sax, bright, bebop, pop","Bright, agile alto saxophone for jazz solos, funk, and pop hooks"
+218,Woodwind,,Soprano Sax,Regular,"saxophone, soprano-sax, clear, melodic, jazz",Clear solo soprano saxophone for lyrical melodies
+219,Woodwind,,Baritone Sax,Regular,"saxophone, baritone-sax, low, funk, soul",Honking low baritone sax for Motown/funk bass lines and horn anchors
+220,Woodwind,,Breathy Tenor Sax,Regular,"saxophone, tenor-sax, breathy, intimate, ballad",Subtone breathy tenor sax for late-night jazz ballads and bossa nova
+221,Woodwind,,Growl Tenor Sax,Regular,"saxophone, tenor-sax, growl, rock, blues",Gritty growling rock-and-roll tenor sax for high-energy solos
+222,Woodwind,,Clarinet,Regular,"clarinet, woodwind, warm, klezmer, jazz","Woody solo clarinet for Dixieland, classical, polka, and folk melodies"
+223,Woodwind,,Oboe,Regular,"oboe, double-reed, orchestral, pastoral, lyrical",Plaintive solo oboe for pastoral film themes and classical solos
+224,Woodwind,,English Horn,Regular,"english-horn, double-reed, mellow, orchestral, cinematic","Warm, melancholic English horn (cor anglais) for expressive orchestral solos"
+225,Woodwind,,Bassoon,Regular,"bassoon, double-reed, low, orchestral, classical","Reedy, characterful solo bassoon for classical and orchestral counterpoint"
+226,Woodwind,,Woodwind Ensemble,Regular,"woodwind, ensemble, orchestral, classical, warm","Blended orchestral flute, oboe, clarinet, and bassoon choir"
+227,Woodwind,,Woodwind Ensemble & Strings,Dual,"woodwind, strings, orchestral, pastoral, layered",Gentle woodwind choir layered with warm strings (Dual) for lyrical backing
+228,Woodwind,,S.Art Lite Flute,S.Art Lite,"flute, solo, airy, classical, articulation",Concert flute with S.Art Lite breath/grace-note nuance via [ARTICULATION]
+229,Woodwind,,Sweet! Flute,Sweet!,"flute, solo, expressive, vibrato, ballad","Shimmering Sweet! concert flute with natural vibrato for jazz, Latin, and ballads"
+230,Woodwind,,Sweet! Classical Flute,Sweet!,"flute, classical, pure, orchestral, solo",Pure-toned Sweet! classical flute with refined orchestral vibrato
+231,Woodwind,,Sweet! Pan Flute,Sweet!,"pan-flute, breathy, andean, ethereal, ballad","Airy, expressive Sweet! pan flute for Andean folk and cinematic ballads"
+232,Woodwind,,Flute,Regular,"flute, concert, clean, melodic, pop","Standard silver concert flute for light classical, bossa, and pop"
+233,Woodwind,,Flute & Clarinet,Dual,"flute, clarinet, woodwind-duo, orchestral, layered",Graceful flute and clarinet unison/octave pairing (Dual) for light orchestral leads
+234,Woodwind,,Flute & Oboe,Dual,"flute, oboe, woodwind-duo, pastoral, layered",Lyrical flute and oboe woodwind combination (Dual) for film and hymn melodies
+235,Woodwind,,Piccolo,Regular,"piccolo, high, bright, march, orchestral",Brilliant high piccolo flute for marches and sparkling orchestral tops
+236,Woodwind,,Pan Flute,Regular,"pan-flute, folk, airy, world, melodic",Traditional breathy panpipes for folk and New Age melodies
+237,Woodwind,,Recorder,Regular,"recorder, baroque, folk, early-music, gentle",Gentle wooden recorder for Renaissance/baroque tunes and folk songs
+238,Woodwind,,Ocarina,Regular,"ocarina, pure, folk, nostalgic, melodic",Sweet vessel-flute ocarina for folk melodies and game/anime themes
+239,World,,Oja Flute,Regular,"world, african, oja-flute, igbo, high-pitched",Traditional Nigerian Igbo Oja notched wooden flute for Highlife and cultural calls
+240,World,,Quena,Regular,"world, andean, quena, flute, breathy",Expressive breathy Andean notched bamboo Quena flute
+241,World,,Charango,Regular,"world, andean, charango, plucked, bright","Bright, sparkling 10-string Andean charango lute for huayno and Latin folk"
+242,World,,Banjo,Regular,"world, banjo, bluegrass, country, plucked","Twangy 5-string banjo for bluegrass, country, and Dixieland"
+243,World,,Fiddle,Regular,"world, fiddle, celtic, country, lively","Lively folk fiddle with crisp bow attack for country, bluegrass, and Celtic reels"
+244,World,,Trompeta Banda,Regular,"world, mexican, banda, trumpet, bright","Piercing, vibrant Mexican Sinaloan Banda/Mariachi trumpet"
+245,World,,Trombon Banda,Regular,"world, mexican, banda, trombone, brassy",Bold valve/slide trombone tailored for Regional Mexican Banda lines
+246,World,,Bagpipe,Regular,"world, scottish, bagpipe, celtic, drone",Traditional Highland bagpipe voice for Celtic airs and marches
+247,World,,Dulcimer 1,Regular,"world, dulcimer, hammered, folk, bright",Bright hammered dulcimer with shimmering metallic string resonance
+248,World,,Dulcimer 2,Regular,"world, dulcimer, hammered, warm, folk",Alternative hammered dulcimer voicing with warmer midrange
+249,World,,Cimbalom,Regular,"world, cimbalom, eastern-european, hammered, gypsy",Concert Hungarian/Eastern European cimbalom hammered zither
+250,World,,Tremolo Cimbalom,Harmony,"world, cimbalom, tremolo, eastern-european, harmony",Cimbalom with automatic rapid mallet-tremolo roll (auto-enables Harmony)
+251,World,,Tambra,Regular,"world, indian, tanpura, drone, classical",Resonant Indian Tambra/Tanpura plucked drone string voice
+252,World,,Santur,Regular,"world, persian, indian, santur, hammered",Crystalline Persian/Kashmiri Santur hammered dulcimer
+253,World,,Kanoon,Regular,"world, arabic, turkish, kanoon, plucked",Brilliant Middle Eastern Qanun (Kanoon) plucked trapezoidal zither
+254,World,,Oud,Regular,"world, arabic, oud, fretless-lute, warm","Warm, woody Arabic fretless Oud lute for maqam taqsim solos"
+255,World,,Rabab,Regular,"world, middle-eastern, rabab, lute, traditional",Traditional Middle Eastern/Central Asian Rabab string voice
+256,World,,Kalimba,Regular,"world, african, kalimba, thumb-piano, percussive",Bell-like African thumb piano (kalimba/mbira) for warm melodic ostinatos
+257,World,,Harmonium 1 (Single Reed),Regular,"world, indian, harmonium, single-reed, devotional",Single-reed Indian hand-pumped harmonium for bhajans and ghazals
+258,World,,Harmonium 2 (Double Reed),Regular,"world, indian, harmonium, double-reed, rich",Full double-reed Indian harmonium with rich octave/unison chorus
+259,World,,Harmonium 3 (Triple Reed),Regular,"world, indian, harmonium, triple-reed, majestic",Lush triple-reed concert Indian harmonium for qawwali and devotional leads
+260,World,,Tanpura,Regular,"world, indian, tanpura, drone, meditative",Shimmering overtone-rich Indian Tanpura drone string
+261,World,,Sitar 1,Regular,"world, indian, sitar, plucked, classical",Resonant Indian sitar with sympathetic taraf-string shimmer
+262,World,,Detuned Sitar,Regular,"world, indian, sitar, chorused, psychedelic",Richly detuned sitar suited for raga fusion and 60s psychedelic pop
+263,World,,Sitar 2,Regular,"world, indian, sitar, bright, solo","Bright, articulate solo sitar voicing for brisk melodic runs"
+264,World,,Shehnai,Regular,"world, indian, shehnai, double-reed, festive",Auspicious North Indian double-reed Shehnai oboe for weddings and classical leads
+265,World,,Pungi,Regular,"world, indian, pungi, reed-pipe, folk",Traditional Indian gourd reed-pipe (Pungi/Been) folk wind voice
+266,World,,Bansuri,Regular,"world, indian, bansuri, bamboo-flute, meditative","Warm, breathy North Indian bamboo Bansuri flute for serene melodies"
+267,World,,Gopichant,Regular,"world, indian, gopichant, ektara, folk",Plucked pitch-bending Bengali Gopichant (Ektara) folk drone-rhythm string
+268,World,,Tabla,Regular,"world, indian, tabla, pitched-percussion, rhythmic",Pitched chromatic Indian Tabla voice playable melodically across keys
+269,World,,Er Hu,Regular,"world, chinese, erhu, bowed, expressive",Soulful two-string bowed Chinese Erhu fiddle with vocal-like vibrato
+270,World,,Di Zi,Regular,"world, chinese, dizi, bamboo-flute, bright",Bright Chinese Dizi membrane bamboo flute with crisp buzzing timbre
+271,World,,Pi Pa,Regular,"world, chinese, pipa, plucked-lute, crisp",Articulate four-string plucked Chinese Pipa lute
+272,World,,Gu Zheng,Regular,"world, chinese, guzheng, zither, flowing",Resonant Chinese Guzheng plucked board zither for pentatonic cascades
+273,World,,Yang Qin,Regular,"world, chinese, yangqin, hammered-dulcimer, bright",Crisp Chinese Yangqin bamboo-hammered dulcimer
+274,World,,Tremolo Yang Qin,Harmony,"world, chinese, yangqin, tremolo, harmony",Chinese Yangqin with automatic rapid hammer-roll tremolo (auto-enables Harmony)
+275,World,,Morin Khuur,Regular,"world, mongolian, morin-khuur, bowed, cello-like","Deep, evocative Mongolian Morin Khuur horsehead fiddle"
+276,World,,Suling,Regular,"world, indonesian, suling, bamboo-flute, dangdut",Expressive Indonesian Suling bamboo ring-flute signature in Dangdut and Sundanese music
+277,World,,Shamisen,Regular,"world, japanese, shamisen, plucked, percussive",Percussive bachi-struck three-string Japanese Shamisen lute
+278,World,,Koto,Regular,"world, japanese, koto, zither, plucked",Graceful 13-string plucked Japanese Koto zither
+279,World,,Taisho-kin,Regular,"world, japanese, taishogoto, metallic, nostalgic",Nostalgic keyed Japanese Taisho-kin (Taishogoto) steel-string zither
+280,World,,Hichiriki,Regular,"world, japanese, hichiriki, double-reed, gagaku",Expressive Japanese Gagaku court double-reed Hichiriki pipe
+281,Synth,,Gemini,Regular,"synth, lead, poly, edm, modern",Bright dual-oscillator EDM supersaw/poly synth voice for modern hooks
+282,Synth,,Hands Up!,Regular,"synth, supersaw, trance, anthem, euphoric",Massive festival supersaw anthem lead for trance and EDM drops
+283,Synth,,VP Soft,Regular,"synth, vocal-pad, soft, airy, modern",Silky modern vocal-formant synth pad for pop and chillout
+284,Synth,,Dark Fat Saw,Regular,"synth, saw, fat, dark, electro","Thick, dark detuned sawtooth synth for electro riffs and heavy chords"
+285,Synth,,RS Saw Lead 1,Regular,"synth, lead, saw, resonant, analog",Punchy resonant analog-style sawtooth lead 1
+286,Synth,,RS Saw Lead 2,Regular,"synth, lead, saw, bright, dance",Edgy resonant sawtooth lead 2 for dance and synth-pop solos
+287,Synth,,RS Dist Lead,Regular,"synth, lead, distorted, aggressive, rock-electronic",Overdriven screaming synth lead that rivals electric guitar solos
+288,Synth,,RS Dual Square,Regular,"synth, lead, square, retro, 80s",Fat two-oscillator square-wave lead for retro synth-pop and chiptune hooks
+289,Synth,,RS Ramp Lead,Regular,"synth, lead, ramp, cutting, electro",Crisp ramp-wave synth lead that slices through dense electronic tracks
+290,Synth,,RS Tech Saw,Regular,"synth, lead, techno, saw, rave",Aggressive techno sawtooth synth for rave riffs and stabs
+291,Synth,,RS Quack Lead,Regular,"synth, lead, resonant, funky, filter",Envelope-swept 'quack' filter synth lead for P-Funk and electro
+292,Synth,,RS Dual Saw,Regular,"synth, lead, dual-saw, wide, trance",Detuned dual-sawtooth synth lead with rich stereo width
+293,Synth,,RS Sync 1,Regular,"synth, lead, hard-sync, 80s, edgy",Classic oscillator-sync tearing lead tone for 80s rock and synthwave
+294,Synth,,RS Sync 2,Regular,"synth, lead, sync, fat, electro",Thicker hard-sync synth voice for bold electronic riffs
+295,Synth,,Bright Decay,Regular,"synth, pluck, bright, edm, tropical","Crisp fast-decay synth pluck for EDM chords, tropical house, and arpeggios"
+296,Synth,,Square Lead,Regular,"synth, lead, square, hollow, classic",Classic hollow analog square-wave solo synth lead
+297,Synth,,Distorted Square Lead,Regular,"synth, lead, square, distorted, edgy",Grit-infused distorted square-wave synth lead
+298,Synth,,Pure Sawtooth Lead,Regular,"synth, lead, saw, pure, analog","Clean, focused single-oscillator sawtooth synth lead"
+299,Synth,,Sawtooth Lead,Regular,"synth, lead, saw, classic, 80s","Classic warm analog sawtooth lead for pop, fusion, and synthwave"
+300,Synth,,S.Art Lite Square & Saw,S.Art Lite,"synth, lead, square-saw, expressive, articulation",Hybrid square & saw lead with S.Art Lite legato/bend nuance
+301,Synth,,Square & Saw,Dual,"synth, lead, square-saw, fat, layered",Layered square and sawtooth unison lead (Dual) for thick analog melodies
+302,Synth,,Under Heim,Regular,"synth, poly, 80s, brass-lead, retro",Oberheim-inspired 1980s fat analog polysynth voice
+303,Synth,,Portatone,Regular,"synth, lead, retro, portatone, nostalgic",Nostalgic vintage Yamaha Portatone home-keyboard synth voice
+304,Synth,,Itende Synth,Dual,"synth, african-gospel, itende, bright, layered",Bright Southern African Itende praise synth lead/chord layer (Dual)
+305,Synth,,Analogon,Regular,"synth, analog, warm, vintage, 70s",Warm 1970s vintage analog synth lead and poly voice
+306,Synth,,Fargo,Regular,"synth, lead, fat, 80s, punchy","Bold, brassy analog synth voice for 80s hooks"
+307,Synth,,Voice Lead,Regular,"synth, lead, vocal, smooth, melodic",Singing vocal-formant synth lead for smooth melodic solos
+308,Synth,,Funky Lead,Regular,"synth, lead, funky, boogie, r&b","Expressive Minimoog-style funky lead for R&B, gospel, and G-funk"
+309,Synth,,Octave Lead,Dual,"synth, lead, octave, fat, layered",Octave-stacked analog synth lead (Dual) for commanding hooks
+310,Synth,,Wah Square Lead,Dual,"synth, lead, wah, square, layered",Wah-filtered square lead layer (Dual) for expressive synth solos
+311,Synth,,Resonance Lead,Dual,"synth, lead, resonant, filter, layered",High-resonance filter-sweep dual lead (Dual) for electronic climaxes
+312,Synth,,Quack Lead,Dual,"synth, lead, funky, envelope, layered",Snappy envelope-filter 'quack' synth stack (Dual) for funk leads
+313,Synth,,5th Wah Lead,Dual,"synth, lead, fifth, wah, layered",Power-fifth interval wah synth lead (Dual) for progressive and dance hooks
+314,Synth,,Super 5th Lead,Dual,"synth, lead, fifth, anthemic, layered",Thick fifth-interval stacked synth lead (Dual) for classic 90s dance riffs
+315,Synth,,Noise,Regular,"synth, sfx, white-noise, riser, electronic","Filtered synth noise voice for EDM sweeps, risers, and percussive hits"
+316,Synth,,Dynamic Chime,Regular,"synth, bell, chime, fm, sparkling",Touch-responsive shimmering FM bell-chime synth
+317,Synth,,Trancy Chordz,Regular,"synth, chord, trance, pluck, club",Crisp trance chord-stab synth for progressive house and techno
+318,Synth,,Punchy Chordz,Regular,"synth, chord, house, punchy, stab",Punchy short-decay house chord synth for rhythmic club stabs
+319,Synth,,Ballad Comp,Regular,"synth, pad, bell-pad, 80s, ballad",Warm 80s FM bell-and-pad comping voice for pop ballads
+320,Synth,,Dual Chordz,Dual,"synth, chord, house, wide, layered",Wide dual-layered dance chord synth (Dual) for deep/future house
+321,Synth,,Fat Chordz,Dual,"synth, chord, fat, club, layered",Thick stacked analog chord stab (Dual) for classic house and garage
+322,Synth,,RS Analog Pad,Regular,"synth, pad, analog, warm, vintage",Warm resonant analog polysynth pad for synthwave and ballads
+323,Synth,,RS Synth Pad,Regular,"synth, pad, lush, resonant, 80s",Lush stereo analog-style synth pad with gentle filter warmth
+324,Synth,,RS Warm Pad,Regular,"synth, pad, warm, mellow, worship","Soft, enveloping warm pad ideal for unobtrusive worship and ballad beds"
+325,Synth,,RS Short Resonance,Regular,"synth, pluck, resonant, short, arp",Short resonant synth blip suited for arpeggios and techno sequences
+326,Synth,,RS Noise Pad,Regular,"synth, pad, airy, noise-layer, ambient",Atmospheric synth pad infused with breathy noise texture
+327,Synth,,RS Tekno Man,Regular,"synth, electronic, techno, edgy, sweep",Sweeping resonant techno synth texture for electronic breakdowns
+328,Synth,,Atmospheric Pad,Regular,"synth, pad, atmospheric, worship, cinematic",Expansive modern worship and film-score atmospheric pad
+329,Synth,,Sweet Heaven,Regular,"synth, pad, shimmer, heavenly, worship",Angelic bell-kissed warm pad ideal for worship and dreamy intros
+330,Synth,,Dream Heaven,Regular,"synth, pad, dreamy, lush, new-age","Floating, luminous synth pad for ambient and slow ballads"
+331,Synth,,Symbiont,Regular,"synth, pad, evolving, sci-fi, cinematic",Evolving motion synth pad for cinematic and electronic soundscapes
+332,Synth,,Stardust,Regular,"synth, bell-pad, sparkling, crystalline, ambient",Sparkling bell-attack pad trailing into a warm shimmering sustain
+333,Synth,,Xenon Pad,Regular,"synth, pad, bright, choir-pad, 80s",Radiant 80s/90s digital choir-synth pad
+334,Synth,,Equinox,Regular,"synth, pad, sweep, analog, spacey",Jarre-inspired phaser/filter-swept cosmic analog pad
+335,Synth,,Fantasia,Regular,"synth, bell-pad, fantasy, 80s, dreamy",Classic D-50 style bell-and-warm-pad stack ('Fantasia') for magical themes
+336,Synth,,Dark Moon,Regular,"synth, pad, dark, mysterious, cinematic","Moody, low-pass dark ambient pad for cinematic tension and intros"
+337,Synth,,Brightness,Regular,"synth, lead-pad, bright, shimmer, pop","Bright, sparkling synth voice with crisp high-frequency sheen"
+338,Synth,,Bell Pad,Regular,"synth, bell-pad, chime, warm, holiday",Gentle bell attack over a soft sustained synth pad
+339,Synth,,Wind Chime Pad,Dual,"synth, pad, wind-chime, ethereal, layered",Shimmering wind-chime texture layered over a warm pad (Dual)
+340,Perc. & Drums,,Vibraphone,Regular,"percussion, vibraphone, mallet, jazz, warm",Warm metallic jazz vibraphone for cool jazz chords and lounge solos
+341,Perc. & Drums,,Jazz Vibes,Regular,"percussion, vibraphone, jazz, bright, swing",Crisp club jazz vibes voice with articulate mallet attack
+342,Perc. & Drums,,Marimba,Regular,"percussion, marimba, wooden, mallet, tropical","Resonant wooden concert marimba for Latin, tropical, and classical parts"
+343,Perc. & Drums,,Tremolo Marimba,Harmony,"percussion, marimba, tremolo, roll, harmony",Marimba with automatic continuous mallet roll (auto-enables Harmony)
+344,Perc. & Drums,,Xylophone,Regular,"percussion, xylophone, bright, wooden, orchestral","Crisp, bright orchestral xylophone for playful accents and fast runs"
+345,Perc. & Drums,,Tremolo Xylophone,Harmony,"percussion, xylophone, tremolo, roll, harmony",Xylophone with automatic rapid mallet tremolo (auto-enables Harmony)
+346,Perc. & Drums,,Steel Drums,Regular,"percussion, steel-drums, caribbean, calypso, tropical","Sunny Trinidadian steelpan voice for calypso, soca, and island pop"
+347,Perc. & Drums,,Tremolo Steel Drums,Harmony,"percussion, steel-drums, tremolo, caribbean, harmony",Caribbean steel drums with sustained roll effect (auto-enables Harmony)
+348,Perc. & Drums,,Celesta,Regular,"percussion, celesta, bell, magical, orchestral","Delicate, fairy-tale orchestral celesta bell keyboard"
+349,Perc. & Drums,,Music Box,Regular,"percussion, music-box, chime, lullaby, nostalgic",Delicate mechanical music-box tines for lullabies and nostalgic intros
+350,Perc. & Drums,,Tubular Bells,Regular,"percussion, tubular-bells, chimes, church, holiday",Solemn orchestral church chimes / tubular bells for hymns and holiday music
+351,Perc. & Drums,,Timpani,Regular,"percussion, timpani, orchestral, dramatic, classical",Booming orchestral kettle drums (timpani) for classical and film accents
+352,Perc. & Drums,,Timpani Roll,Harmony,"percussion, timpani, roll, dramatic, harmony",Orchestral timpani with continuous dramatic drum roll (auto-enables Harmony)
+353,Perc. & Drums,,Real Drum Kit,Drum Kit,"drums, acoustic-kit, natural, live, band",Detailed acoustic Real Drum Kit with natural room ambience
+354,Perc. & Drums,,HipHop Kit,Drum Kit,"drums, hip-hop, urban, punchy, electronic","Punchy urban HipHop drum kit with tight kicks, claps, and vinyl scratches"
+355,Perc. & Drums,,Dubstep Kit,Drum Kit,"drums, dubstep, electronic, heavy, edm",Hard-hitting Dubstep drum and bass-drop SFX kit
+356,Perc. & Drums,,Punchy Kit,Drum Kit,"drums, edm, modern, pop, punchy",Crisp modern chart-pop and EDM Punchy drum kit
+357,Perc. & Drums,,Trap Kit,Drum Kit,"drums, trap, 808, urban, hi-hats","Modern Trap kit with booming 808 kicks, sharp snares, and crisp hats"
+358,Perc. & Drums,,Power Kit,Drum Kit,"drums, rock, gated, powerful, arena",Big-room Power drum kit for stadium rock and 80s power ballads
+359,Perc. & Drums,,Standard Kit 1,Drum Kit,"drums, standard-kit, acoustic, versatile, gm","Primary all-around acoustic Standard Kit 1 for pop, rock, and general MIDI"
+360,Perc. & Drums,,Standard Kit 2,Drum Kit,"drums, standard-kit, acoustic, tight, pop",Alternative acoustic Standard Kit 2 with tighter snare and kick tuning
+361,Perc. & Drums,,Room Kit,Drum Kit,"drums, acoustic-kit, room, live, rock",Lively ambient Room acoustic drum kit for organic band tracks
+362,Perc. & Drums,,Rock Kit,Drum Kit,"drums, rock-kit, punchy, heavy, band",Punchy Rock drum kit with deep kick and cracking rock snare
+363,Perc. & Drums,,Electronic Kit,Drum Kit,"drums, electronic-kit, 80s, synth-drums, retro",1980s electronic synth-drum kit with classic Simmons-style toms
+364,Perc. & Drums,,House Kit,Drum Kit,"drums, house-kit, club, 909, dance",Classic club House drum kit with punchy four-on-the-floor kick and 909 hats
+365,Perc. & Drums,,T8 Kit,Drum Kit,"drums, tr-808, electro, hip-hop, analog",Classic Roland TR-808-style analog drum machine kit
+366,Perc. & Drums,,T9 Kit,Drum Kit,"drums, tr-909, techno, house, dance",Classic Roland TR-909-style techno and house drum machine kit
+367,Perc. & Drums,,Analog Kit,Drum Kit,"drums, analog-kit, vintage, electro, synth",Warm vintage analog drum-machine kit for synth-pop and downtempo
+368,Perc. & Drums,,Dance Kit,Drum Kit,"drums, dance-kit, eurodance, club, pop",Punchy modern Dance club drum kit
+369,Perc. & Drums,,Jazz Kit,Drum Kit,"drums, jazz-kit, acoustic, swing, open-tuning","Open-tuned acoustic Jazz drum kit for swing, bebop, and bossa"
+370,Perc. & Drums,,Brush Kit,Drum Kit,"drums, brush-kit, jazz, ballad, intimate",Acoustic jazz Brush kit with expressive wire-brush swirls and taps
+371,Perc. & Drums,,Symphony Kit,Drum Kit,"drums, orchestral, symphony, gran-cassa, classical","Concert Symphony percussion kit with gran cassa, band snares, and crash cymbals"
+372,Perc. & Drums,,SFX Kit 1,SFX Kit,"sfx, sound-effects, foley, nature, percussion","Sound-effects kit 1 featuring guitar noises, weather, water, and animal sounds"
+373,Perc. & Drums,,SFX Kit 2,SFX Kit,"sfx, sound-effects, foley, vehicles, action","Sound-effects kit 2 featuring doors, phones, vehicles, vocal FX, and explosions"
+374,Perc. & Drums,,Bass Drum Kit,Drum Kit,"drums, kick-drums, electronic, layered, producer","Dedicated kick/bass-drum designer kit spanning analog, acoustic, lo-fi, and DnB kicks"
+375,Perc. & Drums,,Reverse Bass Drum Kit,Drum Kit,"drums, reverse-fx, transitions, electronic, producer",Reverse bass-drum and percussion kit for EDM risers and beat transitions
+376,Perc. & Drums,,China Kit 1,Drum Kit,"drums, world, chinese, opera-gongs, festive","Chinese percussion kit 1 featuring dagu, paigu, luo gongs, muyu, and pitched yunluo"
+377,Perc. & Drums,,China Kit 2,Drum Kit,"drums, world, chinese, festival, gongs","Compact Chinese percussion kit 2 with essential gongs, cymbals, and drums"
+378,Perc. & Drums,,Indonesian Kit 1,Drum Kit,"drums, world, indonesian, kendang, dangdut",Indonesian percussion kit 1 featuring Javanese/Dangdut kendang ciblon and dut
+379,Perc. & Drums,,Indonesian Kit 2,Drum Kit,"drums, world, indonesian, duf, tabla-dut","Indonesian percussion kit 2 featuring duf, bayan/dayan, and tung strokes"
+380,Perc. & Drums,,Indonesian Kit 3,Drum Kit,"drums, world, indonesian, koplo, keplak","Indonesian percussion kit 3 with full dut slides, keplak, and tak strokes for Koplo"
+381,Perc. & Drums,,Indian Kit 1,Drum Kit,"drums, world, indian, tabla, dholak","Comprehensive Indian percussion kit 1 with tabla, baya, kanjira, dholak, dhol, mridangam, and madal"
+382,Perc. & Drums,,Indian Kit 2,Drum Kit,"drums, world, indian, bhangra, thavil","Indian percussion kit 2 adding dafli, duff, dandia, thavil, khartaal, and Bhangra vocal scats"
+383,Perc. & Drums,,Arabic Kit,Drum Kit,"drums, world, arabic, darbuka, riq","Middle Eastern Arabic kit with zarb/tombak, khaligi claps, zalgouta, riq, katem, daholla, and tablah"
+384,Perc. & Drums,,African Kit 1,Drum Kit,"drums, world, african, igba, ogene","West African percussion kit 1 featuring igba, abia, ekwe, udu, djembe, conga, and ogene bells"
+385,Perc. & Drums,,African Kit 2,Drum Kit,"drums, world, african, djembe, udu",Compact West African percussion kit 2 mapped alongside standard GM drums
+386,Perc. & Drums,,African Big Kit,Drum Kit,"drums, world, african, talking-drum, bata","Expansive African Big Kit featuring pitched mother/baby talking drums, shekere, bembe, agogo, and bata"
+387,Perc. & Drums,,Cuban Kit,Drum Kit,"drums, world, cuban, congas, timbales","Authentic Afro-Cuban percussion kit with detailed multi-stroke congas, bongos, paila, and guiro"
+388,Perc. & Drums,,Cuban Hand Kit,Drum Kit,"drums, world, cuban, cajon, bata","Cuban hand-percussion kit featuring rumba cajóns, batá (iya/itótele/okónkolo), congas, and shekere"
+389,Perc. & Drums,,Cuban Stick Kit,Drum Kit,"drums, world, cuban, salsa, timbal-bells","Cuban salsa stick-and-bell kit with timbales, cascara, mambo/cha-cha cowbells, and guiro"
+390,Perc. & Drums,,Argentina Kit,Drum Kit,"drums, world, argentine, bombo, folklore","Argentine folklore percussion kit adding bombo legüero, caja chayera, and erke"
+391,Perc. & Drums,,Colombia Kit,Drum Kit,"drums, world, colombian, cumbia, currulao","Colombian folk kit featuring cununo, guasá, bombo, tambor alegre, llamador, and tambora"
+392,Perc. & Drums,,Uruguay Kit,Drum Kit,"drums, world, uruguayan, murga, candombe",Uruguayan Carnaval kit featuring murga bombo/redoblante/platillos and candombe chico/piano/repique
+393,Arp. & XGlite,,Concerto,Arpeggio,"arpeggio, orchestral, classical, strings, auto-arp",Classical string-concerto voice that automatically triggers baroque/classical arpeggios
+394,Arp. & XGlite,,Chambers,Arpeggio,"arpeggio, strings, chamber, classical, auto-arp",Chamber string ensemble preset with built-in rhythmic arpeggio motion
+395,Arp. & XGlite,,Pizzicato Strings,Arpeggio,"arpeggio, strings, pizzicato, playful, auto-arp",Plucked pizzicato strings with automatic rhythmic arpeggio pattern
+396,Arp. & XGlite,,Latin Rock,Arpeggio,"arpeggio, piano, latin-rock, montuno, auto-arp",Latin-rock montuno keyboard voice with automatic syncopated arpeggio
+397,Arp. & XGlite,,Brass Section 1,Arpeggio,"arpeggio, brass, riff, funk, auto-arp",Punchy brass section playing automatic rhythmic horn-stab phrases 1
+398,Arp. & XGlite,,Brass Section 2,Arpeggio,"arpeggio, brass, section, upbeat, auto-arp",Energetic brass section preset with automatic horn-riff arpeggio 2
+399,Arp. & XGlite,,Funk Brass,Arpeggio,"arpeggio, brass, funk, stabs, auto-arp",Tight funk horn section with automatic syncopated funk-brass riffing
+400,Arp. & XGlite,,Piano Chord,Arpeggio,"arpeggio, piano, chords, rhythmic, auto-arp",Acoustic piano preset that automatically plays rhythmic chordal backing
+401,Arp. & XGlite,,Piano Ballad,Arpeggio,"arpeggio, piano, ballad, flowing, auto-arp",Grand piano preset with automatic flowing ballad broken-chord arpeggios
+402,Arp. & XGlite,,Piano Arpeggio,Arpeggio,"arpeggio, piano, broken-chords, pop, auto-arp",Sparkling acoustic piano preset with continuous melodic arpeggio pattern
+403,Arp. & XGlite,,Hybrid,Arpeggio,"arpeggio, synth, hybrid, modern, auto-arp",Modern hybrid electro-acoustic voice with pulsing rhythmic arpeggiator
+404,Arp. & XGlite,,Synth Sequence,Arpeggio,"arpeggio, synth, sequence, edm, auto-arp",Driving 16th-note electronic synth sequence triggered automatically from chords
+405,Arp. & XGlite,,Guitarist,Arpeggio,"arpeggio, guitar, acoustic, fingerpicking, auto-arp",Acoustic guitar preset with automatic realistic fingerpicking arpeggio
+406,Arp. & XGlite,,Strum,Arpeggio (Dual),"arpeggio, guitar, strumming, acoustic, dual",Strummed acoustic guitar Dual + Arpeggio preset for instant chord strumming
+407,Arp. & XGlite,,Pickin',Arpeggio,"arpeggio, guitar, picking, country, auto-arp",Crisp acoustic/clean guitar preset with automatic flatpicking pattern
+408,Arp. & XGlite,,Spanish,Arpeggio,"arpeggio, guitar, nylon, flamenco, auto-arp",Spanish nylon guitar preset with automatic flamenco-style arpeggio figure
+409,Arp. & XGlite,,Synth Chords,Arpeggio,"arpeggio, synth, chords, dance, auto-arp",Rhythmic dance-synth chord pulsing preset with automatic arpeggiator
+410,Arp. & XGlite,,Funky Clavi,Arpeggio,"arpeggio, clavinet, funk, groovy, auto-arp",Funky clavinet preset playing automatic syncopated 16th-note funk riffs
+411,Arp. & XGlite,,Reggae Organ,Arpeggio,"arpeggio, organ, reggae, skank, auto-arp",Drawbar organ preset with automatic off-beat Jamaican reggae bubble/skank
+412,Arp. & XGlite,,Harpeggio,Arpeggio,"arpeggio, harp, glissando, ethereal, auto-arp",Concert harp preset generating cascading harp arpeggios from held chords
+413,Arp. & XGlite,,Analog Sequence,Arpeggio,"arpeggio, synth, analog, sequence, auto-arp",Retro analog synthesizer sequence arpeggio for synthwave and Berlin-school tracks
+414,Arp. & XGlite,,Sawtooth,Arpeggio,"arpeggio, synth, saw, trance, auto-arp",Bright sawtooth trance-gate/arpeggio synth lead
+415,Arp. & XGlite,,Percussion Arpeggio,Arpeggio,"arpeggio, percussion, groove, loop, auto-arp",Tuned/kit percussion preset triggering an automatic rhythmic groove loop
+416,Arp. & XGlite,,Trill,Arpeggio,"arpeggio, ornament, trill, classical, auto-arp",Melodic voice configured with automatic rapid two-note trill arpeggio
+417,Arp. & XGlite,,Club Beat,Arpeggio,"arpeggio, drums, club, beat-loop, auto-arp",Drum-kit arpeggio preset triggering an instant four-on-the-floor club beat
+418,Arp. & XGlite,,R&B Loop,Arpeggio,"arpeggio, drums, r&b, groove-loop, auto-arp",Drum-kit arpeggio preset playing a smooth R&B rhythm loop
+419,Arp. & XGlite,,Club Adds,Arpeggio,"arpeggio, percussion, club, top-loop, auto-arp",Electronic hi-hat and percussion top-loop arpeggio preset for dance layering
+420,Arp. & XGlite,,Samba,Arpeggio,"arpeggio, percussion, samba, brazilian, auto-arp",Brazilian samba batucada percussion loop triggered via the arpeggiator
+421,Arp. & XGlite,,Indian,Arpeggio,"arpeggio, percussion, indian, tabla-loop, auto-arp",Indian tabla/dholak rhythmic theka loop triggered via the arpeggiator
+422,Arp. & XGlite,,Arabic,Arpeggio,"arpeggio, percussion, arabic, darbuka-loop, auto-arp",Middle Eastern darbuka/riq percussion groove triggered via the arpeggiator
+423,Arp. & XGlite,,Finger Bass Left,Arpeggio,"arpeggio, bass, left-hand, funk, auto-arp",Left-hand split fingered electric bass groove arpeggio leaving right hand free
+424,Arp. & XGlite,,Combo Jazz Left,Arpeggio,"arpeggio, bass, left-hand, walking-jazz, auto-arp",Left-hand split walking upright jazz bass arpeggio for instant trio play
+425,Arp. & XGlite,,Paul's Bass Left,Arpeggio,"arpeggio, bass, left-hand, pop-rock, auto-arp",Left-hand split melodic picked bass line inspired by classic 60s British pop
+426,Arp. & XGlite,,Trance Bass Left,Arpeggio,"arpeggio, bass, left-hand, trance, auto-arp",Left-hand split rolling 16th-note trance synth-bass arpeggio
+427,Arp. & XGlite,,Acid Bass Left,Arpeggio,"arpeggio, bass, left-hand, acid, auto-arp",Left-hand split squelchy resonant 303-style acid bassline arpeggio
+428,Arp. & XGlite,,Piano Ballad Left,Arpeggio,"arpeggio, piano, left-hand, ballad, auto-arp",Left-hand split flowing ballad piano accompaniment pattern
+429,Arp. & XGlite,,Salsa Piano Left,Arpeggio,"arpeggio, piano, left-hand, salsa-montuno, auto-arp",Left-hand split Cuban/salsa piano montuno pattern
+430,Arp. & XGlite,,Piano Arpeggio Left,Arpeggio,"arpeggio, piano, left-hand, broken-chords, auto-arp",Left-hand split broken-chord piano arpeggio accompaniment
+431,Arp. & XGlite,,Guitar Arpeggio Left,Arpeggio,"arpeggio, guitar, left-hand, fingerpicking, auto-arp",Left-hand split acoustic guitar arpeggio accompaniment
+432,Arp. & XGlite,,Strum Left,Arpeggio,"arpeggio, guitar, left-hand, strumming, auto-arp",Left-hand split rhythmic guitar strumming accompaniment
+433,Arp. & XGlite,,Grand Piano,XGlite,"xglite, piano, acoustic, grand, gm",Standard XGlite/GM acoustic grand piano for SMF compatibility
+434,Arp. & XGlite,,Grand Piano KSP,XGlite,"xglite, piano, stereo-pan, gm",XGlite Grand Piano with Key Scale Panning across low-to-high keys
+435,Arp. & XGlite,,Mellow Grand Piano,XGlite,"xglite, piano, warm, soft, ballad",XGlite mellow acoustic grand piano with soft hammer tone
+436,Arp. & XGlite,,Piano Strings,XGlite,"xglite, piano, layered, ballad, warm",XGlite layered piano texture (Piano Strings) for lush MIDI ballads
+437,Arp. & XGlite,,Dream,XGlite,"xglite, piano, layered, ballad, warm",XGlite layered piano texture (Dream) for lush MIDI ballads
+438,Arp. & XGlite,,Bright Piano,XGlite,"xglite, piano, bright, pop, gm",XGlite bright acoustic grand piano for upbeat MIDI arrangements
+439,Arp. & XGlite,,Bright Piano KSP,XGlite,"xglite, piano, stereo-pan, gm",XGlite Bright Piano with Key Scale Panning across low-to-high keys
+440,Arp. & XGlite,,Electric Grand Piano,XGlite,"xglite, piano, cp80, 80s, rock",XGlite electro-acoustic stage grand variation (Electric Grand Piano) for MIDI/80s pop
+441,Arp. & XGlite,,Electric Grand Piano KSP,XGlite,"xglite, piano, stereo-pan, gm",XGlite Electric Grand Piano with Key Scale Panning across low-to-high keys
+442,Arp. & XGlite,,Detuned CP80,XGlite,"xglite, piano, cp80, 80s, rock",XGlite electro-acoustic stage grand variation (Detuned CP80) for MIDI/80s pop
+443,Arp. & XGlite,,Layered CP 1,XGlite,"xglite, piano, cp80, 80s, rock",XGlite electro-acoustic stage grand variation (Layered CP 1) for MIDI/80s pop
+444,Arp. & XGlite,,Layered CP 2,XGlite,"xglite, piano, cp80, 80s, rock",XGlite electro-acoustic stage grand variation (Layered CP 2) for MIDI/80s pop
+445,Arp. & XGlite,,Honky Tonk Piano,XGlite,"xglite, piano, ragtime, detuned, vintage",XGlite detuned honky-tonk piano for GM/XG playback and ragtime
+446,Arp. & XGlite,,Honky Tonk Piano KSP,XGlite,"xglite, piano, stereo-pan, gm",XGlite Honky Tonk Piano with Key Scale Panning across low-to-high keys
+447,Arp. & XGlite,,Electric Piano 1,XGlite,"xglite, epiano, tine, vintage, gm",XGlite tine electric piano variation (Electric Piano 1) for GM/XG playback
+448,Arp. & XGlite,,Electric Piano 1 KSP,XGlite,"xglite, epiano, stereo-pan, tine",XGlite electric piano with Key Scale Panning (Electric Piano 1 KSP)
+449,Arp. & XGlite,,Mellow Electric Piano,XGlite,"xglite, epiano, tine, vintage, gm",XGlite tine electric piano variation (Mellow Electric Piano) for GM/XG playback
+450,Arp. & XGlite,,Chorus Electric Piano 1,XGlite,"xglite, epiano, chorus, warm, pop",XGlite chorus-modulated electric piano (Chorus Electric Piano 1)
+451,Arp. & XGlite,,Hard Electric Piano,XGlite,"xglite, epiano, tine, vintage, gm",XGlite tine electric piano variation (Hard Electric Piano) for GM/XG playback
+452,Arp. & XGlite,,Velocity Crossfade Electric Piano 1,XGlite,"xglite, epiano, tine, vintage, gm",XGlite tine electric piano variation (Velocity Crossfade Electric Piano 1) for GM/XG playback
+453,Arp. & XGlite,,60s Electric Piano,XGlite,"xglite, epiano, vintage, reed, 60s",XGlite 1960s vintage reed electric piano
+454,Arp. & XGlite,,Electric Piano 2,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (Electric Piano 2) for 80s pop and MIDI files
+455,Arp. & XGlite,,Electric Piano 2 KSP,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (Electric Piano 2 KSP) for 80s pop and MIDI files
+456,Arp. & XGlite,,Chorus Electric Piano 2,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (Chorus Electric Piano 2) for 80s pop and MIDI files
+457,Arp. & XGlite,,DX Electric Piano Hard,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (DX Electric Piano Hard) for 80s pop and MIDI files
+458,Arp. & XGlite,,DX Legend Electric Piano,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (DX Legend Electric Piano) for 80s pop and MIDI files
+459,Arp. & XGlite,,DX Phase Electric Piano,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (DX Phase Electric Piano) for 80s pop and MIDI files
+460,Arp. & XGlite,,DX + Analog Electric Piano,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (DX + Analog Electric Piano) for 80s pop and MIDI files
+461,Arp. & XGlite,,DX Koto Electric Piano,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (DX Koto Electric Piano) for 80s pop and MIDI files
+462,Arp. & XGlite,,Velocity Crossfade Electric Piano 2,XGlite,"xglite, epiano, fm, 80s, ballad",XGlite FM/DX electric piano variation (Velocity Crossfade Electric Piano 2) for 80s pop and MIDI files
+463,Arp. & XGlite,,Harpsichord 1,XGlite,"xglite, harpsichord, baroque, plucked",XGlite harpsichord variation (Harpsichord 1) for baroque and XG MIDI scores
+464,Arp. & XGlite,,Harpsichord KSP,XGlite,"xglite, harpsichord, baroque, plucked",XGlite harpsichord variation (Harpsichord KSP) for baroque and XG MIDI scores
+465,Arp. & XGlite,,Harpsichord 2,XGlite,"xglite, harpsichord, baroque, plucked",XGlite harpsichord variation (Harpsichord 2) for baroque and XG MIDI scores
+466,Arp. & XGlite,,Harpsichord 3,XGlite,"xglite, harpsichord, baroque, plucked",XGlite harpsichord variation (Harpsichord 3) for baroque and XG MIDI scores
+467,Arp. & XGlite,,Clavi,XGlite,"xglite, clavinet, funk, percussive",XGlite funky clavinet variation (Clavi) for rhythmic comping and XG files
+468,Arp. & XGlite,,Clavi KSP,XGlite,"xglite, clavinet, funk, percussive",XGlite funky clavinet variation (Clavi KSP) for rhythmic comping and XG files
+469,Arp. & XGlite,,Clavi Wah,XGlite,"xglite, clavinet, funk, percussive, wah",XGlite funky clavinet variation (Clavi Wah) for rhythmic comping and XG files
+470,Arp. & XGlite,,Pulse Clavi,XGlite,"xglite, clavinet, funk, percussive",XGlite funky clavinet variation (Pulse Clavi) for rhythmic comping and XG files
+471,Arp. & XGlite,,Pierce Clavi,XGlite,"xglite, clavinet, funk, percussive",XGlite funky clavinet variation (Pierce Clavi) for rhythmic comping and XG files
+472,Arp. & XGlite,,Celesta,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Celesta) for orchestral and holiday tracks
+473,Arp. & XGlite,,Glockenspiel,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Glockenspiel) for orchestral and holiday tracks
+474,Arp. & XGlite,,Music Box 1,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Music Box 1) for orchestral and holiday tracks
+475,Arp. & XGlite,,Music Box 2,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Music Box 2) for orchestral and holiday tracks
+476,Arp. & XGlite,,Vibraphone,XGlite,"xglite, percussion, vibraphone, jazz",XGlite vibraphone variation (Vibraphone) for jazz and GM/XG scores
+477,Arp. & XGlite,,Vibraphone KSP,XGlite,"xglite, percussion, vibraphone, jazz",XGlite vibraphone variation (Vibraphone KSP) for jazz and GM/XG scores
+478,Arp. & XGlite,,Hard Vibraphone,XGlite,"xglite, percussion, vibraphone, jazz",XGlite vibraphone variation (Hard Vibraphone) for jazz and GM/XG scores
+479,Arp. & XGlite,,Marimba,XGlite,"xglite, percussion, wooden, mallet",XGlite wooden mallet/log percussion (Marimba) for world and XG tracks
+480,Arp. & XGlite,,Marimba KSP,XGlite,"xglite, percussion, wooden, mallet",XGlite wooden mallet/log percussion (Marimba KSP) for world and XG tracks
+481,Arp. & XGlite,,Sine Marimba,XGlite,"xglite, percussion, wooden, mallet",XGlite wooden mallet/log percussion (Sine Marimba) for world and XG tracks
+482,Arp. & XGlite,,Balimba,XGlite,"xglite, percussion, wooden, mallet",XGlite wooden mallet/log percussion (Balimba) for world and XG tracks
+483,Arp. & XGlite,,Log Drums,XGlite,"xglite, percussion, wooden, mallet",XGlite wooden mallet/log percussion (Log Drums) for world and XG tracks
+484,Arp. & XGlite,,Xylophone,XGlite,"xglite, percussion, xylophone, bright",XGlite tuned xylophone mallet voice (Xylophone)
+485,Arp. & XGlite,,Tubular Bells,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Tubular Bells) for orchestral and holiday tracks
+486,Arp. & XGlite,,Church Bells,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Church Bells) for orchestral and holiday tracks
+487,Arp. & XGlite,,Carillon,XGlite,"xglite, percussion, bells, chime",XGlite metallic bell/chime keyboard (Carillon) for orchestral and holiday tracks
+488,Arp. & XGlite,,Drawbar Organ 1,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Drawbar Organ 1)
+489,Arp. & XGlite,,Detuned Drawbar Organ,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Detuned Drawbar Organ)
+490,Arp. & XGlite,,60s Drawbar Organ 1,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (60s Drawbar Organ 1)
+491,Arp. & XGlite,,60s Drawbar Organ 2,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (60s Drawbar Organ 2)
+492,Arp. & XGlite,,70s Drawbar Organ 1,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (70s Drawbar Organ 1)
+493,Arp. & XGlite,,Drawbar Organ 2,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Drawbar Organ 2)
+494,Arp. & XGlite,,60s Drawbar Organ 3,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (60s Drawbar Organ 3)
+495,Arp. & XGlite,,Even Bar Organ,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Even Bar Organ)
+496,Arp. & XGlite,,16' + 2 2/3' Organ,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (16' + 2 2/3' Organ)
+497,Arp. & XGlite,,Organ Bass,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Organ Bass)
+498,Arp. & XGlite,,70s Drawbar Organ 2,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (70s Drawbar Organ 2)
+499,Arp. & XGlite,,Cheezy Organ,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (Cheezy Organ)
+500,Arp. & XGlite,,Drawbar Organ 3,XGlite,"xglite, organ, drawbar, gm",XGlite drawbar tonewheel organ registration (Drawbar Organ 3)
+501,Arp. & XGlite,,Percussive Organ 1,XGlite,"xglite, organ, percussive, jazz",XGlite percussive tonewheel organ (Percussive Organ 1)
+502,Arp. & XGlite,,70s Percussive Organ,XGlite,"xglite, organ, combo, vintage",XGlite vintage 60s/70s combo/drawbar organ (70s Percussive Organ)
+503,Arp. & XGlite,,Detuned Percussive Organ,XGlite,"xglite, organ, percussive, jazz",XGlite percussive tonewheel organ (Detuned Percussive Organ)
+504,Arp. & XGlite,,Light Organ,XGlite,"xglite, organ, percussive, jazz",XGlite percussive tonewheel organ (Light Organ)
+505,Arp. & XGlite,,Percussive Organ 2,XGlite,"xglite, organ, percussive, jazz",XGlite percussive tonewheel organ (Percussive Organ 2)
+506,Arp. & XGlite,,Rock Organ,XGlite,"xglite, organ, rock, rotary",XGlite rock/rotary organ variation (Rock Organ)
+507,Arp. & XGlite,,Rotary Organ,XGlite,"xglite, organ, rock, rotary",XGlite rock/rotary organ variation (Rotary Organ)
+508,Arp. & XGlite,,Slow Rotary Organ,XGlite,"xglite, organ, rock, rotary",XGlite rock/rotary organ variation (Slow Rotary Organ)
+509,Arp. & XGlite,,Fast Rotary Organ,XGlite,"xglite, organ, rock, rotary",XGlite rock/rotary organ variation (Fast Rotary Organ)
+510,Arp. & XGlite,,Church Organ 1,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Church Organ 1) for hymns and classical MIDI
+511,Arp. & XGlite,,Church Organ 3,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Church Organ 3) for hymns and classical MIDI
+512,Arp. & XGlite,,Church Organ 2,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Church Organ 2) for hymns and classical MIDI
+513,Arp. & XGlite,,Notre Dame,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Notre Dame) for hymns and classical MIDI
+514,Arp. & XGlite,,Organ Flute,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Organ Flute) for hymns and classical MIDI
+515,Arp. & XGlite,,Tremolo Organ Flute,XGlite,"xglite, organ, pipe, liturgical",XGlite church/pipe organ registration (Tremolo Organ Flute) for hymns and classical MIDI
+516,Arp. & XGlite,,Reed Organ,XGlite,"xglite, organ, reed, folk",XGlite reed/pump organ (Reed Organ) for folk and traditional songs
+517,Arp. & XGlite,,Puff Organ,XGlite,"xglite, organ, reed, folk",XGlite reed/pump organ (Puff Organ) for folk and traditional songs
+518,Arp. & XGlite,,Accordion,XGlite,"xglite, accordion, folk, tango",XGlite accordion/bandoneon voice (Accordion) for tango and European folk
+519,Arp. & XGlite,,Accord It,XGlite,"xglite, accordion, folk, tango",XGlite accordion/bandoneon voice (Accord It) for tango and European folk
+520,Arp. & XGlite,,Harmonica 1,XGlite,"xglite, harmonica, folk, blues","XGlite harmonica voice (Harmonica 1) for folk, country, and GM playback"
+521,Arp. & XGlite,,Harmonica 2,XGlite,"xglite, harmonica, folk, blues","XGlite harmonica voice (Harmonica 2) for folk, country, and GM playback"
+522,Arp. & XGlite,,Tango Accordion 1,XGlite,"xglite, accordion, folk, tango",XGlite accordion/bandoneon voice (Tango Accordion 1) for tango and European folk
+523,Arp. & XGlite,,Tango Accordion 2,XGlite,"xglite, accordion, folk, tango",XGlite accordion/bandoneon voice (Tango Accordion 2) for tango and European folk
+524,Arp. & XGlite,,Nylon Guitar 1,XGlite,"xglite, guitar, nylon, acoustic",XGlite nylon-string acoustic guitar variation (Nylon Guitar 1)
+525,Arp. & XGlite,,Nylon Guitar 2,XGlite,"xglite, guitar, nylon, acoustic",XGlite nylon-string acoustic guitar variation (Nylon Guitar 2)
+526,Arp. & XGlite,,Nylon Guitar 3,XGlite,"xglite, guitar, nylon, acoustic",XGlite nylon-string acoustic guitar variation (Nylon Guitar 3)
+527,Arp. & XGlite,,Velocity Guitar Harmonics,XGlite,"xglite, guitar, harmonics, acoustic",XGlite guitar harmonics voice (Velocity Guitar Harmonics)
+528,Arp. & XGlite,,Ukulele,XGlite,"xglite, ukulele, hawaiian, plucked, island",XGlite plucked Hawaiian ukulele for island and folk songs
+529,Arp. & XGlite,,Steel Guitar 1,XGlite,"xglite, guitar, steel, acoustic",XGlite steel-string acoustic guitar variation (Steel Guitar 1)
+530,Arp. & XGlite,,Steel Guitar 2,XGlite,"xglite, guitar, steel, acoustic",XGlite steel-string acoustic guitar variation (Steel Guitar 2)
+531,Arp. & XGlite,,12Strings Guitar,XGlite,"xglite, guitar, steel, acoustic",XGlite steel-string acoustic guitar variation (12Strings Guitar)
+532,Arp. & XGlite,,Nylon & Steel Guitar,XGlite,"xglite, guitar, nylon, acoustic",XGlite nylon-string acoustic guitar variation (Nylon & Steel Guitar)
+533,Arp. & XGlite,,Steel Guitar with Body Sound,XGlite,"xglite, guitar, steel, acoustic",XGlite steel-string acoustic guitar variation (Steel Guitar with Body Sound)
+534,Arp. & XGlite,,Mandolin,XGlite,"xglite, mandolin, folk, italian, bluegrass",XGlite bright plucked mandolin for Italian folk and bluegrass
+535,Arp. & XGlite,,Jazz Guitar,XGlite,"xglite, guitar, jazz, electric, warm",XGlite clean archtop/jazz electric guitar (Jazz Guitar)
+536,Arp. & XGlite,,Mellow Guitar,XGlite,"xglite, guitar, jazz, electric, warm",XGlite clean archtop/jazz electric guitar (Mellow Guitar)
+537,Arp. & XGlite,,Jazz Amp,XGlite,"xglite, guitar, jazz, electric, warm",XGlite clean archtop/jazz electric guitar (Jazz Amp)
+538,Arp. & XGlite,,Clean Guitar,XGlite,"xglite, guitar, clean, electric",XGlite clean electric guitar variation (Clean Guitar)
+539,Arp. & XGlite,,Chorus Guitar,XGlite,"xglite, guitar, clean, electric",XGlite clean electric guitar variation (Chorus Guitar)
+540,Arp. & XGlite,,Muted Guitar,XGlite,"xglite, guitar, funk, muted, rhythmic",XGlite rhythmic muted/funk electric guitar (Muted Guitar)
+541,Arp. & XGlite,,Funk Guitar 1,XGlite,"xglite, guitar, funk, muted, rhythmic",XGlite rhythmic muted/funk electric guitar (Funk Guitar 1)
+542,Arp. & XGlite,,Muted Steel Guitar,XGlite,"xglite, guitar, steel, acoustic",XGlite steel-string acoustic guitar variation (Muted Steel Guitar)
+543,Arp. & XGlite,,Funk Guitar 2,XGlite,"xglite, guitar, funk, muted, rhythmic",XGlite rhythmic muted/funk electric guitar (Funk Guitar 2)
+544,Arp. & XGlite,,Jazz Man,XGlite,"xglite, guitar, jazz, electric, warm",XGlite clean archtop/jazz electric guitar (Jazz Man)
+545,Arp. & XGlite,,Overdriven Guitar,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Overdriven Guitar)
+546,Arp. & XGlite,,Guitar Pinch,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Guitar Pinch)
+547,Arp. & XGlite,,Distortion Guitar,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Distortion Guitar)
+548,Arp. & XGlite,,Feedback Guitar 1,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Feedback Guitar 1)
+549,Arp. & XGlite,,Feedback Guitar 2,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Feedback Guitar 2)
+550,Arp. & XGlite,,Guitar Harmonics 1,XGlite,"xglite, guitar, harmonics, acoustic",XGlite guitar harmonics voice (Guitar Harmonics 1)
+551,Arp. & XGlite,,Guitar Feedback,XGlite,"xglite, guitar, rock, distortion, electric",XGlite rock overdrive/distortion guitar (Guitar Feedback)
+552,Arp. & XGlite,,Guitar Harmonics 2,XGlite,"xglite, guitar, harmonics, acoustic",XGlite guitar harmonics voice (Guitar Harmonics 2)
+553,Arp. & XGlite,,Acoustic Bass,XGlite,"xglite, bass, upright, acoustic, jazz",XGlite acoustic upright bass variation (Acoustic Bass) for jazz and swing
+554,Arp. & XGlite,,Jazz Rhythm,XGlite,"xglite, bass, upright, acoustic, jazz",XGlite acoustic upright bass variation (Jazz Rhythm) for jazz and swing
+555,Arp. & XGlite,,Velocity Crossfade Upright Bass,XGlite,"xglite, bass, upright, acoustic, jazz",XGlite acoustic upright bass variation (Velocity Crossfade Upright Bass) for jazz and swing
+556,Arp. & XGlite,,Finger Bass 1,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Finger Bass 1)
+557,Arp. & XGlite,,Finger Bass Dark,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Finger Bass Dark)
+558,Arp. & XGlite,,Flange Bass,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Flange Bass)
+559,Arp. & XGlite,,Bass & Distorted Guitar,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Bass & Distorted Guitar)
+560,Arp. & XGlite,,Finger Slap Bass,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Finger Slap Bass) for funk and pop
+561,Arp. & XGlite,,Finger Bass 2,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Finger Bass 2)
+562,Arp. & XGlite,,Modulated Bass,XGlite,"xglite, bass, fingered, electric",XGlite fingerstyle electric bass variation (Modulated Bass)
+563,Arp. & XGlite,,Pick Bass,XGlite,"xglite, bass, picked, rock",XGlite picked electric bass (Pick Bass) for rock tracks
+564,Arp. & XGlite,,Muted Pick Bass,XGlite,"xglite, bass, picked, rock",XGlite picked electric bass (Muted Pick Bass) for rock tracks
+565,Arp. & XGlite,,Fretless Bass 1,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Fretless Bass 1)
+566,Arp. & XGlite,,Fretless Bass 2,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Fretless Bass 2)
+567,Arp. & XGlite,,Fretless Bass 3,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Fretless Bass 3)
+568,Arp. & XGlite,,Fretless Bass 4,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Fretless Bass 4)
+569,Arp. & XGlite,,Synth Fretless,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Synth Fretless)
+570,Arp. & XGlite,,Smooth Fretless,XGlite,"xglite, bass, fretless, smooth, fusion",XGlite fretless bass variation (Smooth Fretless)
+571,Arp. & XGlite,,Slap Bass 1,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Slap Bass 1) for funk and pop
+572,Arp. & XGlite,,Resonant Slap,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Resonant Slap) for funk and pop
+573,Arp. & XGlite,,Punch Thumb Bass,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Punch Thumb Bass) for funk and pop
+574,Arp. & XGlite,,Slap Bass 2,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Slap Bass 2) for funk and pop
+575,Arp. & XGlite,,Velocity Switch Slap,XGlite,"xglite, bass, slap, funk",XGlite slap electric bass variation (Velocity Switch Slap) for funk and pop
+576,Arp. & XGlite,,Synth Bass 1,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Synth Bass 1) for dance and pop MIDI
+577,Arp. & XGlite,,Synth Bass 1 Dark,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Synth Bass 1 Dark) for dance and pop MIDI
+578,Arp. & XGlite,,Fast Resonant Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Fast Resonant Bass) for dance and pop MIDI
+579,Arp. & XGlite,,Acid Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Acid Bass) for dance and pop MIDI
+580,Arp. & XGlite,,Clavi Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Clavi Bass) for dance and pop MIDI
+581,Arp. & XGlite,,Techno Synth Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Techno Synth Bass) for dance and pop MIDI
+582,Arp. & XGlite,,Orbiter,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Orbiter) for dance and pop MIDI
+583,Arp. & XGlite,,Square Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Square Bass) for dance and pop MIDI
+584,Arp. & XGlite,,Rubber Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Rubber Bass) for dance and pop MIDI
+585,Arp. & XGlite,,Hammer,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Hammer) for dance and pop MIDI
+586,Arp. & XGlite,,Synth Bass 2,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Synth Bass 2) for dance and pop MIDI
+587,Arp. & XGlite,,Mellow Synth Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Mellow Synth Bass) for dance and pop MIDI
+588,Arp. & XGlite,,Sequenced Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Sequenced Bass) for dance and pop MIDI
+589,Arp. & XGlite,,Click Synth Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Click Synth Bass) for dance and pop MIDI
+590,Arp. & XGlite,,Synth Bass 2 Dark,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Synth Bass 2 Dark) for dance and pop MIDI
+591,Arp. & XGlite,,Smooth Synth Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Smooth Synth Bass) for dance and pop MIDI
+592,Arp. & XGlite,,Modular Synth Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (Modular Synth Bass) for dance and pop MIDI
+593,Arp. & XGlite,,DX Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (DX Bass) for dance and pop MIDI
+594,Arp. & XGlite,,X Wire Bass,XGlite,"xglite, bass, synth-bass, electronic",XGlite electronic synth bass variation (X Wire Bass) for dance and pop MIDI
+595,Arp. & XGlite,,Violin,XGlite,"xglite, strings, solo, classical",XGlite solo bowed string instrument (Violin)
+596,Arp. & XGlite,,Slow Violin,XGlite,"xglite, strings, solo, classical",XGlite solo bowed string instrument (Slow Violin)
+597,Arp. & XGlite,,Viola,XGlite,"xglite, strings, solo, classical",XGlite solo bowed string instrument (Viola)
+598,Arp. & XGlite,,Cello,XGlite,"xglite, strings, solo, classical",XGlite solo bowed string instrument (Cello)
+599,Arp. & XGlite,,Contrabass,XGlite,"xglite, strings, solo, classical",XGlite solo bowed string instrument (Contrabass)
+600,Arp. & XGlite,,Tremolo Strings,XGlite,"xglite, strings, tremolo, dramatic",XGlite bowed tremolo strings (Tremolo Strings)
+601,Arp. & XGlite,,Slow Tremolo Strings,XGlite,"xglite, strings, tremolo, dramatic",XGlite bowed tremolo strings (Slow Tremolo Strings)
+602,Arp. & XGlite,,Suspense Strings,XGlite,"xglite, strings, tremolo, dramatic",XGlite bowed tremolo strings (Suspense Strings)
+603,Arp. & XGlite,,Pizzicato Strings,XGlite,"xglite, strings, pizzicato, plucked",XGlite/GM plucked pizzicato strings
+604,Arp. & XGlite,,Orchestral Harp,XGlite,"xglite, harp, orchestral, plucked",XGlite/GM orchestral concert harp
+605,Arp. & XGlite,,Timpani,XGlite,"xglite, percussion, timpani, orchestral",XGlite/GM orchestral timpani
+606,Arp. & XGlite,,Strings 1,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Strings 1)
+607,Arp. & XGlite,,Stereo Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Stereo Strings)
+608,Arp. & XGlite,,Slow Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Slow Strings)
+609,Arp. & XGlite,,Arco Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Arco Strings)
+610,Arp. & XGlite,,60s Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (60s Strings)
+611,Arp. & XGlite,,Orchestra 1,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Orchestra 1)
+612,Arp. & XGlite,,Orchestra 2,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Orchestra 2)
+613,Arp. & XGlite,,Tremolo Orchestra,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Tremolo Orchestra)
+614,Arp. & XGlite,,Velocity Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Velocity Strings)
+615,Arp. & XGlite,,Strings 2,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Strings 2)
+616,Arp. & XGlite,,Stereo Slow Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Stereo Slow Strings)
+617,Arp. & XGlite,,Legato Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Legato Strings)
+618,Arp. & XGlite,,Warm Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Warm Strings)
+619,Arp. & XGlite,,Kingdom,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Kingdom)
+620,Arp. & XGlite,,70s Strings,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (70s Strings)
+621,Arp. & XGlite,,Strings 3,XGlite,"xglite, strings, ensemble, orchestral",XGlite string/orchestra ensemble variation (Strings 3)
+622,Arp. & XGlite,,Synth Strings 1,XGlite,"xglite, strings, synth-strings, pad",XGlite analog-style synth strings (Synth Strings 1)
+623,Arp. & XGlite,,Resonant Strings,XGlite,"xglite, strings, synth-strings, pad",XGlite analog-style synth strings (Resonant Strings)
+624,Arp. & XGlite,,Synth Strings 4,XGlite,"xglite, strings, synth-strings, pad",XGlite analog-style synth strings (Synth Strings 4)
+625,Arp. & XGlite,,Synth Strings 5,XGlite,"xglite, strings, synth-strings, pad",XGlite analog-style synth strings (Synth Strings 5)
+626,Arp. & XGlite,,Synth Strings 2,XGlite,"xglite, strings, synth-strings, pad",XGlite analog-style synth strings (Synth Strings 2)
+627,Arp. & XGlite,,Choir Aahs 1,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Choir Aahs 1)
+628,Arp. & XGlite,,Stereo Choir,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Stereo Choir)
+629,Arp. & XGlite,,Mellow Choir,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Mellow Choir)
+630,Arp. & XGlite,,Choir Aahs 2,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Choir Aahs 2)
+631,Arp. & XGlite,,Choir Strings,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Choir Strings)
+632,Arp. & XGlite,,Voice Oohs,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Voice Oohs)
+633,Arp. & XGlite,,Synth Voice 1,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Synth Voice 1)
+634,Arp. & XGlite,,Synth Voice 2,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Synth Voice 2)
+635,Arp. & XGlite,,Choral,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Choral)
+636,Arp. & XGlite,,Analog Voice,XGlite,"xglite, choir, vocal, pad",XGlite choir and synth-vocal pad variation (Analog Voice)
+637,Arp. & XGlite,,Orchestra Hit 1,XGlite,"xglite, orchestra-hit, stab, dramatic",XGlite orchestral/impact hit (Orchestra Hit 1) for dance and dramatic accents
+638,Arp. & XGlite,,Orchestra Hit 2,XGlite,"xglite, orchestra-hit, stab, dramatic",XGlite orchestral/impact hit (Orchestra Hit 2) for dance and dramatic accents
+639,Arp. & XGlite,,Impact,XGlite,"xglite, orchestra-hit, stab, dramatic",XGlite orchestral/impact hit (Impact) for dance and dramatic accents
+640,Arp. & XGlite,,Trumpet 1,XGlite,"xglite, trumpet, brass, solo",XGlite trumpet variation (Trumpet 1) for GM/XG horn parts
+641,Arp. & XGlite,,Trumpet 2,XGlite,"xglite, trumpet, brass, solo",XGlite trumpet variation (Trumpet 2) for GM/XG horn parts
+642,Arp. & XGlite,,Bright Trumpet,XGlite,"xglite, trumpet, brass, solo",XGlite trumpet variation (Bright Trumpet) for GM/XG horn parts
+643,Arp. & XGlite,,Warm Trumpet,XGlite,"xglite, trumpet, brass, solo",XGlite trumpet variation (Warm Trumpet) for GM/XG horn parts
+644,Arp. & XGlite,,Trombone 1,XGlite,"xglite, trombone, brass, solo",XGlite trombone variation (Trombone 1)
+645,Arp. & XGlite,,Trombone 2,XGlite,"xglite, trombone, brass, solo",XGlite trombone variation (Trombone 2)
+646,Arp. & XGlite,,Tuba 1,XGlite,"xglite, tuba, low-brass, march",XGlite tuba low-brass voice (Tuba 1)
+647,Arp. & XGlite,,Tuba 2,XGlite,"xglite, tuba, low-brass, march",XGlite tuba low-brass voice (Tuba 2)
+648,Arp. & XGlite,,Muted Trumpet,XGlite,"xglite, trumpet, brass, solo",XGlite trumpet variation (Muted Trumpet) for GM/XG horn parts
+649,Arp. & XGlite,,French Horn 1,XGlite,"xglite, french-horn, orchestral, brass",XGlite French horn voice (French Horn 1)
+650,Arp. & XGlite,,French Horn Solo,XGlite,"xglite, french-horn, orchestral, brass",XGlite French horn voice (French Horn Solo)
+651,Arp. & XGlite,,French Horn 2,XGlite,"xglite, french-horn, orchestral, brass",XGlite French horn voice (French Horn 2)
+652,Arp. & XGlite,,Horn Orchestra,XGlite,"xglite, french-horn, orchestral, brass",XGlite French horn voice (Horn Orchestra)
+653,Arp. & XGlite,,Brass Section 1,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Brass Section 1)
+654,Arp. & XGlite,,Trumpet & Trombone Section,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Trumpet & Trombone Section)
+655,Arp. & XGlite,,Brass Section 2,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Brass Section 2)
+656,Arp. & XGlite,,High Brass,XGlite,"xglite, brass, section, horns",XGlite brass section variation (High Brass)
+657,Arp. & XGlite,,Mellow Brass,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Mellow Brass)
+658,Arp. & XGlite,,Synth Brass 1,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Synth Brass 1)
+659,Arp. & XGlite,,Quack Brass,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Quack Brass)
+660,Arp. & XGlite,,Resonant Synth Brass,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Resonant Synth Brass)
+661,Arp. & XGlite,,Poly Brass,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Poly Brass)
+662,Arp. & XGlite,,Synth Brass 3,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Synth Brass 3)
+663,Arp. & XGlite,,Jump Brass,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Jump Brass)
+664,Arp. & XGlite,,Analog Velocity Brass 1,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Analog Velocity Brass 1)
+665,Arp. & XGlite,,Analog Brass 1,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Analog Brass 1)
+666,Arp. & XGlite,,Synth Brass 2,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Synth Brass 2)
+667,Arp. & XGlite,,Soft Brass,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Soft Brass)
+668,Arp. & XGlite,,Synth Brass 4,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Synth Brass 4)
+669,Arp. & XGlite,,Choir Brass,XGlite,"xglite, brass, section, horns",XGlite brass section variation (Choir Brass)
+670,Arp. & XGlite,,Analog Velocity Brass 2,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Analog Velocity Brass 2)
+671,Arp. & XGlite,,Analog Brass 2,XGlite,"xglite, brass, synth-brass, 80s",XGlite analog/FM synth brass variation (Analog Brass 2)
+672,Arp. & XGlite,,Soprano Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Soprano Sax) for GM/XG arrangements
+673,Arp. & XGlite,,Alto Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Alto Sax) for GM/XG arrangements
+674,Arp. & XGlite,,Sax Section,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Sax Section) for GM/XG arrangements
+675,Arp. & XGlite,,Hyper Alto Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Hyper Alto Sax) for GM/XG arrangements
+676,Arp. & XGlite,,Tenor Sax 1,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Tenor Sax 1) for GM/XG arrangements
+677,Arp. & XGlite,,Breathy Tenor Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Breathy Tenor Sax) for GM/XG arrangements
+678,Arp. & XGlite,,Soft Tenor Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Soft Tenor Sax) for GM/XG arrangements
+679,Arp. & XGlite,,Tenor Sax 2,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Tenor Sax 2) for GM/XG arrangements
+680,Arp. & XGlite,,Baritone Sax,XGlite,"xglite, saxophone, woodwind, jazz",XGlite saxophone voice (Baritone Sax) for GM/XG arrangements
+681,Arp. & XGlite,,Oboe,XGlite,"xglite, woodwind, reed, orchestral",XGlite orchestral reed woodwind (Oboe)
+682,Arp. & XGlite,,English Horn,XGlite,"xglite, woodwind, reed, orchestral",XGlite orchestral reed woodwind (English Horn)
+683,Arp. & XGlite,,Bassoon,XGlite,"xglite, woodwind, reed, orchestral",XGlite orchestral reed woodwind (Bassoon)
+684,Arp. & XGlite,,Clarinet,XGlite,"xglite, woodwind, reed, orchestral",XGlite orchestral reed woodwind (Clarinet)
+685,Arp. & XGlite,,Piccolo,XGlite,"xglite, flute, orchestral, woodwind",XGlite orchestral flute/piccolo (Piccolo)
+686,Arp. & XGlite,,Flute,XGlite,"xglite, flute, orchestral, woodwind",XGlite orchestral flute/piccolo (Flute)
+687,Arp. & XGlite,,Recorder,XGlite,"xglite, flute, folk, airy",XGlite airy flute/whistle voice (Recorder)
+688,Arp. & XGlite,,Pan Flute,XGlite,"xglite, flute, folk, airy",XGlite airy flute/whistle voice (Pan Flute)
+689,Arp. & XGlite,,Blown Bottle,XGlite,"xglite, flute, folk, airy",XGlite airy flute/whistle voice (Blown Bottle)
+690,Arp. & XGlite,,Shakuhachi,XGlite,"xglite, world, japanese, shakuhachi, flute",XGlite breathy Japanese bamboo Shakuhachi end-blown flute
+691,Arp. & XGlite,,Whistle,XGlite,"xglite, flute, folk, airy",XGlite airy flute/whistle voice (Whistle)
+692,Arp. & XGlite,,Ocarina,XGlite,"xglite, flute, folk, airy",XGlite airy flute/whistle voice (Ocarina)
+693,Arp. & XGlite,,Square Lead 1,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Square Lead 1)
+694,Arp. & XGlite,,Square Lead 2,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Square Lead 2)
+695,Arp. & XGlite,,LM Square,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (LM Square)
+696,Arp. & XGlite,,Hollow,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Hollow)
+697,Arp. & XGlite,,Shroud,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Shroud)
+698,Arp. & XGlite,,Mellow,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Mellow)
+699,Arp. & XGlite,,Solo Sine,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Solo Sine)
+700,Arp. & XGlite,,Sine Lead,XGlite,"xglite, synth, lead, square-sine",XGlite square/sine wave synth lead (Sine Lead)
+701,Arp. & XGlite,,Sawtooth Lead 1,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Sawtooth Lead 1)
+702,Arp. & XGlite,,Sawtooth Lead 2,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Sawtooth Lead 2)
+703,Arp. & XGlite,,Thick Sawtooth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Thick Sawtooth)
+704,Arp. & XGlite,,Dynamic Sawtooth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Dynamic Sawtooth)
+705,Arp. & XGlite,,Digital Sawtooth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Digital Sawtooth)
+706,Arp. & XGlite,,Big Lead,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Big Lead)
+707,Arp. & XGlite,,Heavy Synth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Heavy Synth)
+708,Arp. & XGlite,,Waspy Synth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Waspy Synth)
+709,Arp. & XGlite,,Pulse Sawtooth,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Pulse Sawtooth)
+710,Arp. & XGlite,,Dr. Lead,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Dr. Lead)
+711,Arp. & XGlite,,Velocity Lead,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Velocity Lead)
+712,Arp. & XGlite,,Sequenced Analog,XGlite,"xglite, synth, lead, saw",XGlite sawtooth/analog synth lead (Sequenced Analog)
+713,Arp. & XGlite,,Calliope Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Calliope Lead)
+714,Arp. & XGlite,,Pure Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Pure Lead)
+715,Arp. & XGlite,,Chiff Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Chiff Lead)
+716,Arp. & XGlite,,Rubby,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Rubby)
+717,Arp. & XGlite,,Charang Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Charang Lead)
+718,Arp. & XGlite,,Distorted Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Distorted Lead)
+719,Arp. & XGlite,,Wire Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Wire Lead)
+720,Arp. & XGlite,,Voice Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Voice Lead)
+721,Arp. & XGlite,,Synth Aahs,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Synth Aahs)
+722,Arp. & XGlite,,Vox Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Vox Lead)
+723,Arp. & XGlite,,Fifths Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Fifths Lead)
+724,Arp. & XGlite,,Big Five,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Big Five)
+725,Arp. & XGlite,,Bass & Lead,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Bass & Lead)
+726,Arp. & XGlite,,Big & Low,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Big & Low)
+727,Arp. & XGlite,,Fat & Perky,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Fat & Perky)
+728,Arp. & XGlite,,Soft Whirl,XGlite,"xglite, synth, lead, electronic",XGlite synthesizer lead variation (Soft Whirl)
+729,Arp. & XGlite,,New Age Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (New Age Pad) for sustained harmonic beds
+730,Arp. & XGlite,,Fantasy,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Fantasy) for sustained harmonic beds
+731,Arp. & XGlite,,Warm Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Warm Pad) for sustained harmonic beds
+732,Arp. & XGlite,,Thick Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Thick Pad) for sustained harmonic beds
+733,Arp. & XGlite,,Soft Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Soft Pad) for sustained harmonic beds
+734,Arp. & XGlite,,Sine Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Sine Pad) for sustained harmonic beds
+735,Arp. & XGlite,,Horn Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Horn Pad) for sustained harmonic beds
+736,Arp. & XGlite,,Rotary Strings,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Rotary Strings) for sustained harmonic beds
+737,Arp. & XGlite,,Poly Synth Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Poly Synth Pad) for sustained harmonic beds
+738,Arp. & XGlite,,Poly Pad 80,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Poly Pad 80) for sustained harmonic beds
+739,Arp. & XGlite,,Click Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Click Pad) for sustained harmonic beds
+740,Arp. & XGlite,,Analog Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Analog Pad) for sustained harmonic beds
+741,Arp. & XGlite,,Square Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Square Pad) for sustained harmonic beds
+742,Arp. & XGlite,,Choir Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Choir Pad) for sustained harmonic beds
+743,Arp. & XGlite,,Heaven,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Heaven) for sustained harmonic beds
+744,Arp. & XGlite,,Itopia,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Itopia) for sustained harmonic beds
+745,Arp. & XGlite,,CC Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (CC Pad) for sustained harmonic beds
+746,Arp. & XGlite,,Bowed Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Bowed Pad) for sustained harmonic beds
+747,Arp. & XGlite,,Glacier,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Glacier) for sustained harmonic beds
+748,Arp. & XGlite,,Glass Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Glass Pad) for sustained harmonic beds
+749,Arp. & XGlite,,Metallic Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Metallic Pad) for sustained harmonic beds
+750,Arp. & XGlite,,Tine Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Tine Pad) for sustained harmonic beds
+751,Arp. & XGlite,,Pan Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Pan Pad) for sustained harmonic beds
+752,Arp. & XGlite,,Halo Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Halo Pad) for sustained harmonic beds
+753,Arp. & XGlite,,Sweep Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Sweep Pad) for sustained harmonic beds
+754,Arp. & XGlite,,Shwimmer,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Shwimmer) for sustained harmonic beds
+755,Arp. & XGlite,,Converge,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Converge) for sustained harmonic beds
+756,Arp. & XGlite,,Polar Pad,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Polar Pad) for sustained harmonic beds
+757,Arp. & XGlite,,Celestial,XGlite,"xglite, synth, pad, ambient",XGlite lush synthesizer pad (Celestial) for sustained harmonic beds
+758,Arp. & XGlite,,Rain,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Rain)
+759,Arp. & XGlite,,Clavi Pad,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Clavi Pad)
+760,Arp. & XGlite,,Harmo Rain,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Harmo Rain)
+761,Arp. & XGlite,,African Wind,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (African Wind)
+762,Arp. & XGlite,,Carib,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Carib)
+763,Arp. & XGlite,,Sound Track,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Sound Track)
+764,Arp. & XGlite,,Prologue,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Prologue)
+765,Arp. & XGlite,,Ancestral,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Ancestral)
+766,Arp. & XGlite,,Crystal,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Crystal)
+767,Arp. & XGlite,,Synth Drum Comp,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Synth Drum Comp)
+768,Arp. & XGlite,,Popcorn,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Popcorn)
+769,Arp. & XGlite,,Tiny Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Tiny Bells)
+770,Arp. & XGlite,,Round Glockenspiel,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Round Glockenspiel)
+771,Arp. & XGlite,,Glockenspiel Chimes,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Glockenspiel Chimes)
+772,Arp. & XGlite,,Clear Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Clear Bells)
+773,Arp. & XGlite,,Chorus Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Chorus Bells)
+774,Arp. & XGlite,,Synth Mallet,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Synth Mallet)
+775,Arp. & XGlite,,Soft Crystal,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Soft Crystal)
+776,Arp. & XGlite,,Loud Glockenspiel,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Loud Glockenspiel)
+777,Arp. & XGlite,,Christmas Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Christmas Bells)
+778,Arp. & XGlite,,Vibraphone Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Vibraphone Bells)
+779,Arp. & XGlite,,Digital Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Digital Bells)
+780,Arp. & XGlite,,Air Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Air Bells)
+781,Arp. & XGlite,,Bell Harp,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Bell Harp)
+782,Arp. & XGlite,,Gamelimba,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Gamelimba)
+783,Arp. & XGlite,,Atmosphere,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Atmosphere)
+784,Arp. & XGlite,,Warm Atmosphere,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Warm Atmosphere)
+785,Arp. & XGlite,,Hollow Release,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Hollow Release)
+786,Arp. & XGlite,,Nylon Electric Piano,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Nylon Electric Piano)
+787,Arp. & XGlite,,Nylon Harp,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Nylon Harp)
+788,Arp. & XGlite,,Harp Vox,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Harp Vox)
+789,Arp. & XGlite,,Atmosphere Pad,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Atmosphere Pad)
+790,Arp. & XGlite,,Planet,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Planet)
+791,Arp. & XGlite,,Brightness,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Brightness)
+792,Arp. & XGlite,,Fantasy Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Fantasy Bells)
+793,Arp. & XGlite,,Smokey,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Smokey)
+794,Arp. & XGlite,,Goblins,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Goblins)
+795,Arp. & XGlite,,Goblins Synth,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Goblins Synth)
+796,Arp. & XGlite,,Creeper,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Creeper)
+797,Arp. & XGlite,,Ring Pad,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Ring Pad)
+798,Arp. & XGlite,,Ritual,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Ritual)
+799,Arp. & XGlite,,To Heaven,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (To Heaven)
+800,Arp. & XGlite,,Night,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Night)
+801,Arp. & XGlite,,Glisten,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Glisten)
+802,Arp. & XGlite,,Bell Choir,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Bell Choir)
+803,Arp. & XGlite,,Echoes 1,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Echoes 1)
+804,Arp. & XGlite,,Echoes 2,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Echoes 2)
+805,Arp. & XGlite,,Echo Pan,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Echo Pan)
+806,Arp. & XGlite,,Echo Bells,XGlite,"xglite, synth, bell-pad, chime",XGlite crystalline bell/mallet synth texture (Echo Bells)
+807,Arp. & XGlite,,Big Pan,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Big Pan)
+808,Arp. & XGlite,,Synth Piano,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Synth Piano)
+809,Arp. & XGlite,,Creation,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Creation)
+810,Arp. & XGlite,,Stardust,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Stardust)
+811,Arp. & XGlite,,Resonant & Panning,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Resonant & Panning)
+812,Arp. & XGlite,,Sci-Fi,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Sci-Fi)
+813,Arp. & XGlite,,Starz,XGlite,"xglite, synth, pad-fx, atmospheric",XGlite atmospheric synth effect/pad (Starz)
+814,Arp. & XGlite,,Banjo,XGlite,"xglite, world, banjo, plucked",XGlite banjo voice (Banjo)
+815,Arp. & XGlite,,Muted Banjo,XGlite,"xglite, world, banjo, plucked",XGlite banjo voice (Muted Banjo)
+816,Arp. & XGlite,,Shanai,XGlite,"xglite, world, indian, middle-eastern",XGlite traditional South/West Asian melodic voice (Shanai)
+817,Arp. & XGlite,,Tamboura,XGlite,"xglite, world, indian, middle-eastern",XGlite traditional South/West Asian melodic voice (Tamboura)
+818,Arp. & XGlite,,Santur,XGlite,"xglite, world, indian, middle-eastern",XGlite traditional South/West Asian melodic voice (Santur)
+819,Arp. & XGlite,,Tinkle Bell,XGlite,"xglite, percussion, bells, chime",XGlite high bell percussion (Tinkle Bell)
+820,Arp. & XGlite,,Bonang,XGlite,"xglite, world, gamelan, gongs, percussion",XGlite Southeast Asian gamelan/bell percussion (Bonang)
+821,Arp. & XGlite,,Altair,XGlite,"xglite, percussion, bells, chime",XGlite high bell percussion (Altair)
+822,Arp. & XGlite,,Gamelan Gongs,XGlite,"xglite, world, gamelan, gongs, percussion",XGlite Southeast Asian gamelan/bell percussion (Gamelan Gongs)
+823,Arp. & XGlite,,Stereo Gamelan Gongs,XGlite,"xglite, world, gamelan, gongs, percussion",XGlite Southeast Asian gamelan/bell percussion (Stereo Gamelan Gongs)
+824,Arp. & XGlite,,Rama Cymbal,XGlite,"xglite, world, gamelan, gongs, percussion",XGlite Southeast Asian gamelan/bell percussion (Rama Cymbal)
+825,Arp. & XGlite,,Asian Bells,XGlite,"xglite, world, gamelan, gongs, percussion",XGlite Southeast Asian gamelan/bell percussion (Asian Bells)
+826,Arp. & XGlite,,Agogo,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Agogo)
+827,Arp. & XGlite,,Steel Drums,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Steel Drums)
+828,Arp. & XGlite,,Glass Percussion,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Glass Percussion)
+829,Arp. & XGlite,,Thai Bells,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Thai Bells)
+830,Arp. & XGlite,,Woodblock,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Woodblock)
+831,Arp. & XGlite,,Castanets,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Castanets)
+832,Arp. & XGlite,,Taiko Drum,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Taiko Drum)
+833,Arp. & XGlite,,Gran Cassa,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Gran Cassa)
+834,Arp. & XGlite,,Melodic Tom 1,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Melodic Tom 1)
+835,Arp. & XGlite,,Melodic Tom 2,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Melodic Tom 2)
+836,Arp. & XGlite,,Real Tom,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Real Tom)
+837,Arp. & XGlite,,Rock Tom,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Rock Tom)
+838,Arp. & XGlite,,Synth Drum,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Synth Drum)
+839,Arp. & XGlite,,Analog Tom,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Analog Tom)
+840,Arp. & XGlite,,Electronic Percussion,XGlite,"xglite, percussion, drums, melodic-perc",XGlite pitched drum and percussion voice (Electronic Percussion)
+841,Arp. & XGlite,,Reverse Cymbal,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Reverse Cymbal)
+842,Arp. & XGlite,,Fret Noise,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (Fret Noise) for realistic MIDI tracks
+843,Arp. & XGlite,,Breath Noise,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (Breath Noise) for realistic MIDI tracks
+844,Arp. & XGlite,,Seashore,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Seashore)
+845,Arp. & XGlite,,Bird Tweet 1,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Bird Tweet 1)
+846,Arp. & XGlite,,Telephone Ring 1,XGlite,"xglite, sfx, household, foley",XGlite foley sound effect (Telephone Ring 1) for theatrical cues and SMF playback
+847,Arp. & XGlite,,Helicopter,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Helicopter)
+848,Arp. & XGlite,,Applause,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Applause)
+849,Arp. & XGlite,,Gunshot,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Gunshot)
+850,Arp. & XGlite,,Cutting Noise 1,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (Cutting Noise 1) for realistic MIDI tracks
+851,Arp. & XGlite,,Cutting Noise 2,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (Cutting Noise 2) for realistic MIDI tracks
+852,Arp. & XGlite,,String Slap,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (String Slap) for realistic MIDI tracks
+853,Arp. & XGlite,,Flute Key Click,XGlite,"xglite, sfx, instrument-noise, foley",XGlite instrument performance noise (Flute Key Click) for realistic MIDI tracks
+854,Arp. & XGlite,,Shower,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Shower)
+855,Arp. & XGlite,,Thunder,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Thunder)
+856,Arp. & XGlite,,Wind,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Wind)
+857,Arp. & XGlite,,Stream,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Stream)
+858,Arp. & XGlite,,Bubble,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Bubble)
+859,Arp. & XGlite,,Feed,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Feed)
+860,Arp. & XGlite,,Dog,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Dog)
+861,Arp. & XGlite,,Horse,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Horse)
+862,Arp. & XGlite,,Bird Tweet 2,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Bird Tweet 2)
+863,Arp. & XGlite,,Maou,XGlite,"xglite, sfx, animal, foley",XGlite animal vocalization sound effect (Maou)
+864,Arp. & XGlite,,Phone Call,XGlite,"xglite, sfx, household, foley",XGlite foley sound effect (Phone Call) for theatrical cues and SMF playback
+865,Arp. & XGlite,,Door Squeak,XGlite,"xglite, sfx, household, foley",XGlite foley sound effect (Door Squeak) for theatrical cues and SMF playback
+866,Arp. & XGlite,,Door Slam,XGlite,"xglite, sfx, household, foley",XGlite foley sound effect (Door Slam) for theatrical cues and SMF playback
+867,Arp. & XGlite,,Scratch Cut,XGlite,"xglite, sfx, dj-scratch, hip-hop",XGlite DJ turntable scratch effect (Scratch Cut)
+868,Arp. & XGlite,,Scratch Split,XGlite,"xglite, sfx, dj-scratch, hip-hop",XGlite DJ turntable scratch effect (Scratch Split)
+869,Arp. & XGlite,,Wind Chime,XGlite,"xglite, sfx, nature, weather, ambient",XGlite nature/water environmental sound effect (Wind Chime)
+870,Arp. & XGlite,,Telephone Ring 2,XGlite,"xglite, sfx, household, foley",XGlite foley sound effect (Telephone Ring 2) for theatrical cues and SMF playback
+871,Arp. & XGlite,,Car Engine Ignition,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Car Engine Ignition)
+872,Arp. & XGlite,,Car Tires Squeal,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Car Tires Squeal)
+873,Arp. & XGlite,,Car Passing,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Car Passing)
+874,Arp. & XGlite,,Car Crash,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Car Crash)
+875,Arp. & XGlite,,Siren,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Siren)
+876,Arp. & XGlite,,Train,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Train)
+877,Arp. & XGlite,,Jet Plane,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Jet Plane)
+878,Arp. & XGlite,,Starship,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Starship)
+879,Arp. & XGlite,,Burst,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Burst)
+880,Arp. & XGlite,,Roller Coaster,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Roller Coaster)
+881,Arp. & XGlite,,Submarine,XGlite,"xglite, sfx, vehicle, cinematic",XGlite vehicle and transport sound effect (Submarine)
+882,Arp. & XGlite,,Laugh,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Laugh)
+883,Arp. & XGlite,,Scream,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Scream)
+884,Arp. & XGlite,,Punch,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Punch)
+885,Arp. & XGlite,,Heartbeat,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Heartbeat)
+886,Arp. & XGlite,,Footsteps,XGlite,"xglite, sfx, human, foley",XGlite human/crowd foley sound effect (Footsteps)
+887,Arp. & XGlite,,Machine Gun,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Machine Gun)
+888,Arp. & XGlite,,Laser Gun,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Laser Gun)
+889,Arp. & XGlite,,Explosion,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Explosion)
+890,Arp. & XGlite,,Firework,XGlite,"xglite, sfx, impact, action",XGlite dramatic action impact sound effect (Firework)

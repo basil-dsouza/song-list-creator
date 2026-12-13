@@ -1,0 +1,309 @@
+slotNumber,bankCategory,bankPage,name,styleClass,genre,subGenre,timeSig,feel,defaultBpm,bpmMin,bpmMax,energyTags,notes
+,Pop&Rock,,Cool8Beat,,Pop,Smooth 8-Beat Pop,4/4,straight,104,86,122,"smooth, laid-back, clean, midtempo","Polished, relaxed 8-beat studio pop groove for soft rock and adult contemporary"
+,Pop&Rock,,8BeatModern,,Pop,Modern 8-Beat Pop,4/4,straight,112,92,132,"versatile, clean, modern, midtempo",Clean contemporary 8-beat pop backing suited for everyday chart pop songs
+,Pop&Rock,,60's8Beat,,Pop,60s Vintage Pop,4/4,straight,128,108,146,"retro, 60s, upbeat, nostalgic",Bright 1960s beat-era pop arrangement with crisp drums and vintage guitar
+,Pop&Rock,,70's8Beat,,Pop,70s AM Gold Pop,4/4,straight,116,98,134,"retro, 70s, warm, melodic",Warm 1970s studio 8-beat pop backing with electric piano and acoustic strumming
+,Pop&Rock,,BubblegumPop,,Pop,60s Bubblegum Pop,4/4,straight,130,112,148,"cheerful, bouncy, 60s, fun","Playful, hooky late-60s bubblegum pop rhythm with handclaps and tambourine"
+,Pop&Rock,,60'sGuitarPop,,Pop,60s Guitar Pop,4/4,straight,136,116,156,"retro, 60s, jangle, upbeat",Jangly 1960s British Invasion guitar-pop backing for lively beat classics
+,Pop&Rock,,BritPopSwing,,Pop,90s Britpop,4/4,swing,114,96,132,"bouncy, 90s, uk, guitar",Lightly swung British guitar-pop groove suited for 90s Britpop and indie anthems
+,Pop&Rock,,Unplugged,,Folk & Acoustic,Acoustic Unplugged Pop,4/4,straight,98,82,116,"acoustic, intimate, warm, guitar",Stripped-down MTV-Unplugged-style acoustic guitar and light percussion groove
+,Pop&Rock,,Rock,,Rock,Classic Straight Rock,4/4,straight,124,104,144,"driving, guitar, energetic, classic",Solid four-on-the-snare straight rock rhythm with overdriven guitars and bass
+,Pop&Rock,,RockShuffle,,Rock,Classic Rock Shuffle,4/4,shuffle,128,110,148,"upbeat, driving, shuffle, guitar",Driving half-time/medium rock shuffle backing with punchy drums and rhythm guitar
+,Pop&Rock,,SouthernRock,,Rock,70s Southern Rock,4/4,straight,118,100,138,"gritty, 70s, roots, guitar",Earthy twin-guitar and honky-tonk piano Southern rock groove
+,Pop&Rock,,SoftRock,,Rock,70s/80s Soft Rock,4/4,straight,108,90,126,"smooth, melodic, warm, 70s",Easygoing West Coast soft-rock backing with clean guitars and warm keys
+,Pop&Rock,,8Beat,,Pop,Standard 8-Beat,4/4,straight,116,94,138,"classic, versatile, steady, clean",Foundational all-purpose straight 8-beat pop-rock accompaniment
+,Pop&Rock,,HeartBeat,,Rock,80s Heartland Rock,4/4,straight,126,108,144,"driving, 80s, anthemic, guitar",Driving American heartland rock pulse suited for Petty/Springsteen-style songs
+,Pop&Rock,,GuitarPop,,Pop,Acoustic-Electric Guitar Pop,4/4,straight,120,102,138,"bright, guitar, upbeat, clean",Crisp strummed guitar-driven pop backing for upbeat radio songs
+,Pop&Rock,,RockBallad,,Rock,Arena Rock Ballad,4/4,straight,76,62,92,"emotional, slow, anthemic, guitar","Slow, expressive rock ballad building from clean arpeggios to full-band power"
+,Pop&Rock,,HardRock,,Rock,Classic Hard Rock,4/4,straight,132,112,152,"heavy, driving, distortion, energetic",High-energy hard rock backing with crunchy power chords and heavy drums
+,Pop&Rock,,JazzPop,,Pop,Sophisti-Pop / Jazz-Pop,4/4,straight,106,88,124,"smooth, jazzy, polished, sophisticated",Sleek Steely Dan/Sade-inspired jazz-pop groove with Fender Rhodes and clean guitar
+,Pop&Rock,,FusionShuffle,,Jazz & Swing,Jazz-Rock Fusion Shuffle,4/4,shuffle,116,98,134,"groovy, tight, 80s, shuffle",Crisp Toto/Rosanna-style half-time studio shuffle with tight ghost-note snare
+,Pop&Rock,,PopShuffle,,Pop,Upbeat Pop Shuffle,4/4,shuffle,122,104,142,"bouncy, cheerful, shuffle, upbeat",Bouncy medium-uptempo pop shuffle ideal for lighthearted 70s/80s hits
+,Pop&Rock,,60'sRock1,,Rock,60s Beat Rock,4/4,straight,140,120,160,"retro, 60s, lively, guitar",Energetic mid-60s Merseybeat and garage-rock guitar rhythm
+,Pop&Rock,,60'sRock2,,Rock,Late-60s Classic Rock,4/4,straight,126,108,146,"retro, 60s, groovy, classic",Grittier late-60s rhythm-and-rock groove with combo organ and electric guitar
+,Pop&Rock,,J-PopHit1,,Pop,Upbeat J-Pop,4/4,straight,128,110,146,"bright, energetic, polished, pop","Bright, hook-driven Japanese chart-pop arrangement with lively synths and brass"
+,Pop&Rock,,J-PopHit2,,Pop,Midtempo J-Pop,4/4,straight,114,96,132,"melodic, clean, modern, upbeat",Polished midtempo J-Pop groove with crisp 16th-note subdivisions and piano
+,Pop&Rock,,RootRock,,Rock,Americana Roots Rock,4/4,straight,122,104,140,"earthy, roots, organic, guitar","Organic roots-rock rhythm blending acoustic strumming, organ, and crunchy electric fills"
+,Ballad,,8BeatAdria,,Ballad,Mediterranean Pop Ballad,4/4,straight,96,80,114,"melodic, european, warm, acoustic",Gentle Adriatic/Mediterranean 8-beat ballad with warm acoustic guitars and strings
+,Ballad,,8BeatBallad,,Ballad,Classic 8-Beat Ballad,4/4,straight,78,64,94,"warm, steady, classic, versatile",Dependable straight 8-beat slow ballad for classic pop standards and worship
+,Ballad,,EasyBallad,,Ballad,Easy-Listening Ballad,4/4,straight,74,60,88,"gentle, soft, relaxed, smooth","Soft, unobtrusive easy-listening ballad with gentle brushes and lush pads"
+,Ballad,,EPBallad,,Ballad,80s/90s Electric Piano Ballad,4/4,straight,72,58,88,"warm, 80s, epiano, intimate",Shimmering DX/tine electric piano ballad tailored for adult-contemporary love songs
+,Ballad,,LoveSong,,Ballad,Romantic Pop Ballad,4/4,straight,70,58,86,"romantic, lush, emotional, strings","Tender romantic ballad featuring sweeping strings, piano arpeggios, and soft drums"
+,Ballad,,PowerBallad,,Ballad,80s Arena Power Ballad,4/4,straight,74,60,90,"anthemic, 80s, dramatic, big-drums","Grand 80s power ballad with gated snare, piano chords, and soaring chorus builds"
+,Ballad,,EpicBallad,,Ballad,Cinematic Soundtrack Ballad,4/4,straight,68,56,84,"cinematic, grand, lush, orchestral",Sweeping Celine/Whitney-style cinematic ballad with orchestral swells and deep bass
+,Ballad,,70'sPopBallad,,Ballad,70s Singer-Songwriter Ballad,4/4,straight,76,62,92,"retro, 70s, warm, piano",Warm 1970s piano-and-acoustic soft-rock ballad inspired by Elton John and Carpenters
+,Ballad,,GuitarBallad,,Ballad,Acoustic Guitar Ballad,4/4,straight,76,62,92,"acoustic, fingerpicked, intimate, warm",Intimate fingerpicked steel-string guitar ballad for heartfelt solo vocals
+,Ballad,,AnalogBallad,,Ballad,80s Synth Ballad,4/4,straight,80,66,96,"retro, 80s, synth, atmospheric",Moody 1980s analog synth-pad and electronic-drum ballad
+,Ballad,,6-8SlowRock1,,Ballad,6/8 Vintage Slow Rock,6/8,triplet,68,54,82,"retro, 50s, soulful, swaying",Classic 50s/60s 6/8 slow-dance rock ballad with triplet piano and clean guitar
+,Ballad,,6-8SlowRock2,,Ballad,6/8 Soul-Pop Ballad,6/8,triplet,72,58,86,"swaying, warm, emotional, classic",Richer 6/8 slow-rock arrangement with warm organ pad and expressive bass
+,Ballad,,6-8Modern,,Ballad,Contemporary 6/8 Ballad,6/8,triplet,74,60,88,"modern, worship, emotional, flowing",Polished modern 6/8 pop and contemporary worship ballad with spacious guitars
+,Ballad,,6-8Orchestral,,Ballad,Orchestral 6/8 Ballad,6/8,triplet,66,54,80,"orchestral, cinematic, lush, sweeping",Lush symphonic 6/8 ballad suited for inspirational anthems and musical theatre
+,Ballad,,12-8Ballad,,Ballad,12/8 Soul Ballad,12/8,triplet,64,52,78,"soulful, slow, gospel, expressive",Deeply expressive 12/8 rhythm-and-blues/gospel ballad groove
+,Ballad,,Chillout,,Dance & Electronic,Ambient Chillout,4/4,straight,86,72,102,"chill, atmospheric, lounge, modern",Downtempo electronic chillout groove with airy pads and laid-back percussion
+,Ballad,,NewR&BBallad,,R&B & Soul,90s/00s Contemporary R&B Ballad,4/4,straight,68,56,84,"smooth, soulful, groove, 90s",Silky turn-of-the-millennium R&B slow jam with crisp rimshot beat and warm Rhodes
+,Ballad,,ChartBallad,,Ballad,90s/00s Chart Pop Ballad,4/4,straight,76,64,92,"polished, radio, emotional, pop",Radio-polished modern pop ballad with tight programmed drums and acoustic guitar
+,Ballad,,Slow&Easy,,Ballad,Laid-Back Lounge Ballad,4/4,straight,72,58,86,"relaxed, smooth, lounge, gentle","Unhurried, silky lounge ballad for late-night standards and soft vocals"
+,Ballad,,16Beat,,Pop,Midtempo 16-Beat Groove,4/4,straight,92,76,108,"smooth, 16-beat, groovy, studio",Crisp 16th-note hi-hat midtempo groove bridging pop ballads and West Coast soul
+,Ballad,,PopBallad,,Ballad,Standard Pop Ballad,4/4,straight,76,62,92,"versatile, melodic, clean, classic","Balanced all-purpose 4/4 pop ballad suited for pop, hymns, and standards"
+,Ballad,,16BeatBallad,,Ballad,16-Beat Studio Ballad,4/4,straight,70,58,86,"smooth, intricate, studio, lush","Refined 16-beat studio ballad with subtle ghost notes, warm electric piano, and strings"
+,Ballad,,OrganBallad,,Ballad,Soulful Organ Ballad,4/4,straight,72,58,88,"warm, organ, soulful, church","Warm tonewheel organ-led slow ballad ideal for hymns, Procol Harum classics, and soul"
+,Ballad,,PianoBallad,,Ballad,Acoustic Piano Ballad,4/4,straight,72,58,88,"intimate, piano, lyrical, warm",Piano-centered ballad arrangement leaving ample space for expressive right-hand solos
+,Ballad,,RomanticBallad,,Ballad,Lush String Ballad,4/4,straight,68,56,84,"romantic, tender, strings, dreamy","Dreamy, string-cushioned romantic ballad for weddings and timeless love songs"
+,Ballad,,GuitarSerenade,,Folk & Acoustic,Nylon Guitar Serenade,4/4,straight,78,64,94,"nylon-guitar, gentle, romantic, acoustic",Delicate nylon-string guitar serenade with soft percussion and warm bass
+,Ballad,,PopPianoBallad,,Ballad,Contemporary Piano Pop Ballad,4/4,straight,78,64,94,"modern, piano, radio, heartfelt",Modern piano-driven chart ballad with steady pulse and emotional chorus lift
+,Ballad,,AcousticBallad,,Folk & Acoustic,Acoustic Singer-Songwriter Ballad,4/4,straight,80,66,96,"organic, acoustic, folk-pop, warm","Natural acoustic guitar, shaker, and warm bass backing for folk-pop ballads"
+,Dance,,Ibiza2004,,Dance & Electronic,Balearic Uplifting Trance,4/4,straight,136,124,146,"energetic, club, trance, euphoric",Euphoric early-2000s Ibiza club trance pulse with driving off-beat bass and supersaws
+,Dance,,Ibiza2002,,Dance & Electronic,Melodic Ibiza Trance,4/4,straight,134,122,144,"club, trance, driving, atmospheric",Classic Balearic melodic trance rhythm with pulsing arpeggios and four-on-the-floor kick
+,Dance,,EuroTrance,,Dance & Electronic,90s/00s Eurotrance,4/4,straight,138,126,148,"high-energy, anthem, rave, synth",High-energy European vocal-trance anthem beat with rolling synth bass
+,Dance,,RetroPop,,Pop,80s Synth-Pop / Euro-Disco,4/4,straight,122,108,136,"retro, 80s, synth-pop, upbeat",Catchy 1980s synth-pop and Euro-disco groove with punchy electronic drums
+,Dance,,NewR&B,,R&B & Soul,2000s Urban R&B,4/4,straight,96,82,110,"groovy, urban, smooth, modern",Syncopated early-2000s R&B groove with tight kick-snare pocket and synth hooks
+,Dance,,NewHipHop,,R&B & Soul,2000s Club Hip-Hop,4/4,straight,94,80,108,"urban, bouncy, sub-bass, punchy",Punchy modern hip-hop beat with heavy low-end bounce and crisp percussion
+,Dance,,ClassicHipHop,,R&B & Soul,90s Boom-Bap Hip-Hop,4/4,swing,92,78,106,"old-school, 90s, groovy, head-nod",Laid-back 90s old-school hip-hop breakbeat with swung 16th-note pocket
+,Dance,,LatinDJ's,,Dance & Electronic,Latin House / Club Pop,4/4,latin,126,114,138,"festive, club, latin-house, upbeat","Upbeat club-dance beat fused with Latin congas, brass stabs, and piano montunos"
+,Dance,,DiscoHouse,,Dance & Electronic,Filter Disco House,4/4,straight,124,112,134,"funky, club, disco, upbeat",Funky disco-infused house groove with octave basslines and crisp hi-hats
+,Dance,,DreamDance,,Dance & Electronic,90s Dream Trance,4/4,straight,134,122,144,"dreamy, piano-trance, 90s, uplifting",Robert Miles-inspired 90s dream-dance rhythm pairing piano melodies over a trance beat
+,Dance,,FrenchHouse,,Dance & Electronic,French Touch House,4/4,straight,124,112,134,"funky, filtered, groovy, club",Pumping French-touch house groove with filtered disco chords and funky bass
+,Dance,,TechnoParty,,Dance & Electronic,90s Eurodance / Techno,4/4,straight,136,124,148,"rave, party, high-energy, 90s",High-octane 90s Euro-techno party beat for crowd-pleasing dance hooks
+,Dance,,DiscoPhilly,,Dance & Electronic,70s Philadelphia Disco,4/4,straight,120,108,132,"lush, 70s, strings, disco",Sophisticated 70s Philly-soul disco arrangement with sweeping strings and 16th hi-hats
+,Dance,,70'sDiscoFunk,,R&B & Soul,70s Disco-Funk,4/4,straight,114,100,126,"funky, 70s, groove, wah-guitar","Syncopated 1970s disco-funk groove with slap/finger bass, wah guitar, and horns"
+,Dance,,70'sDisco1,,Dance & Electronic,Classic 70s Disco,4/4,straight,122,110,134,"retro, 70s, dancefloor, bright",Classic Studio 54 four-on-the-floor disco backing with rhythm guitar and strings
+,Dance,,70'sDisco2,,Dance & Electronic,70s Euro-Disco,4/4,straight,124,112,136,"driving, 70s, disco, synth",Driving late-70s Euro-disco beat suited for ABBA/Boney M/Donna Summer classics
+,Dance,,80'sDisco,,Dance & Electronic,80s Post-Disco / Boogie,4/4,straight,118,104,130,"retro, 80s, synth-funk, danceable",Punchy 1980s synth-boogie dance groove with drum machines and slap/synth bass
+,Dance,,DiscoChocolate,,Dance & Electronic,70s Soul-Disco,4/4,straight,116,102,128,"groovy, 70s, funky, brass","Warm, horn-punctuated 70s soul-disco groove with infectious dancefloor bounce"
+,Dance,,USPop,,Pop,Turn-of-2000s Teen Dance-Pop,4/4,straight,104,90,118,"punchy, 2000s, polished, pop",Max Martin-era punchy American dance-pop beat with tight synth stabs
+,Dance,,Clubdance,,Dance & Electronic,Commercial Club Dance,4/4,straight,128,118,138,"club, energetic, four-on-the-floor, modern",Versatile commercial club-house rhythm for upbeat dance-pop covers
+,Dance,,ChartPop,,Pop,Upbeat Radio Dance-Pop,4/4,straight,120,106,134,"bright, radio, danceable, catchy",Polished radio dance-pop backing suitable for Kylie/Madonna-style chart hits
+,Dance,,EuroHipHop,,R&B & Soul,Melodic Euro Hip-Hop,4/4,straight,96,82,110,"smooth, melodic, 90s, urban",Smooth European pop-rap groove blending crisp hip-hop drums with melodic chords
+,Dance,,House,,Dance & Electronic,Classic Piano House,4/4,straight,124,114,134,"club, house, groovy, 90s",Classic four-on-the-floor house groove with punchy organ/piano chords
+,Dance,,SwingHouse,,Dance & Electronic,Swung Deep House,4/4,swing,122,112,132,"bouncy, swung, club, groovy",Infectious 16th-swing house rhythm with shuffling hi-hats and warm bass
+,Dance,,Garage,,Dance & Electronic,UK 2-Step Garage,4/4,swing,130,120,138,"syncopated, uk-garage, bouncy, urban","Skippy, syncopated UK 2-step garage beat with deep sub-bass and soulful chords"
+,Dance,,TripHop,,Dance & Electronic,90s Bristol Trip-Hop,4/4,straight,82,68,96,"moody, dark, downtempo, atmospheric","Slow, atmospheric 90s trip-hop breakbeat with deep bass and moody cinematic textures"
+,Dance,,6-8Trance,,Dance & Electronic,6/8 Electronic Trance,6/8,triplet,132,118,144,"driving, triplet, electronic, hypnotic",Rolling compound-meter electronic trance pulse for dramatic triplet dance hooks
+,Swing&Jazz,,OrchBigBand1,,Jazz & Swing,Orchestral Big Band Swing,4/4,swing,136,114,160,"grand, big-band, sinatra, brass",Lush Sinatra-style studio big band augmented with full Hollywood strings
+,Swing&Jazz,,OrchestraSwing1,,Jazz & Swing,Symphonic Swing,4/4,swing,128,108,150,"elegant, strings, swing, classic",Elegant medium swing pairing lush orchestral strings with a walking jazz rhythm section
+,Swing&Jazz,,ModernJazzBld,,Jazz & Swing,Modern Jazz Quartet Ballad,4/4,swing,66,54,80,"intimate, brushes, sophisticated, late-night","Intimate acoustic jazz combo ballad with wire brushes, upright bass, and subtle piano"
+,Swing&Jazz,,Bebop,,Jazz & Swing,Uptempo Bebop,4/4,swing,210,176,240,"fast, virtuosic, club, ride-cymbal",Blazing small-group bebop rhythm with brisk walking bass and sizzling ride cymbal
+,Swing&Jazz,,OrchBigBand2,,Jazz & Swing,Upbeat Orchestral Big Band,4/4,swing,148,124,172,"lively, showy, big-band, orchestral","Brighter, punchier orchestral big-band arrangement for showstopping vocal standards"
+,Swing&Jazz,,AcousticJazz,,Jazz & Swing,Acoustic Jazz Trio,4/4,swing,132,108,158,"acoustic, trio, clean, club","Natural acoustic upright bass, brush/stick drums, and comping for classic trio jazz"
+,Swing&Jazz,,MediumJazz,,Jazz & Swing,Medium Combo Swing,4/4,swing,126,104,150,"versatile, swing, standards, smooth",Go-to medium-tempo jazz combo swing for Real Book standards
+,Swing&Jazz,,FastJazz,,Jazz & Swing,Fast Jazz Combo,4/4,swing,184,156,216,"energetic, brisk, swing, driving","Brisk, driving straight-ahead jazz combo swing for uptempo standards"
+,Swing&Jazz,,MORSwing,,Jazz & Swing,Easy-Listening Swing,4/4,swing,118,98,138,"relaxed, smooth, nostalgic, vocal",Gentle middle-of-the-road vocal swing suited for Dean Martin and Nat King Cole tunes
+,Swing&Jazz,,BigBandFast1,,Jazz & Swing,Fast Big Band Swing,4/4,swing,176,150,204,"energetic, brassy, swing, exciting",High-energy Count Basie/Buddy Rich fast big-band swing with roaring horn punches
+,Swing&Jazz,,BigBandMed1,,Jazz & Swing,Medium Big Band Swing,4/4,swing,132,110,154,"classic, big-band, swinging, brass",Classic medium-tempo 17-piece big-band swing groove with sax and brass riffs
+,Swing&Jazz,,EasyListening,,Jazz & Swing,Orchestral Easy Listening,4/4,swing,108,90,126,"warm, lounge, strings, nostalgic",Lush Bert Kaempfert/Mantovani-style easy-listening swing with warm horns and strings
+,Swing&Jazz,,BigBandFast2,,Jazz & Swing,Jump Big Band,4/4,swing,188,160,216,"driving, showtune, brass, uptempo",Driving uptempo big-band chart for thrilling shout choruses and Rhythm Changes
+,Swing&Jazz,,BigBandMed2,,Jazz & Swing,Smooth Big Band Swing,4/4,swing,122,102,144,"laid-back, basie, pocket, warm","Laid-back, pocket-focused medium big-band swing with guitar comping and warm saxes"
+,Swing&Jazz,,40'sBigBand,,Jazz & Swing,1940s Swing Era Big Band,4/4,swing,152,128,176,"vintage, 40s, ballroom, nostalgic",Authentic 1940s Glenn Miller/Benny Goodman dance-band swing with clarinet-led reeds
+,Swing&Jazz,,CoolJazzBallad,,Jazz & Swing,Cool Jazz Ballad,4/4,swing,64,52,78,"smoky, late-night, miles, intimate",Smoky West Coast/Miles-inspired cool jazz ballad with soft brushes and sparse comping
+,Swing&Jazz,,Dixieland,,Jazz & Swing,New Orleans Dixieland,4/4,swing,168,144,196,"upbeat, festive, banjo, vintage","Joyful two-beat New Orleans Dixieland jazz with banjo, tuba/bass, and lively horns"
+,Swing&Jazz,,OrchestraSwing2,,Jazz & Swing,Lush Studio Swing,4/4,swing,116,96,136,"romantic, strings, crooner, smooth",Velvety medium-slow crooner swing cushioned by warm studio strings
+,Swing&Jazz,,JazzClub,,Jazz & Swing,Late-Night Jazz Club,4/4,swing,114,94,134,"intimate, smoky, groovy, trio","Relaxed, late-night small-club swing groove with finger-snapping walking bass"
+,Swing&Jazz,,Five-Four,,Jazz & Swing,5/4 Cool Jazz,5/4,swing,164,136,188,"odd-meter, brubeck, cool, classic",Iconic Dave Brubeck 'Take Five' 5/4 (3+2) jazz vamp with crisp drum ostinato
+,Swing&Jazz,,JazzWaltzSlow,,Jazz & Swing,Slow Jazz Waltz,3/4,waltz,88,72,108,"gentle, lyrical, brushes, 3/4",Lyrical Bill Evans-style slow 3/4 jazz waltz with delicate brush work
+,Swing&Jazz,,JazzWaltzMed,,Jazz & Swing,Medium Jazz Waltz,3/4,waltz,132,110,156,"swinging, 3/4, graceful, club",Swinging medium 3/4 jazz waltz ideal for 'Someday My Prince Will Come' and 'Bluesette'
+,Swing&Jazz,,JazzWaltzFast,,Jazz & Swing,Upbeat Jazz Waltz,3/4,waltz,176,152,204,"brisk, energetic, 3/4, virtuosic","Brisk, exhilarating Coltrane/'My Favorite Things'-style fast 3/4 jazz waltz"
+,Swing&Jazz,,MidnightSwing,,Jazz & Swing,After-Hours Slow Swing,4/4,swing,92,76,110,"late-night, bluesy, relaxed, sultry",Sultry after-hours slow-medium swing with a bluesy walking bassline
+,Swing&Jazz,,LoungePiano,,Jazz & Swing,Cocktail Lounge Trio,4/4,swing,108,88,128,"cocktail, classy, light, smooth",Refined hotel-lounge bass-and-brushes accompaniment tailored for solo cocktail piano
+,Swing&Jazz,,OrganGroove,,Jazz & Swing,Soul-Jazz Organ Trio,4/4,swing,124,104,146,"groovy, b3-organ, bluesy, soul-jazz",Greasy Jimmy Smith-style Hammond organ-trio shuffle/swing groove
+,Swing&Jazz,,JumpJive,,Jazz & Swing,40s/90s Jump Blues & Jive,4/4,swing,172,148,198,"energetic, danceable, horns, retro",Rowdy Louis Prima/Brian Setzer jump-jive swing with walking bass and punchy horns
+,Swing&Jazz,,BigBandBallad,,Jazz & Swing,Slow Big Band Ballad,4/4,swing,68,56,84,"lush, romantic, nostalgic, brass",Lush slow big-band ballad with velvety sax/trombone pads for timeless standards
+,Swing&Jazz,,MoonlightBallad,,Jazz & Swing,1940s Glenn Miller Serenade,4/4,triplet,70,58,84,"nostalgic, 40s, romantic, clarinet-sax",Iconic 'Moonlight Serenade'-style slow dance ballad with clarinet-led reed harmony
+,Swing&Jazz,,Ragtime,,Jazz & Swing,Classic Ragtime,2/4,march,104,88,122,"vintage, playful, stride, cheerful",Jaunty turn-of-the-century Scott Joplin two-beat ragtime ensemble backing
+,Swing&Jazz,,GuitarSwing,,Jazz & Swing,Gypsy / Acoustic Guitar Swing,4/4,swing,156,132,184,"acoustic, django, lively, vintage",Buoyant Django Reinhardt 'la pompe' acoustic rhythm-guitar swing
+,Swing&Jazz,,Charleston,,Jazz & Swing,1920s Roaring Twenties Charleston,4/4,swing,196,168,224,"vintage, 20s, playful, flapper",Peppy 1920s Jazz Age Charleston rhythm with syncopated brass and banjo
+,R&B,,BluesRock,,Blues,Electric Blues-Rock,4/4,shuffle,118,98,138,"gritty, guitar, shuffle, driving",Gritty Texas/Chicago electric blues-rock shuffle with overdriven guitar and B3 organ
+,R&B,,SlowBlues,,Blues,12/8 Slow Blues,12/8,triplet,58,46,72,"soulful, gritty, late-night, expressive",Smoky 12/8 slow electric blues groove with crying guitar fills and organ swells
+,R&B,,FranklySoul,,R&B & Soul,60s Classic Queen-of-Soul R&B,4/4,straight,114,96,132,"soulful, 60s, horns, punchy",Aretha Franklin-inspired late-60s Atlantic soul groove with tight horns and gospel piano
+,R&B,,JazzFunk,,Jazz & Swing,70s/80s Jazz-Funk,4/4,straight,108,92,124,"funky, tight, fusion, groovy","Slick Herbie Hancock/Crusaders-style jazz-funk pocket with clavinet, Rhodes, and bass"
+,R&B,,KoolFunk,,R&B & Soul,70s/80s Party Funk,4/4,straight,112,98,126,"funky, party, horns, danceable",Infectious Kool & The Gang-style party funk with crisp horn stabs and rhythm guitar
+,R&B,,GospelSwing,,Worship & Gospel,Upbeat Gospel Swing,4/4,shuffle,126,108,146,"joyful, church, choir, energetic","Joyful hand-clapping gospel shuffle with Hammond organ, piano, and lively rhythm"
+,R&B,,GospelSisters,,Worship & Gospel,90s Gospel Choir Groove,4/4,straight,112,96,128,"uplifting, soulful, choir, upbeat",Uplifting 'Sister Act'-inspired soulful gospel-pop arrangement with bright brass and organ
+,R&B,,WorshipSlow,,Worship & Gospel,Slow Contemporary Worship,4/4,straight,68,56,82,"reverent, intimate, worship, warm","Reflective modern church worship ballad with warm pads, clean guitar, and gentle drums"
+,R&B,,WorshipMed,,Worship & Gospel,Midtempo Praise & Worship,4/4,straight,96,80,114,"uplifting, praise, church, steady",Flowing midtempo contemporary praise groove suited for congregational worship songs
+,R&B,,Rock&Roll1,,Rock,1950s Classic Rock & Roll,4/4,straight,164,142,186,"retro, 50s, energetic, danceable",High-spirited 1950s Elvis/Chuck Berry straight-eighth rock-and-roll backing
+,R&B,,MotorCity,,R&B & Soul,60s Motown Soul,4/4,straight,124,106,142,"motown, 60s, upbeat, tambourine",Signature 1960s Hitsville Motown four-on-the-snare beat with tambourine and baritone sax
+,R&B,,6-8Soul,,R&B & Soul,6/8 Classic Soul Ballad,6/8,triplet,66,54,80,"soulful, emotional, 60s, horns",Heartfelt Otis Redding/Percy Sledge 6/8 deep-soul ballad with warm horn swells
+,R&B,,Swingin'Boogie,,Blues,Jump Boogie-Woogie,4/4,shuffle,156,134,178,"lively, boogie, retro, piano",Rollicking eight-to-the-bar jump boogie shuffle with walking bass and horn riffs
+,R&B,,DetroitPop1,,R&B & Soul,60s Motown Pop-Soul,4/4,straight,128,110,146,"retro, 60s, cheerful, motown",Breezy Supremes/Four Tops-style Detroit pop-soul rhythm with bright vibraphone and strings
+,R&B,,DetroitPop2,,R&B & Soul,Midtempo Motown Groove,4/4,straight,108,92,124,"smooth, 60s, soulful, melodic",Relaxed midtempo Temps/Marvin Gaye-style Motown pocket with melodic bass
+,R&B,,LovelyShuffle,,R&B & Soul,70s Stevie Soul Shuffle,4/4,shuffle,118,102,134,"joyful, 70s, bouncy, soulful",Sunny 'Isn't She Lovely'-inspired 70s soul shuffle with warm electric piano and clav
+,R&B,,R&BBallad,,R&B & Soul,Classic Quiet-Storm R&B Ballad,4/4,straight,70,58,86,"smooth, romantic, soulful, lush",Velvety 80s/90s quiet-storm R&B ballad with fretless/finger bass and lush electric piano
+,R&B,,Soul,,R&B & Soul,Classic 60s/70s Soul,4/4,straight,108,92,126,"soulful, horns, groove, classic",Authentic Memphis/Muscle Shoals rhythm-and-soul groove with punchy brass
+,R&B,,SoulBeat,,R&B & Soul,Upbeat Northern Soul,4/4,straight,126,108,144,"energetic, dancefloor, 60s, horns",Driving 60s dancefloor soul beat with insistent bass and brass accents
+,R&B,,SoulShuffle,,R&B & Soul,Midtempo R&B Shuffle,4/4,shuffle,112,96,128,"groovy, bouncy, soulful, pocket",In-the-pocket soul shuffle suited for bluesy R&B vocals and organ solos
+,R&B,,GospelBrothers,,Worship & Gospel,Traditional Quartet Gospel,4/4,shuffle,132,112,152,"spirited, church, blues-brothers, joyful",Spirited Rhythm & Gospel revue shuffle with roaring B3 organ and horn section
+,R&B,,60'sRock&Roll,,Rock,Early-60s Rock & Roll,4/4,straight,152,132,172,"retro, 60s, party, upbeat",Catchy early-1960s teen rock-and-roll beat with honking sax and clean guitar
+,R&B,,Rock&Roll2,,Rock,50s Piano Rock & Roll,4/4,shuffle,168,146,190,"energetic, 50s, boogie, party",Fats Domino/Jerry Lee Lewis-style swinging rock-and-roll shuffle
+,R&B,,Twist,,Rock,60s Dance Twist,4/4,straight,156,138,174,"party, 60s, dance, fun",Classic Chubby Checker early-60s Twist party rhythm with sax riffs
+,R&B,,CrocoTwist,,Pop,70s Retro Pop Rock & Roll,4/4,straight,148,130,166,"cheerful, 70s, retro, piano",Playful 'Crocodile Rock'-inspired 70s nostalgic rock-and-roll groove with combo organ
+,R&B,,BluesBallad,,Blues,Soulful Blues Ballad,6/8,triplet,62,50,76,"emotional, bluesy, late-night, warm","Slow, aching soul-blues ballad with expressive organ and clean guitar fills"
+,R&B,,BlueberryBlues,,Blues,50s New Orleans Rhythm & Blues,6/8,triplet,84,70,100,"retro, 50s, rolling-piano, warm",Fats Domino 'Blueberry Hill'-style rolling triplet New Orleans R&B shuffle
+,R&B,,ComboBoogie,,Blues,Small-Combo Boogie Shuffle,4/4,shuffle,142,122,164,"bouncy, blues, club, upbeat",Tight small-band blues-boogie shuffle ideal for piano and harmonica solos
+,Country,,NewCountry,,Country,Modern Nashville Country,4/4,straight,118,100,136,"modern, nashville, upbeat, guitar",Polished contemporary Nashville country-rock backing with punchy drums and telecaster
+,Country,,ModernCntryBld,,Country,Contemporary Country Ballad,4/4,straight,76,62,92,"heartfelt, nashville, pedal-steel, warm",Radio-ready modern country ballad with acoustic strumming and crying pedal steel
+,Country,,CountryBallad,,Country,Classic Country Ballad,4/4,straight,74,60,90,"nostalgic, warm, countrypolitan, gentle",Warm Nashville Sound classic country ballad with slip-note piano and strings
+,Country,,Country8Beat,,Country,Midtempo Country 8-Beat,4/4,straight,110,92,128,"steady, acoustic, easygoing, versatile",Relaxed straight-eighth country groove for Eagles/Don Williams-style songs
+,Country,,Bluegrass,,Country,Appalachian Bluegrass,2/4,march,132,112,156,"fast, banjo, acoustic, lively","Brisk acoustic bluegrass breakdown with rolling five-string banjo, mandolin, and upright bass"
+,Country,,CountryPop,,Country,Crossover Country-Pop,4/4,straight,116,98,134,"bright, catchy, radio, upbeat",Upbeat Shania/Faith-style crossover country-pop arrangement
+,Country,,CountryRock,,Country,70s/90s Country-Rock,4/4,straight,126,108,146,"driving, twang, upbeat, guitar",Energetic telecaster-driven country-rock rhythm for roadhouse anthems
+,Country,,CntrySing-along,,Country,Campfire Country Singalong,4/4,straight,112,94,130,"cheerful, acoustic, singalong, warm",Friendly strummed acoustic country backing suited for John Denver-style singalongs
+,Country,,CountrySwing,,Country,Western Swing,4/4,swing,134,112,156,"bouncy, western-swing, fiddle, cheerful",Jaunty Bob Wills/Asleep at the Wheel Western swing with walking bass and steel guitar
+,Country,,Hoedown,,Country,Barn-Dance Hoedown,2/4,march,138,118,160,"festive, fiddle, fast, folk",High-spirited barn-dance square-dance rhythm with brisk fiddle and banjo
+,Country,,CountryTwoStep,,Country,Texas Honky-Tonk Two-Step,4/4,shuffle,132,114,152,"danceable, honky-tonk, texas, upbeat",Classic Texas dancehall two-step shuffle with walking bass and twangy guitar
+,Country,,Country2-4,,Country,Classic Train-Beat Country,2/4,march,118,100,138,"retro, johnny-cash, boom-chicka, steady",Iconic Johnny Cash 'boom-chicka' two-beat train rhythm on snare and upright bass
+,Country,,FingerPickin,,Country,Chet Atkins Fingerstyle Country,4/4,straight,116,98,134,"acoustic, thumbpick, nimble, warm",Thumb-picked Travis/Atkins acoustic-electric guitar groove with light brush drums
+,Country,,CountryBrothers,,Country,70s Country-Folk Duo,4/4,straight,122,104,140,"breezy, 70s, acoustic, harmony",Breezy Bellamy/Everly Brothers-style acoustic country-pop rhythm
+,Country,,CountryShuffle,,Country,Honky-Tonk Shuffle,4/4,shuffle,116,98,136,"honky-tonk, shuffle, classic, twang",Medium honky-tonk barroom shuffle with pedal steel and Floyd Cramer-style piano
+,Country,,SingerSongWriter,,Folk & Acoustic,70s Folk-Country Troubadour,4/4,straight,96,80,114,"intimate, acoustic, storytelling, warm",Gentle James Taylor-inspired acoustic fingerstyle and warm bass backing
+,Country,,CountryWaltz,,Country,Classic Country Waltz,3/4,waltz,102,84,122,"swaying, 3/4, nostalgic, pedal-steel",Heartfelt 3/4 country waltz ('Tennessee Waltz') with weeping pedal steel and brushes
+,Latin,,BrazilianSamba,,Latin,Authentic Brazilian Samba,2/4,latin,104,90,120,"festive, carnival, brazilian, percussive","Vibrant Rio samba groove driven by surdo bass drum, tamborim, agogo, and nylon guitar"
+,Latin,,BossaNova,,Latin,Classic Rio Bossa Nova,4/4,latin,128,108,148,"smooth, brazilian, jobim, nylon-guitar",Authentic Antonio Carlos Jobim bossa nova with syncopated nylon guitar and rim-click
+,Latin,,PopBossa,,Latin,Smooth Lounge Pop-Bossa,4/4,latin,124,106,142,"breezy, smooth, lounge, light",Polished contemporary pop-bossa arrangement for light jazz and easy-listening covers
+,Latin,,BigBandMambo,,Latin,1950s Big Band Mambo,4/4,latin,176,152,200,"energetic, brassy, perez-prado, festive",Explosive Perez Prado/Tito Puente big-band mambo with blazing brass and timbales
+,Latin,,BigBandSalsa,,Latin,New York Big Band Salsa,4/4,latin,184,160,208,"fiery, dancefloor, horns, montuno",High-energy horn-driven salsa dura with interlocking piano montuno and tumbao bass
+,Latin,,Tijuana,,Latin,60s Tijuana Brass,4/4,latin,136,118,154,"cheerful, 60s, herb-alpert, trumpet",Jaunty Herb Alpert & The Tijuana Brass two-beat mariachi-pop rhythm
+,Latin,,SlowBossa,,Latin,Intimate Slow Bossa,4/4,latin,98,82,116,"intimate, romantic, late-night, gentle","Unhurried, whisper-soft slow bossa nova for romantic ballads like 'Corcovado'"
+,Latin,,PopLatin,,Latin,90s/00s Latin Chart Pop,4/4,latin,118,102,134,"upbeat, radio, festive, guitar",Catchy Ricky Martin/Enrique-era crossover Latin-pop rhythm with horns and acoustic guitar
+,Latin,,LatinDisco1,,Latin,70s/90s Latin Disco,4/4,latin,124,112,136,"dancefloor, festive, congas, disco","Upbeat four-on-the-floor disco beat energized by Latin congas, timbales, and brass"
+,Latin,,LatinDisco2,,Latin,Miami Latin Dance-Pop,4/4,latin,126,114,138,"energetic, party, gloria-estefan, horns",Gloria Estefan/Miami Sound Machine-inspired Latin dance-pop party groove
+,Latin,,RockChaCha,,Latin,Latin-Rock Cha-Cha,4/4,latin,122,106,138,"groovy, santana, organ, guitar",Santana 'Oye Como Va'-style Latin-rock cha-cha with Hammond organ and congas
+,Latin,,FastBossa,,Latin,Upbeat Jazz-Samba / Fast Bossa,4/4,latin,156,136,178,"lively, jazz-samba, brisk, brazilian",Brisk jazz-samba/fast bossa groove suited for 'So Danco Samba' and 'Spain'
+,Latin,,Mambo,,Latin,Classic Cuban Mambo,4/4,latin,168,146,190,"lively, dance, cuban, percussive","Classic syncopated Cuban mambo rhythm with cowbell, congas, and piano guajeos"
+,Latin,,Salsa,,Latin,Classic Salsa,4/4,latin,180,156,204,"vibrant, dance, salsa, montuno","Driving salsa groove anchored by clave, piano montuno, and syncopated baby-bass"
+,Latin,,Montuno,,Latin,Cuban Son Montuno,4/4,latin,148,128,168,"groovy, cuban, traditional, buena-vista",Buena Vista Social Club-style medium Cuban son montuno with tres/piano and bongos
+,Latin,,Beguine,,Latin,Classic Ballroom Beguine,4/4,latin,116,100,132,"romantic, nostalgic, tropical, smooth",Swaying vintage tropical beguine ('Begin the Beguine') with lush strings and percussion
+,Latin,,Calypso,,World,Trinidadian Calypso,4/4,latin,126,108,144,"sunny, caribbean, steelpan, cheerful","Sunny Caribbean calypso beat with steel drums, syncopated guitar, and island percussion"
+,Latin,,CubanBolero,,Latin,Romantic Latin Bolero,4/4,latin,84,70,98,"romantic, slow, bolero, heartfelt",Passionate slow Cuban/Mexican bolero ('Besame Mucho') with requinto guitar and maracas
+,Latin,,GuitarRumba,,Latin,Acoustic Guitar Rumba,4/4,latin,104,88,120,"romantic, nylon-guitar, gentle, swaying",Warm nylon-string guitar rumba ideal for romantic Spanish and Latin ballads
+,Latin,,RumbaFlamenca,,Latin,Catalan Rumba Flamenca,4/4,latin,128,112,146,"fiery, gipsy-kings, strumming, festive",Energetic Gipsy Kings-style rumba flamenca with percussive ventilador guitar strumming and palmas
+,Latin,,RumbaIsland,,Latin,Tropical Island Rumba,4/4,latin,108,92,124,"breezy, tropical, relaxed, vacation",Breezy Caribbean island rumba groove with marimba/steel touches and gentle congas
+,Latin,,Caribbean,,World,Upbeat Soca / Island Party,4/4,latin,132,114,150,"festive, tropical, party, sunny",Lively Caribbean island party groove with steelpan and buoyant bass
+,Latin,,HappyReggae,,World,Sunny Pop-Reggae,4/4,straight,116,98,134,"upbeat, island, skank, cheerful",Upbeat UB40-style pop-reggae groove with crisp off-beat guitar/organ skanks
+,Latin,,SheriffReggae,,World,70s Roots Reggae,4/4,half_time,76,64,92,"laid-back, jamaican, roots, one-drop",Authentic Bob Marley one-drop roots reggae groove with deep bass and bubble organ
+,Ballroom,,VienneseWaltz,,Ballroom,Strict-Tempo Viennese Waltz,3/4,waltz,178,162,192,"elegant, swirling, orchestral, ballroom",Sweeping Johann Strauss strict-tempo Viennese waltz with graceful orchestral strings
+,Ballroom,,EnglishWaltz,,Ballroom,Slow International Waltz,3/4,waltz,88,80,96,"graceful, romantic, slow-waltz, ballroom",Poised strict-tempo slow English ballroom waltz with flowing rise-and-fall strings
+,Ballroom,,Slowfox,,Ballroom,International Slow Foxtrot,4/4,swing,114,104,124,"smooth, classy, ballroom, gliding",Silky strict-tempo International Slow Foxtrot with smooth walking bass and reeds
+,Ballroom,,Foxtrot,,Ballroom,Social Ballroom Foxtrot,4/4,swing,132,116,148,"bouncy, social-dance, classic, cheerful","Light, buoyant medium social foxtrot for classic standards and singalongs"
+,Ballroom,,Quickstep,,Ballroom,Strict-Tempo Quickstep,4/4,swing,200,184,216,"brisk, energetic, sparkling, ballroom",Effervescent strict-tempo ballroom quickstep with crisp two-four swing pulse
+,Ballroom,,Tango,,Ballroom,Continental Ballroom Tango,4/4,march,126,116,136,"dramatic, staccato, accordion, passionate","Crisp, staccato strict-tempo Continental ballroom tango with accordion and strings"
+,Ballroom,,Swingfox,,Ballroom,Upbeat Disco-Swing Foxtrot,4/4,swing,144,128,160,"lively, social-dance, upbeat, smooth",Lively European social-dance swing-foxtrot bridging big-band swing and pop
+,Ballroom,,Pasodoble,,Ballroom,Spanish Ballroom Paso Doble,2/4,march,122,112,132,"dramatic, spanish, trumpet, ceremonial",Bold bullfight-march ballroom Paso Doble with proud trumpets and flamenco guitar
+,Ballroom,,Samba,,Ballroom,International Ballroom Samba,2/4,latin,100,92,110,"bouncy, latin-ballroom, festive, rhythmic",Strict-tempo International Latin ballroom samba with characteristic bounce pulse
+,Ballroom,,ChaChaCha,,Ballroom,Strict-Tempo Cha-Cha-Cha,4/4,latin,124,114,134,"crisp, playful, latin-ballroom, dance",Crisp strict-tempo ballroom cha-cha-cha emphasizing clean 4-and-1 syncopation
+,Ballroom,,Rumba,,Ballroom,International Ballroom Rumba,4/4,latin,104,94,114,"sensual, romantic, slow-latin, ballroom",Sensual strict-tempo International Latin rumba for romantic dance standards
+,Ballroom,,Jive,,Ballroom,International Ballroom Jive,4/4,swing,168,152,184,"energetic, bouncy, retro, latin-ballroom",Bouncy strict-tempo ballroom jive with swinging boogie bass and brass
+,Ballroom,,OrganSwing,,Ballroom,Theatre Organ Foxtrot/Swing,4/4,swing,132,116,148,"theatre-organ, nostalgic, tower-ballroom, cheerful",Blackpool Tower-style Wurlitzer theatre-organ swing for classic ballroom dancing
+,Ballroom,,OrganSamba,,Ballroom,Hammond/Theatre Organ Samba,2/4,latin,102,92,114,"organ, festive, retro-latin, klaus-wunderlich",Klaus Wunderlich-inspired electronic organ samba with bright Latin percussion
+,Ballroom,,OrganQuickstep,,Ballroom,Theatre Organ Quickstep,4/4,swing,198,182,214,"theatre-organ, brisk, joyful, ballroom",Sparkling Blackpool theatre-organ quickstep for energetic ballroom medleys
+,Ballroom,,9-8Waltz,,Ballroom,Compound 9/8 Waltz,9/8,triplet,72,60,84,"flowing, triplet-waltz, romantic, graceful",Graceful compound-meter 9/8 waltz (three triplets per bar) for flowing lyrical melodies
+,Ballroom,,TraditionalWaltz,,Ballroom,Old-Time Parlor Waltz,3/4,waltz,128,110,148,"nostalgic, gentle, folk-waltz, classic","Warm, medium-tempo traditional waltz suited for evergreens like 'Edelweiss' and 'Moon River'"
+,Movie&Show,,AniFantasy,,Movie & Show,Animated Musical Ballad,4/4,straight,78,64,94,"magical, disney, orchestral, whimsical","Enchanting Disney-style animated film orchestration with woodwinds, harp, and strings"
+,Movie&Show,,SecretService,,Movie & Show,60s Spy Thriller Theme,4/4,straight,126,110,142,"suspense, 007, brass, surf-guitar",Sleek James Bond-inspired spy-thriller backing with twangy low guitar and bold brass
+,Movie&Show,,70'sTVTheme,,Movie & Show,70s Action Detective Theme,4/4,straight,118,102,134,"funky, 70s, wah-guitar, brass","Punchy 1970s cop-show theme groove with wah-wah clav/guitar, bongos, and big horns"
+,Movie&Show,,WildWest,,Movie & Show,Epic Western Film Score,4/4,straight,124,106,142,"cinematic, western, orchestral, gallop",Galloping 'Magnificent Seven'-style Hollywood Western theme with horns and strings
+,Movie&Show,,ModBrdwayBld,,Movie & Show,Modern Broadway Show Ballad,4/4,straight,74,60,90,"theatrical, dramatic, musical, orchestral",Expressive West End/Broadway musical-theatre ballad building to a dramatic climax
+,Movie&Show,,MovieBallad,,Movie & Show,Hollywood Romance Score,4/4,straight,70,58,86,"cinematic, romantic, sweeping, strings",Lush Hollywood love-theme ballad cushioned by warm French horns and symphonic strings
+,Movie&Show,,MovieSwing,,Movie & Show,MGM Musical Big-Band Swing,4/4,swing,136,116,158,"glamorous, hollywood, showbiz, swing",Glamorous Golden-Age Hollywood musical swing with sparkling strings and brass
+,Movie&Show,,MovieDisco,,Movie & Show,70s Dance-Film Disco,4/4,straight,118,106,130,"retro, 70s, bee-gees, strings",'Saturday Night Fever'-inspired cinematic disco strut with high strings and tight bass
+,Movie&Show,,SaturdayNight,,Movie & Show,60s/70s Variety Show Opener,4/4,swing,142,124,162,"showbiz, late-night, horns, upbeat",Punchy late-night TV variety-show band groove with celebratory horn section
+,Movie&Show,,TapDanceSwing,,Movie & Show,Broadway Two-Beat Tap Swing,4/4,swing,148,126,172,"playful, vaudeville, broadway, cheerful",Jaunty Fred Astaire/Broadway chorus-line tap-dance swing with woodblocks and muted brass
+,Movie&Show,,Showtune,,Movie & Show,Classic Broadway Showstopper,4/4,swing,138,118,160,"theatrical, brassy, cheerful, cabaret","Bright 'Hello, Dolly!'/'Cabaret'-style Broadway pit-orchestra showtune"
+,Movie&Show,,ChristmasSwing,,Holiday,Festive Big-Band Christmas Swing,4/4,swing,134,114,154,"christmas, sleigh-bells, festive, swing",Cheerful holiday big-band swing trimmed with sleigh bells for seasonal standards
+,Movie&Show,,ChristmasWaltz,,Holiday,Festive Orchestral Holiday Waltz,3/4,waltz,112,94,132,"christmas, bells, warm, nostalgic","Warm, bell-adorned orchestral 3/4 Christmas waltz for 'Silver Bells' and carols"
+,Entertainer,,DiscoFox,,Pop,European Schlager Disco-Fox,4/4,straight,124,112,136,"danceable, european, party, upbeat",Popular European two-step social-dance Disco-Fox beat for upbeat Schlager and pop
+,Entertainer,,6-8SchlagerBld,,Ballad,6/8 European Schlager Ballad,6/8,triplet,68,56,82,"sentimental, european, swaying, warm",Nostalgic 6/8 German/European Schlager slow ballad with warm strings and choir
+,Entertainer,,SchlagerPolka,,March & Polka,Festive Schlager Polka,2/4,march,126,112,140,"festive, party, singalong, cheerful",Jolly pop-polka backing for European festival singalongs and beer-tent hits
+,Entertainer,,AlpBallad1,,World,Alpine Volksmusik Ballad,4/4,straight,78,64,94,"alpine, folk, warm, acoustic","Gentle Alpine folk ballad featuring Zither/Hackbrett, acoustic guitar, and soft brass"
+,Entertainer,,AlpBallad2,,World,3/4 Alpine Mountain Waltz Ballad,3/4,waltz,96,80,114,"alpine, pastoral, gentle, 3/4","Swaying 3/4 Alpine mountain ballad with baritone horn, accordion, and harp/guitar"
+,Entertainer,,ScandBugg,,Pop,Scandinavian Dansband Bugg,4/4,swing,144,128,162,"danceable, nordic, cheerful, bouncy",Bouncy Swedish/Nordic Dansband four-beat Bugg dance rhythm with sax and guitar
+,Entertainer,,ScandSlowRock,,Pop,Nordic Dansband Slow Rock,6/8,triplet,72,60,86,"nostalgic, nordic, romantic, dance",Warm Scandinavian Dansband 6/8 slow-dance arrangement with clean twang guitar
+,Entertainer,,ScandCountry,,Country,Nordic Country-Schlager,4/4,straight,126,108,144,"upbeat, nordic, country-pop, cheerful",Bright Scandinavian country-pop danceband groove for lively social dancing
+,Entertainer,,PartyPolka,,March & Polka,Upbeat Party Polka,2/4,march,130,116,146,"party, festive, brass, fun","Rowdy, crowd-clapping party polka with tuba/baritone oompah and accordion"
+,Entertainer,,SchlagerSamba,,Latin,European Party Samba,2/4,latin,106,94,120,"festive, retro, tropical-pop, cheerful",Cheerful 70s European Schlager-samba ('Fiesta Mexicana' vibe) with bright trumpets
+,Entertainer,,SchlagerShuffle,,Pop,Upbeat Schlager Shuffle,4/4,shuffle,128,112,144,"bouncy, cheerful, singalong, european",Buoyant shuffle rhythm tailored for upbeat German/Dutch party evergreens
+,Entertainer,,SchlagerRock,,Pop,Pop-Rock Schlager,4/4,straight,128,112,144,"energetic, party, modern-schlager, upbeat",Driving modern party-Schlager beat blending rock guitars with festive synths
+,Entertainer,,SchlagerAlp,,World,Modern Alpine Pop-Volksmusik,2/4,march,124,110,138,"alpine, festive, accordion, upbeat",Lively Alpine Volksmusik-pop crossover with Steirische accordion and punchy beat
+,Entertainer,,SchlagerPop,,Pop,Classic Radio Schlager,4/4,straight,120,104,136,"melodic, cheerful, polished, european",Polished mid-uptempo European Schlager-pop arrangement with warm strings and brass
+,Entertainer,,SchlagerBeat,,Pop,60s/70s Beat-Schlager,4/4,straight,132,116,148,"retro, cheerful, upbeat, singalong",Nostalgic 60s/70s beat-era Schlager groove with crisp drums and horn accents
+,Entertainer,,SchlagerRumba,,Latin,European Ballroom Pop-Rumba,4/4,latin,104,90,118,"romantic, swaying, nostalgic, smooth",Gentle continental pop-rumba suited for romantic evergreens and social dancing
+,Entertainer,,PubPiano,,Pop,British Singalong Pub Piano,2/4,march,124,106,144,"singalong, honky-tonk, cheerful, retro",Jolly Chas & Dave / British music-hall pub-piano two-beat singalong backing
+,Entertainer,,DiscoHands,,Dance & Electronic,Party Anthem Euro-Disco,4/4,straight,128,116,140,"party, handclaps, celebratory, dance",Hands-in-the-air party disco beat with celebratory claps and brass fanfares
+,Classical,,OrchestralMarch,,Classical & Orchestral,Symphonic Concert March,4/4,march,116,100,132,"majestic, orchestral, ceremonial, classical","Pomp-and-Circumstance-style symphonic march with full strings, brass, and snare"
+,Classical,,OrchestralPolka,,Classical & Orchestral,Viennese Concert Polka,2/4,march,124,108,140,"lighthearted, viennese, strauss, orchestral",Sparkling Johann Strauss New Year's Concert orchestral polka with woodwinds and strings
+,Classical,,Moonlight6-8,,Classical & Orchestral,Classical 6/8 Adagio,6/8,triplet,60,48,74,"serene, classical, arpeggio, pastoral",Serene baroque/classical 6/8 chamber accompaniment with gentle pizzicato and strings
+,Classical,,ClassicPianoBld,,Classical & Orchestral,Classical Crossover Piano Ballad,4/4,straight,72,58,88,"elegant, clayderman, romantic, orchestral",Richard Clayderman-inspired romantic orchestral backing for lyrical solo piano
+,Classical,,PopClassics,,Classical & Orchestral,70s/80s Hooked-on-Classics Pop,4/4,straight,120,104,136,"upbeat, crossover, orchestral-pop, bright",Rhythmic pop-drum and symphony-orchestra crossover backing (Rondo Veneziano style)
+,Classical,,Learning2-4,,Classical & Orchestral,2/4 Practice Ensemble,2/4,march,104,80,132,"educational, clean, steady, chamber","Clear, steady 2/4 chamber accompaniment designed to make classical piano studies engaging"
+,Classical,,Learning4-4,,Classical & Orchestral,4/4 Practice Ensemble,4/4,straight,100,76,128,"educational, balanced, classical, clean",Clean 4/4 light-classical string accompaniment for student sonatinas and etudes
+,Classical,,Learning6-8,,Classical & Orchestral,6/8 Practice Ensemble,6/8,triplet,76,58,96,"educational, flowing, 6/8, chamber",Gentle 6/8 chamber accompaniment for compound-meter classical teaching pieces
+,Classical,,Fun3-4,,Classical & Orchestral,Playful 3/4 Minuet/Waltz,3/4,waltz,116,94,138,"playful, light, minuet, educational","Charming light-orchestral 3/4 backing for minuets, waltzes, and early repertoire"
+,Classical,,Fun4-4,,Classical & Orchestral,Playful 4/4 Chamber Backing,4/4,straight,112,90,134,"cheerful, light, pizzicato, classical",Bouncy pizzicato-and-woodwind 4/4 chamber backing for cheerful classical pieces
+,Classical,,ChildrensMarch,,March & Polka,Toy-Parade Children's March,2/4,march,116,98,132,"playful, glockenspiel, children, cheerful","Whimsical toy-soldier march with piccolo, glockenspiel, and crisp snare drum"
+,World,,Flamenco,,World,Spanish Flamenco,3/4,latin,132,112,154,"fiery, spanish, guitar, palmas","Passionate Andalusian flamenco rhythm with rasgueado nylon guitar, cajon, and handclaps"
+,World,,SpanishPaso,,March & Polka,Traditional Spanish Pasodoble,2/4,march,120,108,134,"proud, spanish, brass, festive",Festive traditional Spanish banda pasodoble with bright trumpets and castanets
+,World,,PopFlamenco,,Latin,Modern Pop-Flamenco,4/4,latin,118,102,136,"modern, spanish, guitar, groovy",Contemporary Spanish pop-flamenco crossover blending nylon guitar with a steady pop beat
+,World,,IrishDance,,World,Celtic Reel / Riverdance,4/4,straight,118,102,136,"celtic, lively, fiddle, bodhran","Spirited Irish step-dance reel driven by bodhran frame drum, fiddle, and acoustic guitar"
+,World,,FrenchMusette,,World,Parisian Musette Waltz,3/4,waltz,168,146,190,"parisian, accordion, cafe, romantic",Charming Montmartre cafe valse-musette in brisk 3/4 with accordion and acoustic guitar
+,World,,ItalianMazurka,,World,Italian Folk Mazurka,3/4,waltz,144,126,162,"italian, accordion, lively, folk",Cheerful Italian liscio ballroom/folk mazurka in 3/4 with mandolin and accordion
+,World,,ItalianWaltz,,World,Italian Liscio Waltz,3/4,waltz,164,144,184,"italian, festive, mandolin, swirling","Bright Italian valzer-liscio featuring mandolin tremolo, clarinet, and accordion"
+,World,,FrenchWaltz,,World,Chanson Francaise Waltz,3/4,waltz,138,118,160,"nostalgic, french, chanson, graceful",Nostalgic Edith Piaf-era French chanson waltz with musette touches and warm strings
+,World,,ScandWaltz,,World,Nordic Folk Waltz,3/4,waltz,142,122,164,"nordic, accordion, coastal, folk","Breezy Scandinavian archipelago folk waltz with accordion, fiddle, and acoustic guitar"
+,World,,MariachiWaltz,,World,Mexican Ranchera Waltz,3/4,waltz,126,108,146,"mexican, mariachi, trumpets, festive",Heartfelt Mexican mariachi ranchera waltz ('Cielito Lindo') with twin trumpets and guitarron
+,World,,ScottishReel,,World,Scottish Ceilidh Reel,2/4,march,120,106,136,"scottish, ceilidh, accordion, energetic","Brisk Scottish country-dance reel with accordion, fiddle, and snappy snare"
+,World,,GayGordons,,March & Polka,Scottish Highland Dance March,2/4,march,116,104,130,"scottish, ceilidh, march, traditional",Traditional Scottish ceilidh 2/4 couple-dance march for 'The Gay Gordons'
+,World,,Hawaiian,,World,Hawaiian Island Hula,4/4,swing,108,90,126,"tropical, aloha, lap-steel, relaxed","Swaying vintage Waikiki hula groove with ukulele, upright bass, and lap-steel fills"
+,World,,Sirtaki,,World,Greek Sirtaki / Zorba,2/4,march,112,76,152,"greek, bouzouki, mediterranean, festive","Iconic Greek taverna sirtaki rhythm with bouzouki, ideal for gradual tempo accelerations"
+,World,,Tarantella,,World,Neapolitan Tarantella,6/8,triplet,142,124,162,"italian, fast, tambourine, festive","Whirling Southern Italian 6/8 wedding tarantella with tambourine, mandolin, and accordion"
+,World,,OberPolka1,,March & Polka,Alpine Oberkrainer Polka,2/4,march,124,110,138,"alpine, accordion, baritone-horn, cheerful","Classic Slavko Avsenik-style Oberkrainer polka with clarinet, trumpet, accordion, and baritone"
+,World,,OberWalzer1,,World,Alpine Oberkrainer Waltz,3/4,waltz,140,122,158,"alpine, graceful, accordion, folk","Warm Alpine Oberkrainer folk waltz with rhythm guitar, baritone bass, and accordion"
+,World,,Norteno,,World,Mexican Norteno Polka,2/4,march,122,106,138,"mexican, tex-mex, accordion, lively",Upbeat Tex-Mex/Northern Mexican norteno polka rhythm with button accordion and bajo sexto
+,World,,Zouk,,World,French Caribbean Zouk,4/4,latin,114,98,128,"caribbean, groovy, tropical, dance","Infectious Antillean zouk dance groove with syncopated kick, clean guitar, and brass"
+,World,,ItalianPolka,,March & Polka,Italian Clarinet/Accordion Polka,2/4,march,128,114,144,"italian, virtuosic, festive, folk","Sprightly Italian liscio polka for nimble clarinet, mandolin, or accordion leads"
+,World,,Cumbia,,Latin,Colombian Cumbia,2/4,latin,98,86,112,"colombian, danceable, guiro, tropical","Irresistible Colombian cumbia groove propelled by scraping guiro, congas, and bass"
+,World,,USMarch,,March & Polka,American Sousa Parade March,2/4,march,120,108,132,"patriotic, sousa, brass-band, parade","Stirring John Philip Sousa American concert-band march with brass, piccolo, and snare"
+,World,,6-8March,,March & Polka,6/8 Military Quick March,6/8,march,118,106,132,"ceremonial, parade, brass-band, brisk",Jaunty 6/8 parade march ('The Washington Post' / 'Liberty Bell') with crisp cadence
+,World,,GermanMarch,,March & Polka,Traditional German Blasmusik March,2/4,march,116,104,128,"brass-band, traditional, festive, parade","Hearty German Blasmusik wind-band parade march with tuba, horns, and crash cymbals"
+,World,,OberPolka2,,March & Polka,Festive Alpine Polka,2/4,march,126,112,140,"alpine, lively, volksmusik, cheerful",Bright second Oberkrainer polka variation with punchy acoustic guitar off-beats
+,World,,OberWalzer2,,World,Lively Alpine Waltz,3/4,waltz,146,128,164,"alpine, joyful, volksmusik, 3/4",Fuller Alpine ensemble folk waltz for festive mountain songs
+,World,,BandaPolka,,March & Polka,Village Brass-Band Polka,2/4,march,124,110,138,"brass-band, beer-garden, oompah, festive",Hearty Bavarian/Bohemian beer-garden brass-band polka ('Rosamunde' / 'Beer Barrel Polka')
+,World,,LimboRock,,World,60s Caribbean Limbo Party,4/4,latin,130,114,146,"party, retro, tropical, fun",Playful Chubby Checker-style 60s Caribbean limbo party rhythm
+,World,,HullyGully,,Pop,60s Party Line-Dance,4/4,straight,122,108,136,"retro, 60s, party, line-dance",Classic 1960s Hully Gully social line-dance groove with vintage organ and sax
+,World,,Enka,,World,Traditional Japanese Enka Ballad,4/4,straight,72,60,86,"japanese, melancholic, dramatic, orchestral","Dramatic, nostalgic Japanese enka ballad orchestration with weeping guitar and strings"
+,World,,FolkRock,,Folk & Acoustic,60s/70s Acoustic Folk-Rock,4/4,straight,118,100,136,"60s, 12-string, byrds, melodic",Jangly Bob Dylan/Byrds-inspired 12-string folk-rock groove
+,World,,PopEnka,,World,Upbeat Modern Japanese Kayokyoku,4/4,straight,112,96,128,"japanese, melodic, retro-pop, brass","Upbeat Japanese kayokyoku/pop-enka backing with brass, strings, and steady pop rhythm"
+,Pianist,,Stride1,Pianist,Jazz & Swing,Harlem Stride Piano,4/4,swing,148,124,176,"piano-only, stride, vintage-jazz, bouncy",Drumless Fats Waller-style left-hand oom-pah stride piano accompaniment
+,Pianist,,Stride2,Pianist,Jazz & Swing,Upbeat Virtuosic Stride Piano,4/4,swing,168,142,196,"piano-only, stride, lively, 30s","Busier, syncopated two-hand Harlem stride piano backing for lively standards"
+,Pianist,,PianoSwing1,Pianist,Jazz & Swing,Medium Jazz Piano Swing,4/4,swing,124,102,148,"piano-only, cocktail, swing, classy",Drumless cocktail-piano walking-tenth and chordal swing accompaniment
+,Pianist,,PianoSwing2,Pianist,Jazz & Swing,Lively Cocktail Piano Swing,4/4,swing,142,118,168,"piano-only, upbeat, lounge, swing",Richer syncopated solo-piano swing pattern for upbeat Great American Songbook tunes
+,Pianist,,PianoRag1,Pianist,Jazz & Swing,Classic Joplin Ragtime Piano,2/4,march,102,86,120,"piano-only, ragtime, vintage, playful",Authentic drumless Scott Joplin two-beat left-hand stride and syncopated ragtime pattern
+,Pianist,,PianoRag2,Pianist,Jazz & Swing,Novelty Ragtime Piano,2/4,march,114,96,132,"piano-only, ragtime, brisk, cheerful",Livelier parlour/novelty ragtime piano accompaniment with sparkling upper-register figurations
+,Pianist,,PianoBlues1,Pianist,Blues,12/8 Slow Blues Piano,12/8,triplet,62,50,76,"piano-only, blues, after-hours, soulful",Intimate drumless after-hours slow triplet blues piano accompaniment
+,Pianist,,PianoBlues2,Pianist,Blues,Medium Shuffle Blues Piano,4/4,shuffle,108,90,128,"piano-only, blues, barrelhouse, groovy",Rolling barrelhouse shuffle-blues solo piano backing with walking bass
+,Pianist,,PianoRock&Roll,Pianist,Rock,50s Rock & Roll Piano,4/4,straight,160,138,182,"piano-only, 50s, jerry-lee, energetic",Driving drumless Jerry Lee Lewis/Little Richard pumping-eighth rock-and-roll piano
+,Pianist,,PianoBoogie,Pianist,Blues,Eight-to-the-Bar Boogie Piano,4/4,shuffle,148,126,172,"piano-only, boogie-woogie, energetic, retro",Rollicking drumless eight-to-the-bar boogie-woogie left-hand bass and chord ostinato
+,Pianist,,Arpeggio1,Pianist,Pianist / FreePlay,Flowing 4/4 Broken-Chord Arpeggio,4/4,straight,76,58,98,"piano-only, arpeggio, gentle, ballad","Flowing 16th-note broken-chord grand piano arpeggio for ballads, hymns, and solos"
+,Pianist,,Arpeggio2,Pianist,Pianist / FreePlay,Wide Romantic Piano Arpeggio,4/4,straight,72,56,92,"piano-only, arpeggio, romantic, lush",Expansive two-octave romantic piano arpeggio figure ideal for expressive melodies
+,Pianist,,Arpeggio3,Pianist,Pianist / FreePlay,6/8 Flowing Piano Arpeggio,6/8,triplet,68,54,86,"piano-only, arpeggio, 6/8, serene",Graceful 6/8 compound-meter broken-chord piano accompaniment for lullabies and hymns
+,Pianist,,PianoOrchBallad,Pianist,Ballad,Concert Piano Ballad Pattern,4/4,straight,70,56,86,"piano-only, grand, romantic, expressive","Rich, full-keyboard concert-grand ballad accompaniment for dramatic love themes"
+,Pianist,,Musical,Pianist,Movie & Show,Broadway Rehearsal Piano,4/4,straight,116,96,138,"piano-only, theatrical, showtune, expressive",Expressive Broadway rehearsal-pianist accompaniment for musical-theatre vocals
+,Pianist,,Traditional1,Pianist,Pianist / FreePlay,Simple Hymn/Folk Chordal Piano,4/4,straight,96,76,118,"piano-only, hymn, singalong, clean",Clean bass-and-afterbeat piano accompaniment for traditional folk songs and hymns
+,Pianist,,Traditional2,Pianist,Pianist / FreePlay,2/4 Folk & Children's Song Piano,2/4,march,108,88,128,"piano-only, cheerful, simple, singalong",Light two-beat piano accompaniment tailored for children's songs and folk airs
+,Pianist,,Traditional3,Pianist,Pianist / FreePlay,6/8 Traditional Song Piano,6/8,triplet,76,60,94,"piano-only, pastoral, folk, gentle",Lilting 6/8 piano accompaniment for traditional ballads like 'Greensleeves'
+,Pianist,,SlowRock,Pianist,Ballad,6/8 Slow-Rock Piano,6/8,triplet,70,56,84,"piano-only, 50s, triplet, nostalgic",Drumless 50s/60s triplet piano accompaniment for classic 6/8 slow-rock songs
+,Pianist,,2BeatSwing,Pianist,Jazz & Swing,Two-Beat Parlour Swing Piano,4/4,swing,136,114,160,"piano-only, bouncy, vintage, light",Buoyant two-beat solo-piano swing ideal for lighthearted standards and novelty tunes
+,Pianist,,JazzBallad,Pianist,Jazz & Swing,Solo Cocktail Jazz Ballad Piano,4/4,swing,64,52,78,"piano-only, lush-voicings, intimate, late-night",Rich root-and-extended-chord cocktail piano voicings for intimate jazz ballads
+,Pianist,,8Beat,Pianist,Pop,Pop 8-Beat Singer-Songwriter Piano,4/4,straight,112,92,132,"piano-only, pop, elton, steady",Steady straight-eighth pop piano chording for singer-songwriter covers
+,Pianist,,8BeatBallad,Pianist,Ballad,Pop Ballad Solo Piano,4/4,straight,74,60,90,"piano-only, heartfelt, ballad, warm",Warm straight-eighth acoustic piano ballad accompaniment for solo vocals or violin/flute
+,Pianist,,4Stroke,Pianist,Pianist / FreePlay,Quarter-Note Pulse Piano,4/4,straight,104,84,126,"piano-only, steady, quarter-note, anthem",Solid four-to-the-bar quarter-note chordal piano pulse ('Let It Be' / hymn feel)
+,Pianist,,Nocturne,Pianist,Classical & Orchestral,Chopin-Style Nocturne Accompaniment,9/8,triplet,58,46,72,"piano-only, chopin, classical, romantic",Lyrical Chopin-inspired wide broken-chord nocturne accompaniment for romantic solos
+,Pianist,,PianoMarch1,Pianist,March & Polka,2/4 Parade Piano March,2/4,march,116,100,132,"piano-only, march, crisp, cheerful","Crisp two-beat solo-piano march accompaniment for school, civic, and festive songs"
+,Pianist,,PianoMarch2,Pianist,March & Polka,4/4 Grand Processional Piano March,4/4,march,112,96,128,"piano-only, ceremonial, stately, march",Stately 4/4 chordal piano march suited for processionals and anthems
+,Pianist,,6-8PianoMarch,Pianist,March & Polka,6/8 Jaunty Piano March,6/8,march,116,100,132,"piano-only, lively, 6/8, parade",Spirited compound-meter 6/8 solo-piano quick march
+,Pianist,,Waltz,Pianist,Ballroom,Graceful Solo-Piano Waltz,3/4,waltz,126,104,150,"piano-only, 3/4, graceful, classic",Classic oom-pah-pah 3/4 solo piano waltz accompaniment for traditional songs
+,Pianist,,JazzWaltz,Pianist,Jazz & Swing,Cocktail Jazz Waltz Piano,3/4,waltz,136,112,162,"piano-only, bill-evans, 3/4, sophisticated",Sophisticated swung 3/4 jazz-piano waltz voicings with syncopated inner motion
+,Pianist,,PianoBossa,Pianist,Latin,Brazilian Bossa Nova Piano,4/4,latin,126,106,146,"piano-only, jobim, brazilian, smooth",Drumless Jobim-style syncopated bossa nova piano bass-and-chord pattern
+,Pianist,,PianoSamba,Pianist,Latin,Lively Brazilian Samba Piano,2/4,latin,102,88,118,"piano-only, brazilian, rhythmic, upbeat",Energetic two-hand Brazilian samba piano ostinato with syncopated surdo-like left hand
+,Pianist,,PianoChaCha,Pianist,Latin,Cuban Cha-Cha Piano,4/4,latin,122,106,138,"piano-only, guajeo, playful, latin",Playful Cuban piano guajeo accompaniment for acoustic cha-cha melodies
+,Pianist,,PianoBeguine,Pianist,Latin,Romantic Lounge Beguine Piano,4/4,latin,114,98,130,"piano-only, nostalgic, tropical, lounge",Swaying vintage cocktail-piano beguine rhythm for romantic standards
+,Pianist,,PianoRumba,Pianist,Latin,Romantic Bolero-Rumba Piano,4/4,latin,100,84,116,"piano-only, romantic, gentle, latin",Intimate solo-piano rumba/bolero pattern for tender Latin love songs
+,Pianist,,SlowWaltz,Pianist,Ballroom,Tender Slow Waltz Piano,3/4,waltz,88,74,104,"piano-only, romantic, gentle, 3/4","Delicate, unhurried 3/4 slow-waltz piano accompaniment with flowing arpeggiated chords"

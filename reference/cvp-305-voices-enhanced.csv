@@ -1,0 +1,361 @@
+slotNumber,bankCategory,bankPage,name,voiceType,tags,notes
+,Piano,,Natural! GrandPiano1,Natural!,"piano, acoustic, grand, ballad, solo","Flagship multi-layered stereo concert grand for expressive solo piano, classical, and ballads"
+,Piano,,Natural! GrandPiano2,Natural!,"piano, acoustic, grand, ensemble, warm",Balanced stereo concert grand voiced to sit naturally inside full-band and ensemble mixes
+,Piano,,Natural! BrightPiano,Natural!,"piano, acoustic, bright, pop, rock",Crisp stereo grand piano with bright hammer attack that cuts through upbeat pop and rock
+,Piano,,Natural! MellowPiano,Natural!,"piano, acoustic, mellow, warm, intimate","Warm, softly voiced concert grand suited for intimate ballads, jazz standards, and reflection"
+,Piano,,Natural! RockPiano,Natural!,"piano, rock, punchy, bright, driving","Punchy, compressed stereo grand piano tailored for driving rock and energetic pop comping"
+,Piano,,Natural! HonkyTonk,Natural!,"piano, honky-tonk, ragtime, detuned, vintage","Authentic detuned saloon piano with stereo nuance for ragtime, boogie-woogie, and novelty tunes"
+,Piano,,Natural! Oct.Piano1,Natural!,"piano, octave, layered, pop, bold",Rich stereo grand piano doubled across octaves for bold pop hooks and dramatic intros
+,Piano,,Natural! Oct.Piano2,Natural!,"piano, octave, bright, layered, anthem",Brighter octave-coupled stereo piano ideal for anthemic rock melodies and Latin montunos
+,Piano,,Natural! Harpsichrd8',Natural!,"harpsichord, baroque, classical, plucked, solo",Detailed 8-foot single-register harpsichord with natural key-off release for baroque continuo
+,Piano,,Natural! Hc8'+4',Natural!,"harpsichord, baroque, coupled, bright, classical",Full 8-foot plus 4-foot coupled harpsichord registration for brilliant solo baroque works
+,Piano,,Live! GrandPiano,Live!,"piano, acoustic, grand, versatile, live","Lively stereo-sampled grand piano suited for general pop, worship, and live accompaniment"
+,Piano,,BrightPiano,Regular,"piano, bright, crisp, pop, latin","Classic bright acoustic piano suitable for upbeat pop, Latin salsa montunos, and rock"
+,Piano,,Live! WarmGrand,Live!,"piano, warm, grand, ballad, jazz","Smooth, rounded stereo grand piano ideal for jazz ballads, hymns, and gentle accompaniment"
+,Piano,,Oct.Piano1,Regular,"piano, octave, layered, pop, bright",Classic octave-layered grand piano for fuller melodic lines and pop hooks
+,Piano,,Oct.Piano2,Regular,"piano, octave, wide, layered, dance","Wide stereo octave piano texture suited for 90s pop, Eurodance, and energetic leads"
+,Piano,,HonkyTonk,Regular,"piano, honky-tonk, ragtime, saloon, country","Classic detuned upright saloon piano for ragtime, stride, and old-time country"
+,Piano,,Harpsichord,Regular,"harpsichord, baroque, classical, plucked, vintage",Standard plucked harpsichord voice for classical pieces and 60s baroque-pop arrangements
+,Piano,,GrandHarpsi,Regular,"harpsichord, coupled, baroque, full, bright",Rich octave-coupled harpsichord sound for full baroque ensemble passages
+,Piano,,MidiGrand,Regular,"piano, midi, layered, 80s, pop",Punchy 80s/90s MIDI-stack acoustic-electric piano blend for classic pop ballads
+,Piano,,Natural! Piano&Str,Natural!,"piano, strings, layered, ballad, worship",Expressive Natural! grand piano pre-layered with warm orchestral strings for ballads and hymns
+,Piano,,Natural! Piano&EP1,Natural!,"piano, epiano, layered, ballad, 90s",Natural! grand piano blended with shimmering electric tines for lush 80s/90s studio ballads
+,Piano,,Natural! Harpsi&Str,Natural!,"harpsichord, strings, baroque, classical, layered",Plucked Natural! harpsichord paired with chamber strings for baroque and neoclassical pieces
+,Piano,,CP80,Regular,"piano, cp80, electric-grand, 80s, rock",Iconic Yamaha CP80 electro-acoustic grand tone for 80s pop-rock and fusion
+,E.Piano,,Cool! GalaxyEP,Cool!,"epiano, dx, bell, ballad, 80s",Signature lush FM-tine layered electric piano for 80s/90s power ballads and worship
+,E.Piano,,Cool! SuitcaseEP,Cool!,"epiano, rhodes, vintage, warm, soul","Velocity-switched vintage suitcase tine electric piano with natural bark for soul, jazz, and R&B"
+,E.Piano,,PolarisEP,Regular,"epiano, fm, glassy, 80s, ballad",Crystalline FM electric piano with bell-like attack for classic 80s pop and quiet storm R&B
+,E.Piano,,JazzChorus,Regular,"epiano, chorus, jazz, smooth, warm",Warm tine electric piano treated with wide stereo chorus for smooth jazz and fusion
+,E.Piano,,HyperTines,Regular,"epiano, tines, bright, layered, pop","Bright, percussive multi-tine electric piano that cuts cleanly through dense pop arrangements"
+,E.Piano,,Cool! E.Piano,Cool!,"epiano, rhodes, dynamic, funk, jazz",Dynamic velocity-switched vintage stage electric piano transitioning from warm bell to gritty bark
+,E.Piano,,PhaseEP,Regular,"epiano, phaser, 70s, soul, funk","Swirling phaser-drenched 70s electric piano tailored for classic soul, disco, and soft rock"
+,E.Piano,,NewTines,Regular,"epiano, tines, modern, clean, r&b","Polished contemporary tine electric piano suited for modern R&B, neo-soul, and gospel"
+,E.Piano,,FunkEP,Regular,"epiano, funk, bite, punchy, groove","Punchy, bark-forward electric piano voiced for syncopated funk and R&B comping"
+,E.Piano,,ModernEP,Regular,"epiano, fm, modern, pop, clean",Clean contemporary digital electric piano for modern pop ballads and smooth backing
+,E.Piano,,Natural! DX EP,Natural!,"epiano, dx7, fm, 80s, ballad",Authentic high-resolution DX7 FM electric piano for iconic 80s ballads and adult contemporary
+,E.Piano,,Natural! E.Piano,Natural!,"epiano, rhodes, vintage, expressive, ballad",High-detail stereo-sampled vintage tine electric piano with smooth dynamic response
+,E.Piano,,Natural! TremoloEP,Natural!,"epiano, tremolo, vintage, soul, ballad",Stereo-panned auto-tremolo suitcase electric piano for soulful ballads and chill grooves
+,E.Piano,,Natural! FunkyEP,Natural!,"epiano, wurlitzer, reed, funk, rock","Biting reed-style electric piano with dynamic grit for 70s classic rock, soul, and funk"
+,E.Piano,,StageEP,Regular,"epiano, stage, vintage, jazz, classic","Dry, focused vintage stage tine electric piano ideal for jazz combos and classic rock"
+,E.Piano,,DX Modern,Regular,"epiano, dx, fm, bright, pop","Crisp FM tine patch for 80s/90s chart pop, gospel chords, and layered piano hooks"
+,E.Piano,,VintageEP,Regular,"epiano, reed, wurlitzer, retro, soul","Warm 60s/70s reed electric piano suited for retro pop, rhythm and blues, and country-rock"
+,E.Piano,,VenusEP,Regular,"epiano, dreamy, chorus, ballad, ambient","Soft, shimmering chorus electric piano ideal for dreamy intros and gentle worship"
+,E.Piano,,TremoloEP,Regular,"epiano, tremolo, vintage, lounge, smooth",Classic stereo-tremolo tine electric piano for lounge jazz and laid-back soul
+,E.Piano,,SuperDX,Regular,"epiano, dx, wide, chorus, 80s","Thick, detuned stereo FM electric piano for lush 80s soundtrack and power-ballad chords"
+,E.Piano,,Clavi,Regular,"clavinet, funk, percussive, 70s, groove","Crisp, funky clavinet for percussive 70s funk riffs, reggae skanks, and soul grooves"
+,E.Piano,,WahClavi,Regular,"clavinet, wah, funk, disco, auto-wah",Touch-responsive auto-wah clavinet tailored for classic 70s funk and disco rhythm parts
+,Strings,,Live! Strings,Live!,"strings, ensemble, lush, ballad, cinematic","Rich stereo-sampled string section with natural bow warmth for ballads, worship, and film scores"
+,Strings,,Live! Allegro,Live!,"strings, fast-attack, marcato, classical, upbeat","Crisp, fast-attack stereo string ensemble for lively orchestral passages and disco-pop lines"
+,Strings,,Live! Orchestra,Live!,"orchestra, strings, brass, cinematic, symphonic",Full symphonic string and brass tutti texture for grand cinematic themes and hymn finales
+,Strings,,Symphon.Str,Regular,"strings, symphonic, wide, lush, orchestral","Broad, resonant symphonic string ensemble suited for sweeping romantic melodies"
+,Strings,,Sweet! Violin,Sweet!,"violin, solo, expressive, vibrato, classical","Expressive solo violin with natural sampled vibrato for lyrical classical, folk, and ballad leads"
+,Strings,,Orch.Horns,Regular,"orchestra, strings, horns, majestic, cinematic",Lush orchestral strings blended with warm French horns for noble soundtrack and hymn backing
+,Strings,,Orch.Flute,Regular,"orchestra, strings, flute, pastoral, classical",Soft orchestral strings topped with lyrical flute for gentle pastoral intros and showtunes
+,Strings,,Orch.Oboe,Regular,"orchestra, strings, oboe, lyrical, soundtrack",Warm string ensemble paired with plaintive oboe for poignant film themes and ballads
+,Strings,,Tutti,Regular,"orchestra, tutti, symphonic, grand, dramatic",Powerful full-orchestra tutti voice for dramatic classical climaxes and Broadway finales
+,Strings,,Strings,Regular,"strings, ensemble, versatile, pad, pop","All-purpose stereo string section for pop backing, layering under piano, and ballads"
+,Strings,,OrchStrings,Regular,"strings, orchestral, warm, classical, legatos",Warm traditional orchestral string section with smooth sustain for classical and easy listening
+,Strings,,Str.Quartet,Regular,"strings, chamber, quartet, intimate, classical",Intimate four-part string quartet texture for chamber works and delicate acoustic ballads
+,Strings,,ConcertoStr,Regular,"strings, concerto, bright, classical, ensemble","Focused, articulate classical string section designed for baroque and classical concertos"
+,Strings,,AnalogStrs,Regular,"strings, analog, synth-strings, 70s, vintage","Warm vintage 70s string-machine ensemble for disco, prog-rock, and retro synth pads"
+,Strings,,ChamberStrs,Regular,"strings, chamber, small-ensemble, classical, refined",Refined small-hall chamber string section with clear inner-voice detail
+,Strings,,BowStrings,Regular,"strings, bowed, rosin, expressive, ballad",Rosin-rich bowed string ensemble emphasizing expressive attack on sustained chords
+,Strings,,SlowStrings,Regular,"strings, slow-attack, swell, pad, worship",Gradual slow-swelling string pad that blooms gently beneath piano chords without clutter
+,Strings,,TremoloStrs,Regular,"strings, tremolo, suspense, dramatic, cinematic",Rapidly bowed tremolo string section for dramatic tension and theatrical builds
+,Strings,,MarcatoStrs,Regular,"strings, marcato, accented, disco, orchestral",Accented marcato strings with firm bow bite for rhythmic pop hooks and energetic scores
+,Strings,,SynStrings1,Regular,"strings, synth, 80s, pad, retro",Classic bright 80s analog synth-string pad for synth-pop and retro ballads
+,Strings,,SynStrings2,Regular,"strings, synth, warm, pad, lush","Mellow, chorus-widened synth-string ensemble for warm background harmonic beds"
+,Strings,,PizzStrings,Regular,"strings, pizzicato, plucked, playful, classical",Light plucked pizzicato string section for playful orchestral motifs and novelty tunes
+,Strings,,Viola,Regular,"viola, solo, warm, alto, classical",Mellow solo viola tone for warm inner countermelodies and expressive chamber lines
+,Strings,,Cello,Regular,"cello, solo, deep, lyrical, ballad","Rich, resonant solo cello suited for soulful low-register melodies and ballad intros"
+,Strings,,Contrabass,Regular,"contrabass, bowed, bass, orchestral, low",Deep bowed orchestral double bass for anchoring classical ensembles and dark scores
+,Strings,,Harp,Regular,"harp, concert-harp, plucked, arpeggio, ethereal",Delicate orchestral concert harp ideal for shimmering glissandos and gentle arpeggios
+,Strings,,Hackbrett,Regular,"dulcimer, hammered, alpine, folk, bright",Crisp hammered alpine dulcimer (Hackbrett) for European folk and acoustic world textures
+,Strings,,Fiddle,Regular,"fiddle, country, celtic, folk, lively","Lively solo folk fiddle with brisk attack for country, bluegrass, and Irish reels"
+,Strings,,Banjo,Regular,"banjo, bluegrass, country, dixieland, plucked","Twangy five-string banjo for bluegrass breakdowns, country, and Dixieland jazz"
+,Strings,,Sitar,Regular,"sitar, indian, world, drone, exotic","Resonant plucked Indian sitar for world fusion, raga melodies, and 60s psychedelic pop"
+,Strings,,Koto,Regular,"koto, japanese, world, plucked, traditional",Traditional Japanese 13-string plucked koto for East Asian melodies and meditative pieces
+,Strings,,Shamisen,Regular,"shamisen, japanese, percussive, plucked, world",Percussive Japanese three-string shamisen with sharp plectrum snap for traditional folk
+,Strings,,SoloViolin,Regular,"violin, solo, clean, classical, folk",Straightforward solo violin voice for fast classical passages and ensemble layering
+,Strings,,Orch.Hit,Regular,"orchestra-hit, stab, dance, 80s, hip-hop","Punchy sampled symphonic stab for 80s dance-pop, hip-hop accents, and dramatic hits"
+,Guitar&Bass,,Live! NylonGuitar,Live!,"guitar, nylon, classical, latin, acoustic","Warm, natural stereo-sampled nylon-string guitar for bossa nova, flamenco, and tender ballads"
+,Guitar&Bass,,Cool! JazzGuitar,Cool!,"guitar, archtop, jazz, hollowbody, warm",Mellow hollow-body jazz archtop guitar with velocity slide nuance for swing and lounge solos
+,Guitar&Bass,,Cool! Elec.Gtr,Cool!,"guitar, electric, clean, pop, versatile","Expressive clean solid-body electric guitar for pop melodies, country fills, and R&B chords"
+,Guitar&Bass,,Live! SteelGuitar,Live!,"guitar, acoustic, steel-string, folk, country","Crisp, resonant steel-string acoustic guitar ideal for folk fingerpicking, pop, and country"
+,Guitar&Bass,,Live! DynoSteel1,Live!,"guitar, acoustic, steel-string, dynamic, fingerstyle",Touch-sensitive steel-string acoustic guitar with dynamic accent response for expressive solos
+,Guitar&Bass,,Sweet! Mandolin,Sweet!,"mandolin, tremolo, italian, folk, plucked","Authentic plucked mandolin with expressive tremolo nuance for Italian, Celtic, and bluegrass tunes"
+,Guitar&Bass,,Cool! FunkGuitar,Cool!,"guitar, electric, funk, percussive, clean",Snappy single-coil clean electric guitar voiced for tight funk rhythm chops and disco lines
+,Guitar&Bass,,Cool! Stratsphere,Cool!,"guitar, electric, strat, ambient, clean","Glassy, spacious single-coil electric guitar suited for atmospheric pop, worship, and 60s instrumentals"
+,Guitar&Bass,,Cool! VintageLead,Cool!,"guitar, electric, lead, vintage, rock","Singing vintage tube-amp electric lead guitar for classic rock, blues-rock, and melodic solos"
+,Guitar&Bass,,Cool! PowerLead,Cool!,"guitar, electric, distortion, lead, rock",High-gain sustaining rock lead guitar for soaring power-ballad solos and hard rock riffs
+,Guitar&Bass,,Cool! BluesGuitar,Cool!,"guitar, electric, blues, overdrive, expressive",Warm overdriven tube combo guitar with touch-responsive bite for blues and soul leads
+,Guitar&Bass,,RockGuitar,Regular,"guitar, electric, rock, overdrive, riff",Driving overdriven rock guitar for classic rhythm riffs and energetic guitar leads
+,Guitar&Bass,,VintageStrum,Regular,"guitar, electric, retro, rhythm, 60s",Bright 60s vintage electric guitar tailored for beat-group strumming and retro pop
+,Guitar&Bass,,Live! 12StrGuitar,Live!,"guitar, acoustic, 12-string, jangle, folk-rock",Shimmering stereo 12-string acoustic guitar for lush folk-rock strumming and 70s ballads
+,Guitar&Bass,,Live! DynoSteel2,Live!,"guitar, acoustic, steel-string, bright, strumming",Brighter dynamic steel-string acoustic guitar optimized for lively acoustic pop and country
+,Guitar&Bass,,Cool! CleanGuitar,Cool!,"guitar, electric, clean, chorus, pop","Polished studio clean electric guitar with subtle sheen for R&B, pop, and ballad arpeggios"
+,Guitar&Bass,,VodooLead,Regular,"guitar, electric, fuzz, blues-rock, 60s",Gritty 60s psychedelic fuzz-overdrive lead guitar inspired by classic blues-rock
+,Guitar&Bass,,PowerChord,Regular,"guitar, electric, power-chord, hard-rock, heavy",Thick fifth-stacked distorted guitar for instant one-finger hard rock power chords
+,Guitar&Bass,,CampfireGtr,Regular,"guitar, acoustic, folk, warm, singalong","Intimate, close-miked acoustic folk guitar suited for singer-songwriter and campfire tunes"
+,Guitar&Bass,,SolidGuitar,Regular,"guitar, electric, clean, twang, country",Focused solid-body clean electric guitar for country chicken-pickin' and pop rhythm
+,Guitar&Bass,,VintageAmp,Regular,"guitar, electric, crunch, tweed, roots","Gritty small tweed-amp electric guitar tone for roots rock, rockabilly, and garage rock"
+,Guitar&Bass,,AlohaGtr,Regular,"guitar, hawaiian, lap-steel, island, smooth","Warm, singing Hawaiian lap-steel guitar tone for island melodies and vintage lounge"
+,Guitar&Bass,,CrunchGtr,Regular,"guitar, electric, crunch, rock, rhythm",Mid-gain crunchy tube guitar ideal for classic rock rhythm and indie guitar hooks
+,Guitar&Bass,,SmoothLead,Regular,"guitar, electric, fusion, smooth, lead","Silky, rounded overdriven lead guitar tailored for jazz-rock fusion and Santana-style lines"
+,Guitar&Bass,,60'sClean,Regular,"guitar, electric, 60s, surf, clean",Spring-reverb-styled 60s clean electric guitar for surf instrumentals and retro pop
+,Guitar&Bass,,Live! ClassicGtr,Live!,"guitar, classical, nylon, solo, spanish",Concert classical nylon-string guitar with rich woody resonance for Spanish and classical works
+,Guitar&Bass,,VintageOpen,Regular,"guitar, electric, jangle, open, 60s","Open, chimey vintage electric guitar voice for British Invasion and jangle-pop chords"
+,Guitar&Bass,,FolkGuitar,Regular,"guitar, acoustic, steel-string, folk, standard",Balanced standard steel-string acoustic guitar for everyday folk and country accompaniment
+,Guitar&Bass,,SolidChord,Regular,"guitar, electric, rhythm, clean, pop",Crisp clean rhythm electric guitar voiced for clear full-chord voicings without muddiness
+,Guitar&Bass,,VintageMute,Regular,"guitar, electric, palm-mute, retro, rhythm",Palm-muted vintage electric guitar for chugging 60s/70s pop-rock bass-and-rhythm lines
+,Guitar&Bass,,PedalSteel,Regular,"guitar, pedal-steel, country, ballad, crying","Sweet, crying country pedal-steel guitar tone for Nashville ballads and country waltzes"
+,Guitar&Bass,,LeadGuitar,Regular,"guitar, electric, distortion, solo, rock",Focused distorted lead guitar that sustains smoothly for melodic rock solos
+,Guitar&Bass,,ChorusGtr,Regular,"guitar, electric, chorus, 80s, ballad",Lush 80s stereo-chorus clean electric guitar for power-ballad arpeggios and sophisti-pop
+,Guitar&Bass,,VintageTrem,Regular,"guitar, electric, tremolo, 60s, americana","Pulsing amp-tremolo vintage electric guitar for spaghetti-western, swamp pop, and soul ballads"
+,Guitar&Bass,,OctaveGtr,Regular,"guitar, jazz, octave, wes, smooth",Hollow-body jazz guitar doubled at the octave for classic Wes Montgomery-style jazz solos
+,Guitar&Bass,,DeepChorus,Regular,"guitar, electric, chorus, ambient, dreamy",Deeply modulated stereo-chorus clean guitar for dreamy new-wave and ambient pop
+,Guitar&Bass,,TremoloGtr,Regular,"guitar, electric, tremolo, retro, ballad",Smooth tremolo-modulated clean electric guitar for nostalgic 50s/60s slow dances
+,Guitar&Bass,,HeavyStack,Regular,"guitar, electric, high-gain, metal, hard-rock","Aggressive, full-stack high-gain guitar for heavy rock riffs and arena leads"
+,Guitar&Bass,,BrightClean,Regular,"guitar, electric, clean, bright, pop",Sparkling bridge-position clean electric guitar for crisp pop and reggae skanks
+,Guitar&Bass,,WahGuitar,Regular,"guitar, electric, wah, funk, 70s","Touch-sensitive auto-wah electric guitar for 70s funk leads, soul, and disco fills"
+,Guitar&Bass,,Distortion,Regular,"guitar, electric, distortion, rock, standard",Classic distortion electric guitar for rock leads and driving riffs
+,Guitar&Bass,,Elec.12Str,Regular,"guitar, electric, 12-string, jangle, 60s",Chimey Rickenbacker-style electric 12-string guitar for 60s folk-rock and jangle pop
+,Guitar&Bass,,FeedbackGtr,Regular,"guitar, electric, feedback, rock, lead",Distorted rock guitar that blooms into harmonic amp feedback on sustained notes
+,Guitar&Bass,,18String,Regular,"guitar, acoustic, multi-string, lush, layered",Ultra-wide layered acoustic multi-string guitar texture for rich strumming beds
+,Guitar&Bass,,MutedGuitar,Regular,"guitar, electric, palm-mute, pop, groove",Tight palm-muted clean electric guitar for percussive 16th-note pop and R&B grooves
+,Guitar&Bass,,FunkGuitar,Regular,"guitar, electric, funk, clean, rhythm",Crisp clean single-coil guitar voiced for rhythmic funk and disco comping
+,Guitar&Bass,,Overdrive,Regular,"guitar, electric, overdrive, blues, rock",Warm tube-style overdrive guitar for blues-rock fills and classic rock rhythm
+,Guitar&Bass,,Cool! FingerBass,Cool!,"bass, electric, fingered, warm, versatile",Dynamic fingerstyle electric bass with velocity pop nuance for left-hand split across pop and R&B
+,Guitar&Bass,,Aco.Bass,Regular,"bass, upright, acoustic, jazz, swing",Plucked upright acoustic double bass ideal for walking jazz basslines in left-hand split
+,Guitar&Bass,,Cool! DynoPickBass,Cool!,"bass, electric, picked, rock, punchy",Punchy plectrum-picked electric bass with velocity attack for driving rock and pop-punk
+,Guitar&Bass,,Cool! Fretless,Cool!,"bass, fretless, fusion, smooth, lyrical","Expressive singing fretless electric bass for jazz fusion, 80s ballads, and melodic basslines"
+,Guitar&Bass,,SlapBass,Regular,"bass, slap, funk, disco, percussive",Thumb-slapped funk electric bass with bright snap for 70s/80s funk and dance-pop
+,Guitar&Bass,,SubBass,Regular,"bass, synth-bass, sub, hip-hop, r&b","Deep, smooth sub-frequency synth bass for hip-hop, modern R&B, and garage"
+,Guitar&Bass,,HardBass,Regular,"bass, synth-bass, punchy, dance, electronic","Aggressive, tight-attack synth bass tailored for Eurodance, techno, and club tracks"
+,Guitar&Bass,,ResoBass,Regular,"bass, synth-bass, resonant, acid, dance","Filter-resonant analog synth bass for house, trance, and electro grooves"
+,Guitar&Bass,,RockBass,Regular,"bass, electric, rock, gritty, driving",Gritty amped electric rock bass that anchors hard rock and classic rock splits
+,Guitar&Bass,,SuperFretles,Regular,"bass, fretless, chorus, 80s, ballad",Chorus-enhanced fretless bass with smooth mwah sustain for 80s pop ballads
+,Guitar&Bass,,PickBass,Regular,"bass, electric, picked, pop, country","Clean picked electric bass with crisp definition for country, 60s beat, and pop-rock"
+,Guitar&Bass,,FusionBass,Regular,"bass, electric, active, fusion, tight","Tight, modern active-pickup electric bass for jazz-funk and contemporary gospel"
+,Guitar&Bass,,Bass&Cymbal,Regular,"bass, upright, ride-cymbal, jazz, split",Plucked upright jazz bass layered with ride cymbal ping for instant solo-player swing splits
+,Guitar&Bass,,AnalogBass,Regular,"bass, synth-bass, analog, 80s, fat","Fat vintage analog synth bass for 80s synth-pop, boogie funk, and Italo-disco"
+,Guitar&Bass,,DrySynBass,Regular,"bass, synth-bass, dry, tight, electro","Tight, dry monophonic synth bass for crisp 80s electro and synth-funk lines"
+,Guitar&Bass,,80'sSynBass,Regular,"bass, synth-bass, 80s, pop, punchy",Punchy classic 80s FM/analog synth bass for retro chart pop and dance
+,Guitar&Bass,,HiQBass,Regular,"bass, synth-bass, resonant, funk, squelchy",Snappy envelope-filtered resonant synth bass for synth-funk and hip-hop
+,Guitar&Bass,,FunkBass,Regular,"bass, electric, funk, slap, groove",Bouncy funk electric bass with crisp attack for syncopated R&B and disco basslines
+,Guitar&Bass,,MellowFinger,Regular,"bass, electric, fingered, warm, ballad","Round, rolled-off fingerstyle bass ideal for Motown soul, reggae, and soft ballads"
+,Guitar&Bass,,ClickBass,Regular,"bass, synth-bass, percussive, dance, sequence",Click-attack sequenced synth bass that cuts cleanly through fast dance mixes
+,Saxophone,,Sweet! TenorSax,Sweet!,"saxophone, tenor-sax, solo, jazz, ballad","Breath-rich solo tenor saxophone with natural vibrato for jazz standards, R&B, and ballads"
+,Saxophone,,Sweet! AltoSax,Sweet!,"saxophone, alto-sax, solo, smooth-jazz, pop","Expressive solo alto saxophone with singing vibrato for smooth jazz, pop hooks, and soul"
+,Saxophone,,Sweet! SopranoSax,Sweet!,"saxophone, soprano-sax, solo, smooth-jazz, lyrical","Silky, expressive soprano saxophone tailored for smooth jazz ballads and lyrical melodies"
+,Saxophone,,GrowlSax,Regular,"saxophone, tenor-sax, growl, rock, blues","Raspy, growling rock-and-roll tenor sax for jump blues, 50s rock, and R&B solos"
+,Saxophone,,BaritoneSax,Regular,"saxophone, baritone-sax, low, soul, big-band","Deep, honking baritone saxophone for Motown/soul horn riffs and big-band bottom end"
+,Saxophone,,Live! SaxSection,Live!,"saxophone, section, big-band, swing, ensemble",Lush stereo big-band saxophone section for Glenn Miller-style swing harmonies and horn lines
+,Saxophone,,SopranoSax,Regular,"saxophone, soprano-sax, clean, solo, pop",Clean soprano saxophone suitable for ensemble layering and nimble melodic lines
+,Saxophone,,TenorSax,Regular,"saxophone, tenor-sax, clean, jazz, ensemble",Balanced standard tenor saxophone for section layering and straightforward horn melodies
+,Saxophone,,AltoSax,Regular,"saxophone, alto-sax, clean, jazz, pop",Standard alto saxophone suited for horn-section blends and light jazz leads
+,Saxophone,,Live! SaxSection Soft,Live!,"saxophone, section, soft, ballad, swing","Mellow, velvety stereo sax section ideal for slow big-band ballads and lush background pads"
+,Saxophone,,Live! SaxSection Hard,Live!,"saxophone, section, punchy, swing, jump","Bright, biting stereo sax section for energetic big-band solis and upbeat swing"
+,Flute & Woodwind,,Sweet! Flute,Sweet!,"flute, solo, expressive, classical, ballad","Airy, realistic concert flute with natural breath and vibrato for jazz, classical, and ballads"
+,Flute & Woodwind,,Sweet! Clarinet,Sweet!,"clarinet, solo, swing, dixieland, classical","Warm, woody solo clarinet with expressive vibrato for swing, klezmer, Dixieland, and classical"
+,Flute & Woodwind,,Sweet! PanFlute,Sweet!,"pan-flute, breathy, world, ballad, atmospheric","Breathy, evocative pan flute with natural air attack for Andean folk and cinematic ballads"
+,Flute & Woodwind,,Sweet! Oboe,Sweet!,"oboe, solo, classical, lyrical, soundtrack","Plaintive, expressive solo oboe with sampled vibrato for classical adagios and film themes"
+,Flute & Woodwind,,EnglishHorn,Regular,"english-horn, woodwind, warm, pastoral, orchestral","Mellow, autumnal English horn (cor anglais) for lyrical low-alto orchestral solos"
+,Flute & Woodwind,,Bassoon,Regular,"bassoon, woodwind, bass, classical, characterful","Reedy, characterful solo bassoon for classical chamber lines and whimsical orchestral themes"
+,Flute & Woodwind,,Class.Flute,Regular,"flute, classical, pure, solo, orchestral","Pure, delicate classical flute with subtle vibrato for baroque and orchestral repertoire"
+,Flute & Woodwind,,Piccolo,Regular,"piccolo, woodwind, high, march, orchestral",Brilliant high-register piccolo flute that sparkles over marches and symphonic tuttis
+,Flute & Woodwind,,EthnicFlute,Regular,"flute, ethnic, wooden, world, folk","Warm wooden folk flute for Celtic, Mediterranean, and world-music melodies"
+,Flute & Woodwind,,WoodwindEns,Regular,"woodwinds, ensemble, classical, orchestral, warm","Blended flute, oboe, clarinet, and bassoon choir for warm classical wind passages"
+,Flute & Woodwind,,Shakuhachi,Regular,"shakuhachi, japanese, bamboo-flute, breathy, world",Expressive Japanese bamboo shakuhachi flute with dramatic breath pitch-bend character
+,Flute & Woodwind,,Clarinet,Regular,"clarinet, woodwind, clean, ensemble, polka","Clean standard clarinet voice for Alpine folk, polkas, and woodwind layering"
+,Flute & Woodwind,,Flute,Regular,"flute, woodwind, clean, light, pop","Clean general-purpose concert flute for light pop, bossa nova, and layering"
+,Flute & Woodwind,,PanFlute,Regular,"pan-flute, woodwind, smooth, easy-listening, world",Smooth standard pan flute for easy-listening melodies and layered pads
+,Flute & Woodwind,,Oboe,Regular,"oboe, woodwind, clean, classical, ensemble",Standard orchestral oboe voice for baroque lines and wind ensemble voicings
+,Flute & Woodwind,,Whistle,Regular,"whistle, tin-whistle, celtic, irish, folk","Bright Celtic tin whistle ideal for Irish jigs, reels, and folk ballads"
+,Flute & Woodwind,,Recorder,Regular,"recorder, baroque, early-music, folk, gentle","Gentle wooden soprano recorder for Renaissance, baroque, and children's songs"
+,Flute & Woodwind,,Ocarina,Regular,"ocarina, folk, pure, gentle, soundtrack","Pure, rounded vessel-flute ocarina tone for gentle folk and nostalgic melodies"
+,Flute & Woodwind,,Bagpipe,Regular,"bagpipe, scottish, celtic, drone, march",Traditional Highland bagpipe chanter tone for Scottish marches and Celtic anthems
+,Organ,,Natural! PipeOrganP,Natural!,"pipe-organ, church, principal, sacred, classical","Authentic cathedral principal chorus pipe organ for hymns, preludes, and sacred liturgy"
+,Organ,,Natural! PipeOrgTu,Natural!,"pipe-organ, tutti, cathedral, majestic, sacred",Majestic full-tutti cathedral pipe organ with resonant Mixtures for grand wedding and hymn finales
+,Organ,,Cool! Organ,Cool!,"organ, hammond, rotary, jazz, soul","Expressive tonewheel drawbar organ with rotary speaker control for soul, blues, and pop"
+,Organ,,Cool! JazzOrgan,Cool!,"organ, hammond, jazz, percussive, swing",Classic B3-style jazz organ with harmonic percussion for Jimmy Smith-style swing trios
+,Organ,,Cool! RotorOrgan,Cool!,"organ, hammond, leslie, fast-rotary, gospel","Swirling fast-Leslie tonewheel organ ideal for gospel swells, soul ballads, and R&B"
+,Organ,,Cool! FullRocker,Cool!,"organ, rock, overdrive, leslie, classic-rock",Gritty overdriven tonewheel rock organ for Deep Purple-style classic rock riffs and solos
+,Organ,,StadiumOrg,Regular,"organ, stadium, sports, bright, fanfare",Bright theatrical ballpark organ for stadium fanfares and cheerful retro tunes
+,Organ,,RotaryDrive,Regular,"organ, overdrive, rock, rotary, blues",Tube-driven rotary tonewheel organ for blues-rock jams and energetic R&B
+,Organ,,RockOrgan1,Regular,"organ, rock, bright, full-drawbar, 70s",Full-drawbar rock organ voice that cuts boldly through electric guitar mixes
+,Organ,,DanceOrgan,Regular,"organ, house, percussive, dance, 90s",Punchy percussive M1-style house organ for 90s club basslines and dance chords
+,Organ,,GospelOrg,Regular,"organ, gospel, soul, leslie, worship","Rich, soulful full-drawbar tonewheel organ tailored for upbeat praise and gospel"
+,Organ,,JazzOrgan1,Regular,"organ, jazz, drawbar, clean, lounge",Clean traditional jazz drawbar registration with crisp 3rd-harmonic percussion
+,Organ,,PurpleOrg,Regular,"organ, hard-rock, distortion, 70s, riff",Crunch-driven 70s British hard-rock tonewheel organ for heavy classic-rock riffs
+,Organ,,Elec.Organ,Regular,"organ, combo, electronic, easy-listening, ballroom",Smooth electronic home-organ registration suited for ballroom and easy listening
+,Organ,,DrawbarOrg,Regular,"organ, drawbar, balanced, pop, soul",Balanced mid-drawbar tonewheel organ for background comping in pop and soul
+,Organ,,JazzOrgan2,Regular,"organ, jazz, warm, mellow, swing","Warmer, lower-drawbar jazz organ setting for smoky club ballads and walking-bass comping"
+,Organ,,RockOrgan2,Regular,"organ, rock, chorus, 60s, garage",Bright 60s/70s rock organ tone for classic pop-rock and upbeat rhythm parts
+,Organ,,ClickOrgan,Regular,"organ, key-click, funk, percussive, soul-jazz",Snappy key-click tonewheel organ great for syncopated soul-jazz and funk grooves
+,Organ,,MellowDraw,Regular,"organ, mellow, pad, ballad, soul",Soft 8-foot and 16-foot flute-drawbar pad for subtle warmth beneath country and soul ballads
+,Organ,,BrightDraw,Regular,"organ, bright, upper-drawbars, pop, gospel",Sparkling upper-drawbar tonewheel setting for joyful gospel shouts and pop fills
+,Organ,,60'sOrgan,Regular,"organ, combo, vox, farfisa, 60s","Buzzy 60s transistor combo organ (Vox/Farfisa style) for garage rock, surf, and Ska"
+,Organ,,JazzOrgan3,Regular,"organ, jazz, rotary, lounge, bossa","Smooth rotary lounge organ ideal for organ samba, bossa nova, and cocktail swing"
+,Organ,,Tibia 16+4,Regular,"organ, theatre, tibia, vibrato, ballroom",Lush 16'+4' theatre-organ tibia pipes with rich tremulant for ballroom waltzes and foxtrots
+,Organ,,Tibia Full,Regular,"organ, theatre, wurlitzer, grand, showtune",Grand full-registration cinema/theatre pipe organ for showtunes and nostalgic standards
+,Organ,,ChapelOrgn1,Regular,"pipe-organ, chapel, soft, hymn, sacred",Gentle small-chapel flute/diapason pipe organ for quiet hymns and liturgical accompaniment
+,Organ,,ChapelOrgn2,Regular,"pipe-organ, chapel, medium, choral, sacred",Medium church pipe organ registration balanced for congregational hymn singing
+,Organ,,ChapelOrgn3,Regular,"pipe-organ, chapel, bright, baroque, sacred",Bright baroque-voiced church organ suited for Bach chorales and festive recessionals
+,Organ,,PipeOrgan,Regular,"pipe-organ, classical, standard, church, sacred",Classic general-purpose church pipe organ for traditional sacred and classical works
+,Organ,,ReedOrgan,Regular,"reed-organ, harmonium, pump-organ, folk, hymn",Nostalgic 19th-century parlor pump-organ (harmonium) for folk hymns and period songs
+,OrganFlutes,,JazzDraw!,Organ Flutes,"organ-flutes, drawbar, jazz, b3, customizable",Interactive 9-footage Organ Flutes preset voiced with classic 888000000 jazz drawbars and percussion
+,OrganFlutes,,BluesOrgan!,Organ Flutes,"organ-flutes, drawbar, blues, soulful, rotary",Soulful Organ Flutes drawbar preset with warm midrange grit for slow blues and R&B
+,OrganFlutes,,SixteenOne!,Organ Flutes,"organ-flutes, drawbar, 16-and-1, hollow, jazz",Distinctive hollow 16'+1' outer-drawbar registration for classic soul-jazz and gospel comping
+,OrganFlutes,,EvenBars!,Organ Flutes,"organ-flutes, drawbar, theatre, smooth, ballroom",Smooth even-harmonic drawbar registration suited for ballroom swing and lounge melodies
+,OrganFlutes,,PopOrgan!,Organ Flutes,"organ-flutes, drawbar, pop, bright, versatile","Clean, upbeat pop drawbar preset ready for live footage tweaking on the LCD"
+,OrganFlutes,,RockingOrg!,Organ Flutes,"organ-flutes, drawbar, rock, full, rotary","Full, punchy rock drawbar preset with rotary drive for energetic rock and soul"
+,OrganFlutes,,Percussive!,Organ Flutes,"organ-flutes, drawbar, percussion, jazz, funk",Snappy harmonic-percussion Organ Flutes preset emphasizing crisp attack on single-note solos
+,OrganFlutes,,GospelOrg!,Organ Flutes,"organ-flutes, drawbar, gospel, praise, full","Rich, soaring gospel drawbar registration with lush rotary chorus for church and worship"
+,OrganFlutes,,PadOrgan!,Organ Flutes,"organ-flutes, drawbar, warm, pad, ballad",Gentle fundamental-drawbar pad preset for discreet harmonic support in ballads and hymns
+,OrganFlutes,,FullRanks!,Organ Flutes,"organ-flutes, drawbar, all-bars-out, powerful, finale",All-drawbars-out maximum tonewheel registration for roaring climaxes and shout choruses
+,Trumpet,,Sweet! Trumpet,Sweet!,"trumpet, solo, expressive, jazz, ballad","Warm, lyrical solo trumpet with natural vibrato for jazz standards, mariachi, and ballads"
+,Trumpet,,Sweet! Trombone,Sweet!,"trombone, solo, smooth, swing, ballad",Velvety solo slide trombone with singing vibrato for Tommy Dorsey-style swing ballads
+,Trumpet,,Sweet! MutedTrump,Sweet!,"trumpet, harmon-mute, miles, cool-jazz, intimate",Intimate Harmon-muted trumpet with smoky buzz for cool jazz and late-night ballads
+,Trumpet,,Sweet! FlugelHorn,Sweet!,"flugelhorn, solo, mellow, ballad, smooth-jazz","Dark, velvety solo flugelhorn ideal for Bacharach pop, smooth jazz, and romantic leads"
+,Trumpet,,JazzTrumpet,Regular,"trumpet, solo, bright, swing, latin","Bright, agile jazz trumpet voice for bebop lines, salsa solos, and upbeat swing"
+,Trumpet,,SoloTrumpet,Regular,"trumpet, solo, classical, fanfare, march","Clear classical solo trumpet suited for ceremonial fanfares, marches, and hymn descants"
+,Trumpet,,Trombone,Regular,"trombone, brass, clean, section, swing",Clean standard trombone voice for brass section layering and Dixieland lines
+,Trumpet,,SoloTromb,Regular,"trombone, solo, focused, jazz, march",Focused solo tenor trombone for melodic brass leads and traditional band parts
+,Trumpet,,SoftTromb,Regular,"trombone, mellow, soft, ballad, lounge",Gently played soft trombone suited for relaxed lounge jazz and warm chord voicings
+,Trumpet,,MellowTromb,Regular,"trombone, warm, ballad, chorale, brass","Round, dark-toned trombone ideal for brass chorales and smooth background pads"
+,Trumpet,,MutedTrump,Regular,"trumpet, cup-mute, swing, retro, ensemble",Classic cup/straight-muted trumpet for vintage swing melodies and novelty arrangements
+,Trumpet,,BaritonHorn,Regular,"baritone-horn, euphonium, brass-band, warm, march","Rich, lyrical baritone/euphonium voice for British brass-band themes and alpine polkas"
+,Trumpet,,BaritonHit,Regular,"baritone-horn, punchy, polka, oompah, folk","Punchy, accented baritone horn tailored for lively Oktoberfest polkas and marches"
+,Trumpet,,AlpBass,Regular,"brass-bass, alpine, polka, oompah, tuba",Bouncy alpine brass bass voice designed for oompah left-hand lines in Volksmusik and polkas
+,Trumpet,,FlugelHorn,Regular,"flugelhorn, mellow, clean, ensemble, easy-listening",Smooth standard flugelhorn for easy-listening melodies and warm horn layering
+,Trumpet,,Tuba,Regular,"tuba, brass-bass, march, polka, dixieland","Deep, round concert tuba for marches, polkas, and Dixieland two-beat basslines"
+,Brass,,Live! HyperBrass,Live!,"brass, section, punchy, funk, pop","Brassy, high-energy stereo horn section for R&B stabs, Earth Wind & Fire riffs, and salsa"
+,Brass,,Live! PopBrass,Live!,"brass, section, tight, pop, soul","Crisp stereo trumpet-and-sax/trombone pop horn section for Motown, soul, and upbeat chart hits"
+,Brass,,Live! OctaveBrass,Live!,"brass, section, octave, big-band, powerful",Commanding octave-stacked stereo brass section for bold big-band tuttis and Latin mambos
+,Brass,,Live! FrenchHorns,Live!,"french-horn, ensemble, orchestral, cinematic, majestic","Noble stereo orchestral French horn choir for epic film themes, classical scores, and hymns"
+,Brass,,BrassCombo,Regular,"brass, horn-section, sax-and-brass, soul, r&b","Blended small-group trumpet, sax, and trombone combo for tight soul and blues-band horns"
+,Brass,,BrassSection,Regular,"brass, section, standard, pop, big-band","Versatile general-purpose brass section for pop arrangements, swing, and showtunes"
+,Brass,,NaturalBrass,Regular,"brass, section, orchestral, classical, warm","Natural, unhyped orchestral brass ensemble suited for symphonic works and sacred music"
+,Brass,,Sforzando,Regular,"brass, sforzando, swell, dramatic, fanfare",Dynamic sforzando brass attack followed by a dramatic crescendo swell for big-band and film hits
+,Brass,,BigBrass,Regular,"brass, section, wide, big-band, swing","Wide, full-bodied brass section for classic swing big-band shout choruses"
+,Brass,,BallroomBrs,Regular,"brass, ballroom, smooth, foxtrot, latin","Polished ballroom dance-band brass voiced for foxtrots, quicksteps, and cha-chas"
+,Brass,,BrightBrass,Regular,"brass, section, bright, latin, disco","Brilliant, cutting brass ensemble for salsa, disco horn hooks, and festive fanfares"
+,Brass,,MellowBrass,Regular,"brass, section, warm, ballad, chorale","Soft, rounded brass choir for gentle ballad backgrounds and solemn brass chorales"
+,Brass,,80'sBrass,Regular,"synth-brass, 80s, pop, analog, punchy","Iconic 80s analog polysynth brass for synth-pop hooks, Toto/Van Halen stabs, and R&B"
+,Brass,,SoftBrass,Regular,"brass, soft, pad, warm, lounge",Velvety muted/soft brass ensemble that sits discreetly behind vocals and piano
+,Brass,,FullHorns,Regular,"french-horn, brass, lush, orchestral, hymn","Rich, full French horn and low-brass blend for majestic orchestral pads"
+,Brass,,SmoothTromb,Regular,"trombone, section, smooth, swing, ballad",Lush four-part trombone choir for velvety Glenn Miller/Tommy Dorsey ballroom chords
+,Brass,,HighBrass,Regular,"trumpet, section, high, fanfare, latin","Bright upper-register trumpet ensemble for soaring mariachi, Latin, and fanfare leads"
+,Brass,,OberBrass,Regular,"synth-brass, oberheim, analog, 80s, fat",Fat vintage Oberheim-style stereo analog synth brass for 80s rock and funk-pop
+,Brass,,TrumpetEns,Regular,"trumpet, ensemble, fanfare, classical, ceremonial","Crisp multi-trumpet ensemble for regal fanfares, marches, and baroque festive pieces"
+,Brass,,MellowHorns,Regular,"french-horn, warm, pastoral, soundtrack, pad","Soft, warm French horn pad ideal for cinematic underscoring and reflective hymns"
+,Brass,,BigBandBrs,Regular,"brass, big-band, swing, punchy, jazz",Classic swing-era big-band brass section for punchy syncopated jazz ensemble hits
+,Brass,,PopBrass,Regular,"brass, section, pop, clean, upbeat",Clean standard pop brass section for backing riffs and layering
+,Brass,,AnalogBrs,Regular,"synth-brass, analog, warm, retro, 80s","Warm vintage analog synth-brass pad for 80s ballads, R&B, and retro electronic tracks"
+,Brass,,Trb.Section,Regular,"trombone, section, big-band, march, warm","Focused trombone section for big-band inner harmonies, marches, and gospel brass"
+,Brass,,SmallBrass,Regular,"brass, small-group, tight, soul, ska","Compact two- or three-horn brass group for ska, reggae, and intimate club soul"
+,Brass,,SoftAnalog,Regular,"synth-brass, soft, pad, 80s, dreamy",Gentle slow-filter analog synth-brass pad for lush 80s quiet-storm and synthwave chords
+,Brass,,FunkyAnalog,Regular,"synth-brass, funk, snappy, boogie, 80s",Snappy filter-envelope synth brass tailored for 80s boogie-funk and R&B synth stabs
+,Brass,,TechnoBrass,Regular,"synth-brass, dance, rave, trance, bright","Aggressive, bright electronic synth-brass stab for Eurodance and 90s club hooks"
+,Brass,,SynthBrass,Regular,"synth-brass, standard, 80s, pop, dance",Classic all-purpose synthesizer brass patch for 80s/90s pop and dance
+,Accordion & Harmonica,,Musette,Regular,"accordion, musette, french, waltz, cafe",Shimmering triple-reed French musette accordion for Parisian cafe waltzes and chansons
+,Accordion & Harmonica,,TuttiAccrd,Regular,"accordion, master, full, polka, tango",Full master-register concert accordion with rich octave reeds for polkas and dramatic tangos
+,Accordion & Harmonica,,SmallAccrd,Regular,"accordion, folk, light, celtic, cajun","Compact, lively folk accordion suited for Cajun, zydeco, Irish folk, and sea shanties"
+,Accordion & Harmonica,,Accordion,Regular,"accordion, standard, european, folk, polka","Balanced standard piano-accordion tone for European folk, schlager, and tex-mex"
+,Accordion & Harmonica,,TangoAccrd,Regular,"accordion, tango, sharp, dramatic, latin","Crisp, dry-tuned tango accordion with sharp reed bite for Argentine and ballroom tango"
+,Accordion & Harmonica,,Steirisch,Regular,"accordion, alpine, steirisch, polka, volksmusik",Authentic Alpine Steirische diatonic button accordion for Oberkrainer polkas and waltzes
+,Accordion & Harmonica,,Bandoneon,Regular,"bandoneon, tango, piazzolla, melancholic, argentine","Plaintive, expressive Argentine bandoneon for Astor Piazzolla nuevo tango and milongas"
+,Accordion & Harmonica,,SoftAccrd,Regular,"accordion, mellow, single-reed, ballad, folk","Warm, gentle clarinet-register accordion for lyrical folk ballads and subtle backing"
+,Accordion & Harmonica,,Sweet! Harmonica,Sweet!,"harmonica, chromatic, stevie, ballad, jazz","Expressive chromatic harmonica with natural vibrato for Stevie Wonder-style soul, jazz, and pop"
+,Accordion & Harmonica,,ModernHarp,Regular,"harmonica, clean, folk, country, pop","Clean diatonic harmonica suited for folk-rock intros, country melodies, and campfire tunes"
+,Accordion & Harmonica,,BluesHarp,Regular,"harmonica, blues, gritty, shuffle, roots",Gritty amplified Chicago blues-harp tone for 12-bar shuffles and blues-rock solos
+,Choir&Pad,,Live! Gospel,Live!,"choir, gospel, vocal, energetic, praise","Vibrant stereo gospel vocal choir ('Ooh/Aah') for uplifting praise, soul, and gospel choruses"
+,Choir&Pad,,HahChoir,Regular,"choir, vocal, classical, sacred, choral","Clear choral 'Aah' ensemble suited for sacred hymns, classical masses, and majestic layering"
+,Choir&Pad,,SweetHeaven,Regular,"pad, vocal-pad, airy, worship, dreamy","Luminous, angelic choir-and-bell synth pad ideal for modern worship and tender ballads"
+,Choir&Pad,,DreamHeaven,Regular,"pad, ethereal, shimmering, ambient, ballad","Floating, crystalline heaven pad that adds spacious shimmer beneath acoustic or electric piano"
+,Choir&Pad,,GothicVox,Regular,"choir, dark, cinematic, gothic, dramatic","Solemn, cathedral-voiced dark choir for dramatic film scores and classical crossover"
+,Choir&Pad,,Choir,Regular,"choir, vocal, standard, hymn, pad",Balanced standard vocal choir voice for general choral parts and piano-plus-choir layers
+,Choir&Pad,,AirChoir,Regular,"choir, breathy, airy, pad, ambient","Whispery, breath-infused vocal pad for ethereal pop, new-age, and atmospheric intros"
+,Choir&Pad,,VoxHumana,Regular,"choir, synth-vox, vintage, 80s, retro",Classic vintage string/vocal-machine choir sound for 80s synth-pop and ambient tracks
+,Choir&Pad,,Voices,Regular,"choir, synth-voice, smooth, pad, 80s",Smooth synthesized vocal ensemble pad for dreamy 80s ballads and soft background chords
+,Choir&Pad,,Insomnia,Regular,"pad, dance, trance, atmospheric, 90s","Moody, evolving 90s club/trance pad inspired by classic Ibiza electronic anthems"
+,Choir&Pad,,Skydiver,Regular,"pad, sweeping, bright, electronic, cinematic","Expansive, soaring filter-sweep synth pad for uplifting electronic and soundtrack builds"
+,Choir&Pad,,NeoWarmPad,Regular,"pad, warm, analog, worship, ballad","Silky, enveloping warm analog-style pad that glues together ballad and worship chord changes"
+,Choir&Pad,,CyberPad,Regular,"pad, digital, futuristic, sci-fi, evolving",Modulating digital texture pad for futuristic soundscapes and modern electronic intros
+,Choir&Pad,,Wave2001,Regular,"pad, wavetable, glassy, evolving, new-age",Evolving PPG/wavetable-style digital pad with subtle harmonic motion for new-age and pop
+,Choir&Pad,,FarEast,Regular,"pad, oriental, bell-pad, world, meditative",Pentatonic-friendly bell-and-silk atmospheric pad evoking East Asian cinematic landscapes
+,Choir&Pad,,Atmosphere,Regular,"pad, ambient, guitar-pad, airy, spacious",Warm ambient pad with subtle plucked attack for dreamy soundtracks and chillout
+,Choir&Pad,,XenonPad,Regular,"pad, lush, stereo, analog, synthwave","Wide stereo analog polysynth pad for 80s synthwave, pop ballads, and lush underscores"
+,Choir&Pad,,Equinox,Regular,"pad, jarre, phaser, electronic, space",Swirling cosmic analog pad inspired by classic 70s/80s French electronic music
+,Choir&Pad,,GlassPad,Regular,"pad, glassy, crystalline, bright, new-age","Shimmering, bell-infused glass synth pad for delicate intros and winter/holiday themes"
+,Choir&Pad,,Fantasia,Regular,"pad, bell-pad, d50, 80s, magical",Iconic 80s D-50-style digital bell-and-warm-pad hybrid for magical ballad melodies
+,Choir&Pad,,DX Pad,Regular,"pad, fm, smooth, 80s, warm","Clean, warm FM synthesizer pad that layers cleanly without muddying acoustic instruments"
+,Choir&Pad,,Symbiont,Regular,"pad, evolving, dark, cinematic, ambient","Deep, slowly morphing ambient synth pad for suspenseful cues and modern chillout"
+,Choir&Pad,,Stargate,Regular,"pad, space, sweeping, sci-fi, lush","Vast, resonant cosmic synth pad for cinematic sci-fi intros and progressive rock"
+,Choir&Pad,,Area51,Regular,"pad, mysterious, sci-fi, texture, ambient","Eerie, otherworldly modulating pad texture for mysterious intros and electronic breakdowns"
+,Choir&Pad,,DarkMoon,Regular,"pad, dark, warm, low, moody","Velvety, low-pass filtered dark analog pad for moody trip-hop, R&B, and quiet reflection"
+,Choir&Pad,,Ionosphere,Regular,"pad, airy, high, shimmering, ambient","High-altitude, shimmering atmospheric pad that floats lightly above piano voicings"
+,Choir&Pad,,GoldenAge,Regular,"pad, warm, brassy-pad, majestic, cinematic","Rich, noble analog pad with subtle brass warmth for uplifting themes and worship"
+,Choir&Pad,,Solaris,Regular,"pad, radiant, evolving, space, new-age","Warm, slowly brightening celestial pad for meditative pieces and ambient transitions"
+,Choir&Pad,,TimeTravel,Regular,"pad, motion, rhythmic, electronic, sci-fi","Animated, subtly pulsing synth pad for modern pop intros and electronic scores"
+,Choir&Pad,,Millennium,Regular,"pad, lush, modern, bright, anthem","Broad, polished stereo synth pad for turn-of-the-millennium pop and trance ballads"
+,Choir&Pad,,Dunes,Regular,"pad, warm, desert, cinematic, world","Sweeping, sun-baked atmospheric pad suited for world-fusion and epic film landscapes"
+,Synth&FX,,Oxygen,Regular,"synth-lead, analog, electronic, jarre, smooth",Expressive vintage analog synth lead inspired by 70s electronic classics
+,Synth&FX,,Matrix,Regular,"synth-lead, saw, trance, dance, driving","Thick, detuned multi-saw synth lead for Eurotrance, club anthems, and EDM hooks"
+,Synth&FX,,WireLead,Regular,"synth-lead, sync, edgy, rock, 80s",Biting oscillator-sync lead synth that cuts like an electric guitar in 80s rock and electro
+,Synth&FX,,HipLead,Regular,"synth-lead, sine, whistle, hip-hop, g-funk",Smooth portamento sine/triangle whistle lead tailored for West Coast hip-hop and 90s R&B
+,Synth&FX,,HopLead,Regular,"synth-lead, funky, analog, hip-hop, r&b",Snappy monophonic analog synth lead for hip-hop hooks and modern funk solos
+,Synth&FX,,FireWire,Regular,"synth-lead, aggressive, dance, electro, bright","Searing, high-energy electronic lead synth for techno, electro, and fast dance riffs"
+,Synth&FX,,Analogon,Regular,"synth-lead, fat, analog, retro, prog",Fat vintage dual-oscillator analog synth lead for progressive rock and 80s synth solos
+,Synth&FX,,Blaster,Regular,"synth-lead, punchy, brassy, dance, 80s","Punchy, resonant synth lead/poly patch for bold synth-pop riffs and arcade-era hooks"
+,Synth&FX,,SFXKit1,SFX Kit,"sfx, sound-effects, foley, novelty, kit","Keyboard-mapped sound effects kit (footsteps, door, thunder, applause) for theatrical cues"
+,Synth&FX,,SFXKit2,SFX Kit,"sfx, sound-effects, sci-fi, foley, kit","Extended sound effects kit (lasers, sirens, animals, machines) for novelty and show FX"
+,Synth&FX,,Skyline,Regular,"synth-lead, fusion, smooth, vocal-lead, 80s","Smooth, breathy fusion synth lead ideal for lyrical jazz-fusion and 80s soundtrack melodies"
+,Synth&FX,,SquareLead,Regular,"synth-lead, square-wave, hollow, retro, chiptune",Classic woody hollow square-wave analog lead for 70s/80s pop melodies and retro hooks
+,Synth&FX,,Saw.Lead,Regular,"synth-lead, sawtooth, bright, pop, dance","Classic bright sawtooth synthesizer lead for versatile pop, funk, and dance melodies"
+,Synth&FX,,TinyLead,Regular,"synth-lead, compact, blip, electro, minimal","Focused, nimble small-oscillator synth lead for tight electro arpeggios and minimal pop"
+,Synth&FX,,FunkyLead,Regular,"synth-lead, funk, filter, boogie, 70s","Resonant Moog-style funk synth lead for P-Funk, Stevie-style solos, and modern boogie"
+,Synth&FX,,Paraglide,Regular,"synth-lead, airy, gliding, new-age, chillout","Breezy, gliding synth lead voice suited for chillout, smooth electronica, and pop intros"
+,Synth&FX,,Fargo,Regular,"synth-lead, warm, analog, fifth, retro",Rich analog synth lead voice with vintage warmth for 80s pop and soundtrack hooks
+,Synth&FX,,Portatone,Regular,"synth-lead, mellow, flute-synth, vintage, lounge",Nostalgic mellow vintage electronic lead tone reminiscent of classic early Yamaha keyboards
+,Synth&FX,,BigLead,Regular,"synth-lead, supersaw, stadium, trance, anthem",Massive stereo-detuned stadium synth lead for soaring Eurotrance and dance-pop choruses
+,Synth&FX,,Warp,Regular,"synth-lead, resonant, sweep, techno, acid","Resonant filter-warping electronic synth for acid, techno, and futuristic club riffs"
+,Synth&FX,,Adrenaline,Regular,"synth-lead, energetic, rave, trance, punchy",High-impact rave/trance lead synth with sharp attack for driving club melodies
+,Synth&FX,,Stardust,Regular,"synth-bell, sparkling, chime, dreamy, ballad","Sparkling digital bell-synth voice for magical arpeggios, holiday tunes, and ballad intros"
+,Synth&FX,,AeroLead,Regular,"synth-lead, breathy, wind-synth, fusion, smooth",Breathy wind-controller-style synth lead for expressive jazz-fusion solos
+,Synth&FX,,MiniLead,Regular,"synth-lead, minimoog, fat, prog-rock, funk","Iconic fat 70s Minimoog-style solo lead for prog-rock, funk, and classic R&B"
+,Synth&FX,,Impact,Regular,"synth, bass-and-lead, punchy, 80s, dance",Hard-hitting bass-plus-lead synth voice for powerful unison riffs and dance hooks
+,Synth&FX,,SunBell,Regular,"synth-bell, warm, pluck, tropical, new-age","Warm, sunlit bell-pluck synth for upbeat pop countermelodies and relaxing instrumentals"
+,Synth&FX,,UnderHeim,Regular,"synth, analog, poly, 80s, rock",Punchy vintage analog bass-and-lead polysynth inspired by classic Oberheim tones
+,Synth&FX,,HiBias,Regular,"synth-lead, lo-fi, tape, retro, indie","Warm, tape-saturated analog square/pulse lead for indie electronic, chillwave, and hip-hop"
+,Synth&FX,,Vinylead,Regular,"synth-lead, vintage, lo-fi, hip-hop, trip-hop",Gritty vintage synth lead with lo-fi character suited for trip-hop and old-school beats
+,Perc&Drum,,Natural! Vibraphone,Natural!,"vibraphone, mallet, jazz, lounge, warm",Detailed stereo jazz vibraphone with natural metallic sustain for swing combos and bossa nova
+,Perc&Drum,,Natural! TremoloVibes,Natural!,"vibraphone, tremolo, motor-on, jazz, ballad",Lush motor-tremolo stereo vibraphone for shimmering jazz ballads and cocktail lounge
+,Perc&Drum,,Vibraphone,Regular,"vibraphone, mallet, clean, jazz, pop",Clean standard vibraphone voice for melodic mallet lines and doubling piano hooks
+,Perc&Drum,,JazzVibes,Regular,"vibraphone, mallet, dry, bebop, swing","Crisp, focused jazz club vibraphone voiced for agile bebop and swing improvisations"
+,Perc&Drum,,Marimba,Regular,"marimba, wooden-mallet, latin, tropical, world","Warm, resonant rosewood marimba for Latin melodies, tropical pop, and classical mallet works"
+,Perc&Drum,,Xylophone,Regular,"xylophone, bright-mallet, orchestral, novelty, ragtime","Brisk, clattering wooden xylophone for lively novelty rags, polkas, and orchestral accents"
+,Perc&Drum,,SteelDrums,Regular,"steel-drums, caribbean, calypso, island, tropical","Sunny Trinidadian steelpan voice for calypso, soca, reggae, and island pop"
+,Perc&Drum,,Celesta,Regular,"celesta, bell, magical, classical, lullaby","Delicate bell-plate celesta ('Nutcracker' tone) for lullabies, holiday songs, and magical intros"
+,Perc&Drum,,Glocken,Regular,"glockenspiel, bright-bell, orchestral, holiday, march","Sparkling high metallic glockenspiel for doubling melodies, marches, and festive music"
+,Perc&Drum,,MusicBox,Regular,"music-box, delicate, lullaby, nostalgic, chime",Charming antique mechanical music-box tine sound for lullabies and intimate intros
+,Perc&Drum,,TubularBell,Regular,"tubular-bells, chimes, church, ceremonial, holiday","Solemn orchestral church chimes (tubular bells) for weddings, holiday anthems, and grand finales"
+,Perc&Drum,,Kalimba,Regular,"kalimba, thumb-piano, african, world, gentle",Plucked African thumb-piano (kalimba) with warm metallic tine resonance for world and pop
+,Perc&Drum,,Dulcimer,Regular,"dulcimer, hammered, folk, celtic, acoustic","Bright, ringing folk dulcimer suited for Celtic airs, medieval themes, and acoustic pop"
+,Perc&Drum,,Timpani,Regular,"timpani, orchestral, kettledrum, classical, dramatic",Thunderous pitched orchestral timpani for classical fanfares and dramatic cinematic rolls
+,Perc&Drum,,StandardKit1,Drums,"drums, kit, acoustic, pop, versatile",Primary balanced acoustic drum kit mapped across the keyboard for general pop and rock
+,Perc&Drum,,StandardKit2,Drums,"drums, kit, acoustic, tight, studio",Tighter alternate studio acoustic drum kit for crisp pop and R&B percussion
+,Perc&Drum,,JazzKit,Drums,"drums, kit, jazz, swing, acoustic","Open, natural-tuned acoustic jazz drum kit for swing, bebop, and acoustic combos"
+,Perc&Drum,,BrushKit,Drums,"drums, kit, brushes, ballad, jazz","Intimate wire-brush snare drum kit for jazz ballads, bossa nova, and quiet lounge"
+,Perc&Drum,,HitKit,Drums,"drums, kit, punchy, dance-pop, modern","Punchy, processed modern pop/R&B drum kit with crisp snare hits"
+,Perc&Drum,,RoomKit,Drums,"drums, kit, ambient-room, rock, live",Live room-miked acoustic drum kit with natural ambience for classic rock and indie
+,Perc&Drum,,RockKit,Drums,"drums, kit, rock, heavy, powerful",Hard-hitting rock drum kit with deep kick and cracking snare for rock and hard rock
+,Perc&Drum,,ElectroKit,Drums,"drums, kit, electronic, 80s, synth-pop","Classic 80s electronic Simmons/PCM drum kit for synth-pop, new wave, and boogie"
+,Perc&Drum,,AnalogKit,Drums,"drums, kit, tr-808, hip-hop, electro","Vintage analog TR-808/909-style drum machine kit for hip-hop, R&B, and electro"
+,Perc&Drum,,DanceKit,Drums,"drums, kit, club, house, trance","Punchy four-on-the-floor electronic club drum kit for house, trance, and Eurodance"
+,Perc&Drum,,SymphonyKit,Drums,"drums, kit, orchestral, concert-percussion, classical","Orchestral percussion kit featuring concert bass drum, crash cymbals, snare, and timpani"
+,Perc&Drum,,CubanKit,SFX Kit,"percussion, kit, afro-cuban, salsa, latin","Dedicated Afro-Cuban Latin percussion kit with congas, bongos, timbales, and claves"
+,Perc&Drum,,PopLatinKit,SFX Kit,"percussion, kit, latin-pop, brazilian, world","Modern Latin-pop and Brazilian percussion kit with shakers, surdo, pandeiro, and congas"
+,Perc&Drum,,ArabicKit,SFX Kit,"percussion, kit, middle-eastern, darbuka, world","Middle Eastern percussion kit featuring darbuka/doumbek, riq, frame drums, and finger cymbals"
+,Perc&Drum,,StudioKit,Drums,"drums, kit, studio, dry, funk","Crisp, close-miked dry studio drum kit ideal for tight funk, fusion, and West Coast pop"

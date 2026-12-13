@@ -1,0 +1,346 @@
+Style No,Category,Style Name,ACMP Only Flag
+1,POP,80s Guitar Pop,No
+2,POP,20s Electric Pop,No
+3,POP,20s Urban Latin,No
+4,POP,20s Dance Pop 1,No
+5,POP,20s Diva Pop,No
+6,POP,20s Synth Pop,No
+7,POP,20s Dance Pop 2,No
+8,POP,20s Dance Pop 3,No
+9,POP,80s Diva Pop,No
+10,POP,2019 Dancehall Pop,No
+11,POP,Viva Pop,No
+12,POP,Dancehall Pop,No
+13,POP,8Beat Modern,No
+14,POP,Cool 8Beat,No
+15,POP,Happy 8Beat,No
+16,POP,Shake 8Beat,No
+17,POP,Boy Band Pop,No
+18,POP,Sweet Pop,No
+19,POP,60s Guitar Pop,No
+20,POP,8Beat Adria,No
+21,POP,60s 8Beat,No
+22,POP,Bubblegum Pop,No
+23,POP,Brit Pop Swing,No
+24,POP,8Beat,No
+25,POP,Off Beat,No
+26,POP,16Beat,No
+27,POP,Classic 16Beat,No
+28,POP,Pop Shuffle 1,No
+29,POP,Pop Shuffle 2,No
+30,POP,Guitar Pop,No
+31,POP,Cinematic Pop,No
+32,POP,16Beat Uptempo,No
+33,POP,Kool Shuffle,No
+34,POP,70s Glam Piano,No
+35,POP,6/8 Chart Ballad,No
+36,POP,Unplugged Ballad,No
+37,POP,Epic Diva Ballad,No
+38,POP,Pop Guitar Ballad,No
+39,POP,Piano Ballad,No
+40,POP,Love Song,No
+41,POP,6/8 Modern EP,No
+42,POP,6/8 Orchestra Ballad,No
+43,POP,Organ Ballad,No
+44,POP,Pop Ballad,No
+45,POP,16Beat Ballad 1,No
+46,POP,16Beat Ballad 2,No
+47,ROCK,Brit Pop Rock,No
+48,ROCK,80s Power Rock,No
+49,ROCK,90s UK Rock,No
+50,ROCK,Grunge Rock,No
+51,ROCK,UK Soft Rock,No
+52,ROCK,80s Rock Pop,No
+53,ROCK,90s Indie Rock,No
+54,ROCK,Contemporary Rock,No
+55,ROCK,Stadium Rock,No
+56,ROCK,70s Rock,No
+57,ROCK,Hard Rock 1,No
+58,ROCK,Folkrock,No
+59,ROCK,60s Rock,No
+60,ROCK,Hard Rock 2,No
+61,ROCK,Rock Shuffle,No
+62,ROCK,8Beat Rock,No
+63,ROCK,Jazz Rock,No
+64,ROCK,Orchestra Rock Ballad,No
+65,ROCK,6/8 Slow Rock,No
+66,DANCE1,Hyper Pop,No
+67,DANCE1,Dance Pop 1,No
+68,DANCE1,Dance Pop 2,No
+69,DANCE1,Sky Pop,No
+70,DANCE1,DJ Mix 2019,No
+71,DANCE1,DJ Mix 2017,No
+72,DANCE1,Chart R&B,No
+73,DANCE1,Soul R&B,No
+74,DANCE1,R&B Soul Ballad,No
+75,DANCE1,Pop R&B,No
+76,DANCE1,Chart Pop,No
+77,DANCE1,Summer Jam,No
+78,DANCE1,UK Pop,No
+79,DANCE1,Future Trap,No
+80,DANCE1,Electro Trap,No
+81,DANCE1,Hip Hop Rap,No
+82,DANCE1,Hip Hop Trap,No
+83,DANCE1,US Hip Hop,No
+84,DANCE1,Hip Hop Light,No
+85,DANCE1,Mellow Hip Hop,No
+86,DANCE1,New Hip Hop,No
+87,DANCE1,Hip Hop Groove,No
+88,DANCE1,Hip Shuffle,No
+89,DANCE1,Hip Hop Pop,No
+90,DANCE1,Jersey Club,No
+91,DANCE1,Hyper Disco,No
+92,DANCE1,Funky Disco,No
+93,DANCE1,Nu Disco,No
+94,DANCE1,Electro Disco,No
+95,DANCE1,20s Disco Pop,No
+96,DANCE1,20s Disco,No
+97,DANCE1,Modern Disco,No
+98,DANCE1,70s Disco 1,No
+99,DANCE1,70s Disco 2,No
+100,DANCE1,Disco Philly,No
+101,DANCE1,Saturday Night,No
+102,DANCE1,Disco Chocolate,No
+103,DANCE1,Disco Hands,No
+104,DANCE1,Latin Disco,No
+105,DANCE1,Latin Pop 1,No
+106,DANCE1,Latin Pop 2,No
+107,DANCE1,Urban Latin,No
+108,DANCE1,Club Latin,No
+109,DANCE1,Dancehall,No
+110,DANCE2,Future House,No
+111,DANCE2,Electro Club,No
+112,DANCE2,Electro Dance,No
+113,DANCE2,Synth House,No
+114,DANCE2,Dance House,No
+115,DANCE2,Pop House,No
+116,DANCE2,Afro House,No
+117,DANCE2,Dance Floor,No
+118,DANCE2,Agag Beat,No
+119,DANCE2,West Coast Dance,No
+120,DANCE2,Retro Club,No
+121,DANCE2,Ibiza 2010,No
+122,DANCE2,Ibiza,No
+123,DANCE2,Club Beat,No
+124,DANCE2,Funky House,No
+125,DANCE2,Dream Dance,No
+126,DANCE2,House Musik,No
+127,DANCE2,Swing House,No
+128,DANCE2,Clubdance,No
+129,DANCE2,Garage 1,No
+130,DANCE2,Garage 2,No
+131,DANCE2,Main Floor,No
+132,DANCE2,Trance Electro,No
+133,DANCE2,Euro Trance,No
+134,DANCE2,Trance Pop,No
+135,DANCE2,Techno Polis,No
+136,DANCE2,Techno Party,No
+137,DANCE2,Electronica,No
+138,DANCE2,Chillout,No
+139,JAZZ & R&B,Big Band Fast,No
+140,JAZZ & R&B,Big Band Medium,No
+141,JAZZ & R&B,Big Band Ballad,No
+142,JAZZ & R&B,Big Band Shuffle,No
+143,JAZZ & R&B,Acoustic Jazz,No
+144,JAZZ & R&B,Blue Jazz,No
+145,JAZZ & R&B,Acid Jazz,No
+146,JAZZ & R&B,Jazz Club,No
+147,JAZZ & R&B,Swing 1,No
+148,JAZZ & R&B,Swing 2,No
+149,JAZZ & R&B,Orchestra Swing,No
+150,JAZZ & R&B,Five/Four,No
+151,JAZZ & R&B,Jazz Ballad,No
+152,JAZZ & R&B,Dixieland,No
+153,JAZZ & R&B,Ragtime,No
+154,JAZZ & R&B,Afro Cuban,No
+155,JAZZ & R&B,Charleston,No
+156,JAZZ & R&B,Blues Rock,No
+157,JAZZ & R&B,UK Soul,No
+158,JAZZ & R&B,Just R&B,No
+159,JAZZ & R&B,Soul,No
+160,JAZZ & R&B,Detroit Pop 1,No
+161,JAZZ & R&B,60s Rock & Roll,No
+162,JAZZ & R&B,6/8Soul,No
+163,JAZZ & R&B,Modern R&B,No
+164,JAZZ & R&B,Croco Twist,No
+165,JAZZ & R&B,Rock & Roll,No
+166,JAZZ & R&B,Detroit Pop 2,No
+167,JAZZ & R&B,Boogie Woogie,No
+168,JAZZ & R&B,Combo Boogie,No
+169,JAZZ & R&B,6/8 Blues,No
+170,JAZZ & R&B,Worship Acoustic 1,No
+171,JAZZ & R&B,Worship Acoustic 2,No
+172,JAZZ & R&B,Worship Rock Ballad,No
+173,WORLD,Country 8Beat,No
+174,WORLD,Country Pop,No
+175,WORLD,Country Swing,No
+176,WORLD,Country Ballad,No
+177,WORLD,Country 2/4,No
+178,WORLD,Cowboy Boogie,No
+179,WORLD,Country Shuffle,No
+180,WORLD,Bluegrass,No
+181,WORLD,Hawaiian,No
+182,WORLD,Celtic Dance,No
+183,WORLD,Scottish Reel,No
+184,WORLD,4/4 Standart,No
+185,WORLD,Rumba 2/4,No
+186,WORLD,Saeidy,No
+187,WORLD,Wehda Saghira,No
+188,WORLD,Laff,No
+189,WORLD,Iranian Elec,No
+190,WORLD,Emarati,No
+191,WORLD,Indian Pop,No
+192,WORLD,Bhangra,No
+193,WORLD,Bhajan,No
+194,WORLD,Bolly Mix,No
+195,WORLD,Tamil,No
+196,WORLD,Kerala,No
+197,WORLD,Goan Pop,No
+198,WORLD,Rajasthan,No
+199,WORLD,Dandiya,No
+200,WORLD,Qawwali,No
+201,WORLD,Folk Hills,No
+202,WORLD,Modern Dangdut 1,No
+203,WORLD,Keroncong,No
+204,WORLD,Modern Dangdut 2,No
+205,WORLD,Dangdut Umum,No
+206,WORLD,Dangdut Slow Legend,No
+207,WORLD,Dangdut 3/4,No
+208,WORLD,Koplo Rampak,No
+209,WORLD,Langgam Modern,No
+210,WORLD,Dangdut Jawa,No
+211,WORLD,Congdut,No
+212,WORLD,Koplo Jaranan,No
+213,WORLD,Dangdut Slow Koplo,No
+214,WORLD,Dangdut Rock,No
+215,WORLD,Dangdut Manual,No
+216,WORLD,Jaipong Jawa Slow,No
+217,WORLD,Vietnamese Pop Ballad,No
+218,WORLD,Vietnamese 6/8 Ballad,No
+219,WORLD,Vietnamese Guitar Ballad,No
+220,WORLD,Vietnamese 16Beat Ballad,No
+221,WORLD,Vietnamese Slow Ballad,No
+222,WORLD,Vietnamese Latin Pop,No
+223,WORLD,Xi Qing Luo Gu,No
+224,WORLD,Jing Ju Jie Zou,No
+225,WORLD,Yi Zu Min Ge,No
+226,AFRICA,Afrobeats,No
+227,AFRICA,Amapiano 1,No
+228,AFRICA,Amapiano 2,No
+229,AFRICA,Fuji 1,No
+230,AFRICA,Fuji 2,No
+231,AFRICA,Ariaria 1,No
+232,AFRICA,Ariaria 2,No
+233,AFRICA,High Life 3,No
+234,AFRICA,Afro Beat 1,No
+235,AFRICA,Party Juju,No
+236,AFRICA,African Gospel Reggae,No
+237,AFRICA,High Life 1,No
+238,AFRICA,African Gospel,No
+239,AFRICA,Makossa,No
+240,AFRICA,Modern Afrobeat,No
+241,AFRICA,High Life 2,No
+242,AFRICA,Igbo High Life,No
+243,AFRICA,Soca,No
+244,AFRICA,Seben,No
+245,AFRICA,Lingala,No
+246,AFRICA,Afro Beat 2,No
+247,AFRICA,Gospel Kwaito,No
+248,AFRICA,African Rumba,No
+249,AFRICA,Benga,No
+250,AFRICA,Maskandi,No
+251,AFRICA,Gqom,No
+252,AFRICA,Itende,No
+253,LATIN,Brazilian Samba,No
+254,LATIN,Brazilian Bossa,No
+255,LATIN,Bossa Nova,No
+256,LATIN,Pop Bossa,No
+257,LATIN,Forro,No
+258,LATIN,Sertanejo 1,No
+259,LATIN,Sertanejo 2,No
+260,LATIN,Baião,No
+261,LATIN,Tango Argentino,No
+262,LATIN,Vidala,No
+263,LATIN,Cumbia Peruana 2,No
+264,LATIN,Cumbia Peruana 1,No
+265,LATIN,Cumbia Colombiana 2,No
+266,LATIN,Cumbia Colombiana 1,No
+267,LATIN,Vallenato,No
+268,LATIN,Joropo,No
+269,LATIN,Parranda,No
+270,LATIN,Bachata,No
+271,LATIN,Cuban Son,No
+272,LATIN,Guajira,No
+273,LATIN,Merengue Pop,No
+274,LATIN,Merengue,No
+275,LATIN,Reggaeton 1,No
+276,LATIN,Reggaeton 2,No
+277,LATIN,Reggaeton Pop,No
+278,LATIN,Reggaeton Slow Jam,No
+279,LATIN,Tijuana,No
+280,LATIN,Paso Duranguense,No
+281,LATIN,Cumbia Cometa,No
+282,LATIN,Cumbia Grupera 2,No
+283,LATIN,Cumbia Grupera 1,No
+284,LATIN,Nueva Ska,No
+285,LATIN,Bolero Trio,No
+286,LATIN,Balada Banda,No
+287,LATIN,Mexican Mambo,No
+288,LATIN,Disco Latin,No
+289,LATIN,Mambo,No
+290,LATIN,Salsa,No
+291,LATIN,Beguine,No
+292,LATIN,Guitar Rumba,No
+293,LATIN,Rumba Flamenco,No
+294,LATIN,Rumba Island,No
+295,LATIN,Reggae,No
+296,ENTERTAINMENT,String Adagio,No
+297,ENTERTAINMENT,Slow Waltz,No
+298,ENTERTAINMENT,Ethereal Movie,No
+299,ENTERTAINMENT,Viennese Waltz,No
+300,ENTERTAINMENT,English Waltz,No
+301,ENTERTAINMENT,Slowfox,No
+302,ENTERTAINMENT,Foxtrot,No
+303,ENTERTAINMENT,Quickstep,No
+304,ENTERTAINMENT,Tango,No
+305,ENTERTAINMENT,Pasodoble,No
+306,ENTERTAINMENT,Samba,No
+307,ENTERTAINMENT,Cha Cha Cha,No
+308,ENTERTAINMENT,Rumba,No
+309,ENTERTAINMENT,Jive,No
+310,ENTERTAINMENT,US March,No
+311,ENTERTAINMENT,6/8 March,No
+312,ENTERTAINMENT,German March,No
+313,ENTERTAINMENT,Polka Pop,No
+314,ENTERTAINMENT,Oberkrainer Polka,No
+315,ENTERTAINMENT,Tarantella,No
+316,ENTERTAINMENT,Showtune,No
+317,ENTERTAINMENT,Christmas Swing,No
+318,ENTERTAINMENT,Christmas Waltz,No
+319,ENTERTAINMENT,Italian Waltz,No
+320,ENTERTAINMENT,Vals Mexicano,No
+321,ENTERTAINMENT,Guitar Serenade,Yes
+322,ENTERTAINMENT,Swing Waltz,No
+323,ENTERTAINMENT,Jazz Waltz 1,No
+324,ENTERTAINMENT,Jazz Waltz 2,No
+325,ENTERTAINMENT,Country Waltz,No
+326,ENTERTAINMENT,Oberkrainer Walzer,No
+327,ENTERTAINMENT,Musette,No
+328,ENTERTAINMENT,Learning 2/4,No
+329,ENTERTAINMENT,Learning 4/4,No
+330,ENTERTAINMENT,Learning 6/8,No
+331,ENTERTAINMENT,Fun 3/4,No
+332,ENTERTAINMENT,Fun 4/4,No
+333,ENTERTAINMENT,Stride,Yes
+334,ENTERTAINMENT,Piano Blues 1,Yes
+335,ENTERTAINMENT,Piano Blues 2,No
+336,ENTERTAINMENT,Piano Ragtime,Yes
+337,ENTERTAINMENT,Piano Rock & Roll,Yes
+338,ENTERTAINMENT,Piano Boogie,Yes
+339,ENTERTAINMENT,Piano Jazz Waltz,Yes
+340,ENTERTAINMENT,Piano Jazz Ballad,Yes
+341,ENTERTAINMENT,Arpeggio,Yes
+342,ENTERTAINMENT,Musical,Yes
+343,ENTERTAINMENT,Slow Rock,Yes
+344,ENTERTAINMENT,8Beat Piano Ballad,Yes
+345,ENTERTAINMENT,Piano Swing,Yes

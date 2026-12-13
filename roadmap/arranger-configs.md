@@ -237,13 +237,13 @@ Bulk uploads use a documented JSON schema (kept in the repo so an external AI ag
 
 ---
 
-## 8. Suggested Implementation Phases
+## 8. Implementation Split (3 Parts)
 
-1. **Phase A — Arranger Catalog Backend & Admin Bulk Upload:**
-   - Core domain models & repositories (`Keyboard`, `KeyboardStyle`, `OtsEntry`, `Voice`), Datastore records, JSON import/export endpoints (with preview & upsert), and Admin UI for keyboard catalog management.
-2. **Phase B — Style & Voice Finder UI:**
-   - Rich read-only catalog search/filter UI for Styles and Voices (reusable as both a standalone browser and an embedded picker).
-3. **Phase C — Song Arranger Configs:**
-   - `SongArrangerConfig` entity, CRUD endpoints, and `SongViewer` display + Add/Edit modal with embedded Style/Voice picker.
-4. **Phase D — Set List & URL Set List Integration:**
-   - Extend `SetList` / `SetListEntry` / `SetListRecord`, update `SetListEditor`, `AddToSetListModal`, and `SetListViewer` (including `?keyboard=...&songs=id:trans[:configId]`).
+1. **Part 1 — Arranger Catalog Backend, Admin Bulk Import/Export & Catalog/Finder UI (No Song Linking):**
+   - Detailed technical spec: [arranger-configs-part1-tech.md](arranger-configs-part1-tech.md)
+   - Domain models & repositories (`Keyboard`, `KeyboardStyle`, `OtsEntry`, `Voice`), Cloud Datastore + InMemory repos, `/api/keyboards` + `/api/admin/keyboards` REST APIs, JSON preview/upsert/export, `/manage` Admin UI, and `/arrangers` Style/Voice Finder UI.
+2. **Part 2 — External AI Agent Import Prompt & Schema Package (Done):**
+   - Reusable prompt stored at [prompts/arranger-catalog-import-prompt.md](../prompts/arranger-catalog-import-prompt.md) — guides any external AI agent through inspecting arbitrary source formats, asking the human about enrichment options, chunking large catalogs into upsert-ready JSON files, and self-validating against Part 1's exact schema.
+3. **Part 3 — Song & Set List Linking (`SongArrangerConfig` + UI):**
+   - Detailed technical spec: [arranger-configs-part3-tech.md](arranger-configs-part3-tech.md)
+   - `SongArrangerConfig` entity, hydrated DTOs & CRUD/batch-resolve endpoints, `SongViewer` display + Add/Edit modal embedding Part 1's `StyleFinder`/`VoiceFinder`, plus two-tier Set List & URL-only Set List integration (`?keyboard=...&songs=id:trans[:configId|:none]`).

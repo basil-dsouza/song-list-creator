@@ -1,4 +1,4 @@
-# Grooming: Toggle Chords Visibility On the Fly
+# Grooming: "Lyrics Only" Mode (Toggle Chords & Arranger Visibility)
 
 > **Roadmap Item:** #2 in [Roadmap.md](../Roadmap.md)  
 > **Status:** Groomed (Ready for Implementation)
@@ -7,9 +7,9 @@
 
 ## 1. Problem & Goal
 
-Musicians and singers often view the same set list from different devices: instrumentalists need chords above the lyrics, while singers (or vocal-only rehearsals) prefer clean lyrics without chord clutter.
+Musicians and singers often view the same set list from different devices: instrumentalists need chords (and arranger settings) alongside the lyrics, while singers (or vocal-only rehearsals) prefer clean lyrics without musical clutter.
 
-The goal is to provide a simple, on-the-fly **Show / Hide Chords** toggle in the **Set List Viewer** so anyone viewing a set list (saved or URL-only) can switch to a clean lyrics-only view for the entire set list.
+The goal is to provide a simple, on-the-fly **`Lyrics Only`** toggle in the **Set List Viewer** so anyone viewing a set list (saved or URL-only) can switch to a clean lyrics-only view for the entire set list.
 
 ---
 
@@ -17,14 +17,15 @@ The goal is to provide a simple, on-the-fly **Show / Hide Chords** toggle in the
 
 - **Where it applies:** **`SetListViewer` only** (both persisted set lists `/setlists/:id` and URL-only set lists `/setlists/view`). Not required on `SongViewer`.
 - **Granularity:** Applies to the **entire set list** at once (no per-song overrides).
-- **Default state:** **Chords ON** (`showChords = true`) every time a set list is opened.
+- **Default state:** **`Lyrics Only` OFF** (i.e., chords shown by default) every time a set list is opened.
 - **No persistence:** Purely local React component state — **do not** store in `localStorage`, **do not** encode in URL query parameters, and **do not** persist to Datastore.
+- **Combined with Arranger Configs (Item #5 Part 3):** When **`Lyrics Only`** is enabled, **both chords AND arranger config strips** are hidden on every song card in `SetListViewer`.
 
 ---
 
 ## 3. UI Placement
 
-- Place a compact **Chords On/Off** toggle button/switch in `SetListViewer`'s **sticky top header bar** alongside the existing actions (`Copy Link`, `Save to Account`, `Edit List`, `Set Lists`).
+- Place a compact **`Lyrics Only`** toggle button/switch in `SetListViewer`'s **sticky top header bar** alongside the existing actions (`Copy Link`, `Save to Account`, `Edit List`, `Set Lists`).
 - Because the header is sticky on larger viewports and at the top on mobile, users can flip between chords and lyrics-only cleanly without losing their place.
 
 ---

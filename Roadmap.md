@@ -25,14 +25,14 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 
 ---
 
-### 2. Toggle Chords Visibility On the Fly
+### 2. "Lyrics Only" Mode (Toggle Chords & Arranger Visibility On the Fly)
 - **Status:** Groomed — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
-- **Summary:** Allow viewers of a set list (saved or URL-only) to toggle chords on or off for the entire set list for a clean lyrics-only view.
+- **Summary:** Allow viewers of a set list (saved or URL-only) to toggle **`Lyrics Only`** mode on or off for the entire set list.
 - **Details:**
-  - Toggle lives in the `SetListViewer` sticky header (not required on `SongViewer`) and applies to the entire set list with no per-song overrides.
-  - Defaults to **Chords ON** on every open — purely in-memory UI state (no `localStorage`, URL params, or backend persistence).
-  - When hidden: strips `[...]` chord tokens, collapses chord-only lines while keeping stanza blank lines/headers, cleans leftover whitespace, and switches to tighter line spacing (consolidated into a shared `LyricsDisplay` component).
-  - *(Optional, implementing agent's judgment)* Hide `Key:` / `Transposed` badges on song cards while in lyrics-only mode.
+  - **`Lyrics Only`** toggle lives in the `SetListViewer` sticky header (not required on `SongViewer`) and applies to the entire set list with no per-song overrides.
+  - Defaults to OFF (chords visible) on every open — purely in-memory UI state (no `localStorage`, URL params, or backend persistence).
+  - When enabled: strips `[...]` chord tokens, collapses chord-only lines while keeping stanza blank lines/headers, cleans leftover whitespace, switches to tighter line spacing (consolidated into a shared `LyricsDisplay` component), and hides arranger config details (once Item #5 Part 3 lands).
+  - *(Optional, implementing agent's judgment)* Hide `Key:` / `Transposed` badges on song cards while in `Lyrics Only` mode.
 
 ---
 

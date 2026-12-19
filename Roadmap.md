@@ -97,13 +97,13 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 
 ---
 
-### 10. Song Zoom-Out (Shrink Text / Prevent Line Wrapping)
-- **Status:** Planned
-- **Summary:** Allow viewers to zoom out of a song below the default size so long chord/lyric lines fit cleanly without awkward wrapping, even if the text becomes smaller.
+### 10. Song Zoom-Out & Smart Chord-Over-Lyric Wrapping
+- **Status:** Completed — see [roadmap/chord-wrapping-and-zoom.md](roadmap/chord-wrapping-and-zoom.md)
+- **Summary:** Fix chord/lyric wrapping so chords always stay locked directly above their words/syllables, and add lightweight `A−` / `A+` font-size zoom controls (`60%`–`150%`, `10%` steps).
 - **Details:**
-  - Currently users can zoom in, but cannot zoom out past the default scale when a song's lines wrap around on narrower screens.
-  - Add the ability to scale down / zoom out song display (`SongViewer` and/or `SetListViewer`) to keep lines from wrapping when desired.
-  - Exact controls (e.g., zoom-out / zoom-in buttons, font-size stepping, or fit-to-width toggle, and whether zoom resets or persists) to be finalized prior to implementation.
+  - **Stacked Chord-Over-Lyric Wrapping (`LyricsDisplay`):** Replace `relative -top-3` decoupled flex items with unbreakable `inline-flex flex-col` stacked chord/lyric units (handling mid-word chords, chord-only lines, and wide chords like `[Cmaj7]`).
+  - **Zoom Controls (`SongViewer` & `SetListViewer`):** Compact `A−` / `%` (click to reset) / `A+` controls (`60%`–`150%` in `10%` steps), placed next to Transpose in `SongViewer` and globally in `SetListViewer`'s sticky header.
+  - **In-memory only:** Resets to `100%` on every page load (no `localStorage`, URL params, or backend persistence). Frontend-only change.
 
 ---
 

@@ -4,6 +4,7 @@ import axios from 'axios'
 import ArrangerConfigSummary from './ArrangerConfigSummary'
 import { useAuth } from '../context/useAuth'
 import LyricsDisplay from './LyricsDisplay'
+import ZoomControls from './ZoomControls'
 
 function parseSongEntriesParam(songsParam) {
     if (!songsParam || !songsParam.trim()) return []
@@ -36,6 +37,7 @@ function SetListViewer() {
     const [saving, setSaving] = useState(false)
     const [saveSuccess, setSaveSuccess] = useState(null)
     const [lyricsOnly, setLyricsOnly] = useState(false)
+    const [zoom, setZoom] = useState(100)
 
     const isStateless = !id
 
@@ -188,7 +190,9 @@ function SetListViewer() {
                     <p className="text-gray-400 text-sm mt-1">{songs.length} songs</p>
                 </div>
 
-                <div className="flex gap-2 sm:gap-3 shrink-0 flex-wrap sm:flex-nowrap items-center">
+                <div className="flex gap-2 sm:gap-3 shrink-0 flex-wrap items-center">
+                    <ZoomControls zoom={zoom} onChange={setZoom} />
+
                     <button
                         type="button"
                         onClick={() => setLyricsOnly(!lyricsOnly)}
@@ -269,7 +273,9 @@ function SetListViewer() {
                             </div>
 
                             <div className="font-mono text-base sm:text-lg whitespace-pre-wrap staff-lines">
-                                <LyricsDisplay lyrics={lyricsToRender} lyricsOnly={lyricsOnly} />
+                                <div style={{ fontSize: `${zoom}%` }}>
+                                    <LyricsDisplay lyrics={lyricsToRender} lyricsOnly={lyricsOnly} />
+                                </div>
                             </div>
                         </div>
                     )

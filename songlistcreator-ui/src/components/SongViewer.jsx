@@ -6,6 +6,7 @@ import AddToSetListModal from './AddToSetListModal'
 import ArrangerConfigSummary from './ArrangerConfigSummary'
 import SongArrangerConfigModal from './SongArrangerConfigModal'
 import LyricsDisplay from './LyricsDisplay'
+import ZoomControls from './ZoomControls'
 
 const SELECTED_KEYBOARD_STORAGE_KEY = 'slc_selected_keyboard'
 
@@ -15,6 +16,7 @@ function SongViewer() {
     const { isEditor } = useAuth()
     const [song, setSong] = useState(null)
     const [transpose, setTranspose] = useState(0)
+    const [zoom, setZoom] = useState(100)
     const [showAddModal, setShowAddModal] = useState(false)
     const [loading, setLoading] = useState(true)
 
@@ -261,17 +263,25 @@ function SongViewer() {
                 )}
             </div>
 
-            {/* Transposition controls */}
-            <div className="glass-panel mb-6 flex gap-4 items-center justify-center !p-3 sm:!p-4">
-                <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transpose</span>
-                <button onClick={() => handleTranspose(-1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">-</button>
-                <span className="w-8 text-center font-mono text-amber-400">{transpose}</span>
-                <button onClick={() => handleTranspose(1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">+</button>
+            {/* Transposition & zoom controls */}
+            <div className="glass-panel mb-6 flex flex-wrap gap-4 sm:gap-6 items-center justify-center !p-3 sm:!p-4">
+                <div className="flex gap-3 items-center">
+                    <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transpose</span>
+                    <button onClick={() => handleTranspose(-1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">-</button>
+                    <span className="w-8 text-center font-mono text-amber-400">{transpose}</span>
+                    <button onClick={() => handleTranspose(1)} className="px-3 py-1 bg-white/5 border border-amber-900/20 rounded hover:bg-white/10 transition-colors">+</button>
+                </div>
+                <div className="flex gap-2 items-center">
+                    <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Size</span>
+                    <ZoomControls zoom={zoom} onChange={setZoom} />
+                </div>
             </div>
 
             {/* Lyrics with staff-line background */}
             <div className="glass-panel font-mono text-base sm:text-lg whitespace-pre-wrap p-4 sm:p-8 bg-navy-950/60 staff-lines">
-                <LyricsDisplay lyrics={song.lyrics} lyricsOnly={false} />
+                <div style={{ fontSize: `${zoom}%` }}>
+                    <LyricsDisplay lyrics={song.lyrics} lyricsOnly={false} />
+                </div>
             </div>
 
             {showAddModal && <AddToSetListModal songId={song.id} onClose={() => setShowAddModal(false)} />}

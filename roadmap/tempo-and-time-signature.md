@@ -1,7 +1,7 @@
 # Grooming: Song Attribute — Tempo & Time Signature
 
 > **Roadmap Item:** #4 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Completed
 
 ---
 

@@ -1,7 +1,7 @@
 # Grooming: Export Data to JSON (Songs & Set Lists)
 
 > **Roadmap Item:** #7 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Dev Complete
 
 ---
 

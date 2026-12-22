@@ -26,7 +26,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 2. "Lyrics Only" Mode (Toggle Chords & Arranger Visibility On the Fly)
-- **Status:** Dev Complete — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
+- **Status:** Completed — see [roadmap/toggle-chords.md](roadmap/toggle-chords.md)
 - **Summary:** Allow viewers of a set list (saved or URL-only) to toggle **`Lyrics Only`** mode on or off for the entire set list.
 - **Details:**
   - **`Lyrics Only`** toggle lives in the `SetListViewer` sticky header (not required on `SongViewer`) and applies to the entire set list with no per-song overrides.
@@ -37,7 +37,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 3. Song Attribute: Enhanced Tag Management
-- **Status:** Dev Complete — see [roadmap/enhanced-tag-management.md](roadmap/enhanced-tag-management.md)
+- **Status:** Completed — see [roadmap/enhanced-tag-management.md](roadmap/enhanced-tag-management.md)
 - **Summary:** Upgrade song tagging with autocomplete chips, add multi-tag filtering to song search, and provide a Tag Management screen for bulk rename/merge/delete.
 - **Details:**
   - Replace `SongEditor`'s comma-separated tags input with an autocomplete tag-chip input backed by `GET /api/songs/tags`, preserving the user's original casing for new tags and snapping case-insensitive matches to existing canonical tags.
@@ -47,7 +47,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 4. Song Attribute: Tempo & Time Signature
-- **Status:** Dev Complete — see [roadmap/tempo-and-time-signature.md](roadmap/tempo-and-time-signature.md)
+- **Status:** Completed — see [roadmap/tempo-and-time-signature.md](roadmap/tempo-and-time-signature.md)
 - **Summary:** Support tracking song tempo and surfacing time signature cleanly across editing and viewing flows.
 - **Details:**
   - Add optional free-text `tempo` to `Song` / `SongRecord`, `SongEditor`, `SongViewer`, and `SetListViewer` (displayed literally as entered, hidden when empty).
@@ -57,7 +57,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 5. Song Attribute: Arranger Configs (Styles, Voices & Devices)
-- **Status:** Dev Complete — see [roadmap/arranger-configs.md](roadmap/arranger-configs.md)
+- **Status:** Completed — see [roadmap/arranger-configs.md](roadmap/arranger-configs.md)
 - **Summary:** Maintain a catalog of arranger keyboards (Styles with embedded OTS, and Voices) via bulk JSON upload, provide rich Style/Voice search, and attach one or more keyboard-specific configs to each song (with Set List & URL-only Set List support).
 - **Details:**
   - **Catalog (Admin-managed, public read-only):** `Keyboard`, `KeyboardStyle` (with embedded `OtsEntry` supporting multi-voice `part` layers), and `Voice` entities in Cloud Datastore; primary ingestion via validated JSON bulk upload (with upsert & export) plus manual CRUD.
@@ -66,7 +66,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 6. Authentication, Edit Restrictions & Admin Screen
-- **Status:** Dev Complete — see [roadmap/auth-and-admin.md](roadmap/auth-and-admin.md)
+- **Status:** Completed — see [roadmap/auth-and-admin.md](roadmap/auth-and-admin.md)
 - **Summary:** Add Google Sign-In (stateless signed `HttpOnly` cookie), restrict write operations to allowlisted editors on the shared library, and introduce a hidden Manage screen (`/manage`).
 - **Details:**
   - **Auth & Nav:** Google Identity Services button → backend verifies Google ID token → issues signed `HttpOnly` JWT cookie (App Engine F1 scale-to-zero friendly), plus a `local`-profile-only dev role switcher. Replaces `"Default User / Free Tier"` with the logged-in user or **Guest Mode**.
@@ -76,7 +76,7 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 ---
 
 ### 7. Export Data to JSON (Songs & Set Lists)
-- **Status:** Groomed — see [roadmap/json-exports.md](roadmap/json-exports.md)
+- **Status:** Dev Complete — see [roadmap/json-exports.md](roadmap/json-exports.md)
 - **Summary:** Allow admins to download separate full-table JSON backups for Songs and persisted Set Lists from the `/manage` screen.
 - **Details:**
   - **Admin-only (`/manage` → Backups / Export tab):** Protected under `/api/admin/export/**`; not exposed on public screens.

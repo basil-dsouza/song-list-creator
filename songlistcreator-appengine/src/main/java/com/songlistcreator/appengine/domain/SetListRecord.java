@@ -30,7 +30,10 @@ public class SetListRecord {
     @Field(name = "keyboard_id")
     private Long keyboardId;
 
+    @Unindexed
     private List<Long> songIds;
+
+    @Unindexed
     private List<Integer> transpositions;
 
     @Unindexed

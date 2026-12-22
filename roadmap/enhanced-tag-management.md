@@ -1,7 +1,7 @@
 # Grooming: Enhanced Tag Management & Tag Search
 
 > **Roadmap Item:** #3 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Completed
 
 ---
 

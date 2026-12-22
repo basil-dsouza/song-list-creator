@@ -1,7 +1,7 @@
 # Grooming: "Lyrics Only" Mode (Toggle Chords & Arranger Visibility)
 
 > **Roadmap Item:** #2 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Completed
 
 ---
 

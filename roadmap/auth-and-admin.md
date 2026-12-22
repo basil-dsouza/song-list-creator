@@ -1,7 +1,7 @@
 # Grooming: Authentication, Edit Restrictions & Admin Screen
 
 > **Roadmap Item:** #6 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Completed
 
 ---
 

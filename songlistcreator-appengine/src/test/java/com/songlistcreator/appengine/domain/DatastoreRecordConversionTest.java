@@ -224,7 +224,16 @@ class DatastoreRecordConversionTest {
                 .createdBy("editor@example.com")
                 .modifiedBy("editor@example.com")
                 .build();
-        assertThat(converter.read(SetListRecord.class, writeEntity("setlists", setList.getId(), setList))).isEqualTo(setList);
+        Entity setListEntity = writeEntity("setlists", setList.getId(), setList);
+        assertThat(setListEntity.getValue("userId").excludeFromIndexes()).isFalse();
+        for (String field : List.of("songIds", "transpositions", "arranger_config_ids")) {
+            Value<?> listVal = setListEntity.getValue(field);
+            assertThat(listVal).isInstanceOf(ListValue.class);
+            for (Value<?> item : ((ListValue) listVal).get()) {
+                assertThat(item.excludeFromIndexes()).as("field %s item", field).isTrue();
+            }
+        }
+        assertThat(converter.read(SetListRecord.class, setListEntity)).isEqualTo(setList);
 
         KeyboardRecord keyboard = KeyboardRecord.builder()
                 .id(7L)

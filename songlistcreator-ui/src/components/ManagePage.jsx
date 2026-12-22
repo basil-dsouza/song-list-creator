@@ -6,10 +6,11 @@ import AllowedUsersManager from './AllowedUsersManager'
 import ArrangerManager from './ArrangerManager'
 import TagManager from './TagManager'
 import AiAssistant from './AiAssistant'
+import DataExportPanel from './DataExportPanel'
 
 const DevDebugTools = import.meta.env.DEV ? lazy(() => import('./DebugTools')) : null
 
-const VALID_TABS = new Set(['users', 'arrangers', 'tags', 'ai', 'debug'])
+const VALID_TABS = new Set(['users', 'arrangers', 'tags', 'ai', 'export', 'debug'])
 
 function ManagePage() {
     const { devMode } = useAuth()
@@ -116,6 +117,17 @@ function ManagePage() {
                 >
                     AI Assistant
                 </button>
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('export')}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        activeTab === 'export'
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                            : 'text-gray-400 hover:text-amber-200'
+                    }`}
+                >
+                    Backups / Export
+                </button>
                 {devMode && (
                     <button
                         type="button"
@@ -135,6 +147,7 @@ function ManagePage() {
             {activeTab === 'arrangers' && <ArrangerManager />}
             {activeTab === 'tags' && <TagManager />}
             {activeTab === 'ai' && <AiAssistant initialSongId={initialSongId} />}
+            {activeTab === 'export' && <DataExportPanel />}
 
             {devMode && activeTab === 'debug' && (
                 <div className="space-y-6">

@@ -509,6 +509,36 @@ export async function setupMockApi(page, options = {}) {
     }
 
     // Admin routes
+    if (method === 'GET' && pathname === '/api/admin/export/songs') {
+      const payload = {
+        exportedAt: '2026-12-22T23:00:00Z',
+        version: 1,
+        type: 'songs',
+        count: state.songs.length,
+        songs: state.songs,
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=utf-8',
+        headers: { 'Content-Disposition': 'attachment; filename="songs-export-2026-12-22.json"' },
+        body: JSON.stringify(payload, null, 2),
+      })
+    }
+    if (method === 'GET' && pathname === '/api/admin/export/setlists') {
+      const payload = {
+        exportedAt: '2026-12-22T23:00:00Z',
+        version: 1,
+        type: 'setlists',
+        count: state.setLists.length,
+        setLists: state.setLists,
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=utf-8',
+        headers: { 'Content-Disposition': 'attachment; filename="setlists-export-2026-12-22.json"' },
+        body: JSON.stringify(payload, null, 2),
+      })
+    }
     if (method === 'GET' && pathname === '/api/admin/allowed-users') {
       return fulfillJson(route, 200, {
         adminEmails: state.adminEmails,

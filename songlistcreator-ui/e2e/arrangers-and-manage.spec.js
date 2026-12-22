@@ -26,11 +26,12 @@ test.describe('Arranger Catalog and Admin Manage Flows', () => {
     await page.getByRole('button', { name: '★ Favorites' }).click()
 
     // Toggle favorite triggers PUT
-    const favPromise = page.waitForRequest(
-      r => r.method() === 'PUT' && new URL(r.url()).pathname === '/api/keyboards/100/styles/302/favorite'
+    const favPromise = page.waitForResponse(
+      r => r.request().method() === 'PUT' && new URL(r.url()).pathname === '/api/keyboards/100/styles/302/favorite'
     )
     await page.getByRole('button', { name: 'Add AcousticPop to favorites' }).click()
-    await favPromise
+    const favRes = await favPromise
+    expect(favRes.status()).toBe(200)
     expect(
       requests.some(
         r => r.method === 'PUT' && r.pathname === '/api/keyboards/100/styles/302/favorite'
@@ -104,6 +105,26 @@ test.describe('Arranger Catalog and Admin Manage Flows', () => {
     // AI Assistant tab renders cleanly
     await page.getByRole('button', { name: 'AI Assistant' }).click()
     await expect(page.getByRole('button', { name: 'Song Metadata' })).toBeVisible()
+
+    // Backups / Export tab triggers both JSON downloads
+    await page.getByRole('button', { name: 'Backups / Export' }).click()
+    await expect(page.getByRole('heading', { name: 'Backups / JSON Export' })).toBeVisible()
+
+    const songsDownloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Export All Songs (JSON)' }).click()
+    const songsDownload = await songsDownloadPromise
+    expect(songsDownload.suggestedFilename()).toMatch(/^songs-export-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(
+      requests.some(r => r.method === 'GET' && r.pathname === '/api/admin/export/songs')
+    ).toBe(true)
+
+    const setListsDownloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Export All Set Lists (JSON)' }).click()
+    const setListsDownload = await setListsDownloadPromise
+    expect(setListsDownload.suggestedFilename()).toMatch(/^setlists-export-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(
+      requests.some(r => r.method === 'GET' && r.pathname === '/api/admin/export/setlists')
+    ).toBe(true)
 
     assertNoErrors()
   })

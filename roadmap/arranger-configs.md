@@ -1,7 +1,7 @@
 # Grooming: Arranger Configs (Styles, Voices & Devices)
 
 > **Roadmap Item:** #5 in [Roadmap.md](../Roadmap.md)  
-> **Status:** Groomed (Ready for Implementation)
+> **Status:** Completed
 
 ---
 

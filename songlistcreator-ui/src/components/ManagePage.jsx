@@ -1,14 +1,23 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import axios from 'axios'
 import { useAuth } from '../context/useAuth'
 import AllowedUsersManager from './AllowedUsersManager'
 import ArrangerManager from './ArrangerManager'
 import TagManager from './TagManager'
+import AiAssistant from './AiAssistant'
 import DebugTools from './DebugTools'
+
+const VALID_TABS = new Set(['users', 'arrangers', 'tags', 'ai', 'debug'])
 
 function ManagePage() {
     const { devMode } = useAuth()
-    const [activeTab, setActiveTab] = useState('users')
+    const [searchParams] = useSearchParams()
+    const initialTab = searchParams.get('tab')
+    const initialSongId = searchParams.get('songId')
+    const [activeTab, setActiveTab] = useState(
+        initialTab && VALID_TABS.has(initialTab) ? initialTab : 'users'
+    )
     const [seedingArrangers, setSeedingArrangers] = useState(false)
     const [seedResult, setSeedResult] = useState(null)
     const [seedingSongConfigs, setSeedingSongConfigs] = useState(false)
@@ -95,6 +104,17 @@ function ManagePage() {
                 >
                     Tag Management
                 </button>
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('ai')}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        activeTab === 'ai'
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                            : 'text-gray-400 hover:text-amber-200'
+                    }`}
+                >
+                    AI Assistant
+                </button>
                 {devMode && (
                     <button
                         type="button"
@@ -113,6 +133,7 @@ function ManagePage() {
             {activeTab === 'users' && <AllowedUsersManager />}
             {activeTab === 'arrangers' && <ArrangerManager />}
             {activeTab === 'tags' && <TagManager />}
+            {activeTab === 'ai' && <AiAssistant initialSongId={initialSongId} />}
 
             {devMode && activeTab === 'debug' && (
                 <div className="space-y-6">

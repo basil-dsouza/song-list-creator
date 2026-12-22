@@ -86,14 +86,19 @@ This document tracks planned features, enhancements, and cleanup items for SongL
 
 ---
 
-### 9. AI-Assisted Song Metadata Suggestions (Tags, Styles & Voices)
-- **Status:** Needs Detailed Grooming
-- **Summary:** Use AI (Gemini) to suggest tags, arranger styles, and voices for songs—either via an in-app Gemini API integration or an offline workflow with an admin-only upload back to the site.
-- **Details:**
-  - *(General intention — to be groomed in detail later.)*
-  - **Option A — In-App Gemini API Integration:** Integrate the Gemini API directly into the application to generate suggested tags, styles, and voices for a song.
-  - **Option B — Offline Generation + Admin-Only Upload:** Run suggestion generation offline (e.g., against exported song/catalog data) and upload the resulting tags, styles, and voices back into the application via an admin-only flow.
-  - Design decisions to groom later include choosing between Option A, Option B, or supporting both, prompt/catalog context, review/approval UX, cost/quota handling, and admin upload format.
+### 9. AI-Assisted Song Metadata, Tag Cleanup & Arranger Config Suggestions
+- **Status:** Part 1: Dev Complete | Part 2: Groomed — see [roadmap/ai-suggestions.md](roadmap/ai-suggestions.md)
+- **Summary:** Admin-only AI assistant inside `/manage` (plus an Admin-only shortcut on `SongViewer`) to suggest song metadata, clean up tags, and recommend keyboard arranger configs — rolled out in two phases sharing one JSON schema and Review/Apply UI.
+- **Part 1 — Prompt Builder & JSON Paste/Apply (Status: Dev Complete, \$0 API Cost):**
+  - Strictly `ROLE_ADMIN` (`/api/admin/ai/**`, `/manage` → AI Assistant tab + Admin shortcut on `SongViewer`), supporting both single-song and filtered batch selection.
+  - **Song Metadata mode:** User selects which fields to suggest (`artist`, `genre`, `key`, `timeSignature`, `tempo`, `tags`), with an **"Only fill if empty"** option enforced in both prompt and apply.
+  - **Tag Cleanup & Suggestions mode:** Supports both **library-wide taxonomy cleanup** (merge/rename/delete) and **per-song tag audit/suggestions** (add/remove against canonical tags).
+  - **Arranger Config Selection mode:** Compacts a selected keyboard's Styles & Voices (with optional filters like Favorites / time signature / full compact list), suggests matching Style/OTS/Voices/Tempo/Notes, and strictly validates catalog IDs on apply.
+  - Generates a copyable prompt, accepts pasted/uploaded JSON, and renders an interactive diff preview with per-item checkboxes before saving.
+- **Part 2 — Admin-Only Gemini API Integration, Model Tiers & Cost Audit (Status: Groomed):**
+  - Adds 1-click **"Run with Gemini"** to all Part 1 modes via a lightweight Spring `RestClient` call to the Gemini REST API (`GEMINI_API_KEY`, graceful fallback when unset), feeding responses directly into the same Preview/Apply UI.
+  - **Configurable Model Tiers:** `Fast / Budget`, `Balanced`, and `Best Quality` tiers (model IDs + per-1M token USD rates) configured in `application.properties` and overridable via environment variables.
+  - **Token, Cost & Audit Logging:** Displays exact input/output/thought tokens and estimated USD cost after each run, persists every invocation to Datastore (`ai_usage_audit`), and surfaces monthly/all-time totals and run history in `/manage`.
 
 ---
 

@@ -13,7 +13,7 @@ const SELECTED_KEYBOARD_STORAGE_KEY = 'slc_selected_keyboard'
 function SongViewer() {
     const { id } = useParams()
     const navigate = useNavigate()
-    const { isEditor } = useAuth()
+    const { isEditor, isAdmin } = useAuth()
     const [song, setSong] = useState(null)
     const [transpose, setTranspose] = useState(0)
     const [zoom, setZoom] = useState(100)
@@ -179,16 +179,29 @@ function SongViewer() {
                     </div>
                 </div>
 
-                {isEditor && (
+                {(isEditor || isAdmin) && (
                     <div className="flex gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-                        <button
-                            onClick={() => setShowAddModal(true)}
-                            className="btn-secondary text-xs sm:text-sm"
-                        >
-                            + Set List
-                        </button>
-                        <Link to={`/edit/${id}`} className="px-3 sm:px-4 py-2 bg-white/5 border border-amber-900/20 rounded-lg hover:bg-white/10 text-sm transition-colors">Edit</Link>
-                        <button onClick={handleDelete} className="px-3 sm:px-4 py-2 bg-red-900/30 hover:bg-red-900/50 rounded-lg text-red-300 text-sm transition-colors">Delete</button>
+                        {isAdmin && (
+                            <Link
+                                to={`/manage?tab=ai&songId=${id}`}
+                                className="px-3 sm:px-4 py-2 bg-emerald-900/30 border border-emerald-500/30 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs sm:text-sm transition-colors"
+                                title="Open AI Assistant for this song"
+                            >
+                                AI Suggest
+                            </Link>
+                        )}
+                        {isEditor && (
+                            <>
+                                <button
+                                    onClick={() => setShowAddModal(true)}
+                                    className="btn-secondary text-xs sm:text-sm"
+                                >
+                                    + Set List
+                                </button>
+                                <Link to={`/edit/${id}`} className="px-3 sm:px-4 py-2 bg-white/5 border border-amber-900/20 rounded-lg hover:bg-white/10 text-sm transition-colors">Edit</Link>
+                                <button onClick={handleDelete} className="px-3 sm:px-4 py-2 bg-red-900/30 hover:bg-red-900/50 rounded-lg text-red-300 text-sm transition-colors">Delete</button>
+                            </>
+                        )}
                     </div>
                 )}
             </div>

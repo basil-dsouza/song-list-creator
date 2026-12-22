@@ -104,8 +104,8 @@ public class CoreConfig {
     @Bean public SetListSongAdder setListSongAdder(SetListRepository sr, SongProvider sp) { return new SetListSongAdder(sr, sp); }
     @Bean public SetListSongRemover setListSongRemover(SetListRepository r) { return new SetListSongRemover(r); }
     @Bean public SetListSongsProvider setListSongsProvider(
-            SetListRepository sr, SongProvider sp, SongArrangerConfigsProvider acp) {
-        return new SetListSongsProvider(sr, sp, acp);
+            SetListRepository sr, SongProvider sp, SongArrangerConfigsProvider acp, Transposer t) {
+        return new SetListSongsProvider(sr, sp, acp, t);
     }
 
     @Bean public KeyboardCreator keyboardCreator(KeyboardRepository r) { return new KeyboardCreator(r); }

@@ -18,6 +18,7 @@ import com.songlistcreator.core.domain.setlist.SetListEntry;
 import com.songlistcreator.core.domain.song.ConfigVoice;
 import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongArrangerConfig;
+import com.songlistcreator.core.domain.song.Transposer;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -53,7 +54,7 @@ public class SongArrangerConfigStepDefinitions {
                 context.getVoiceRepository(), context.getSongArrangerConfigRepository());
         SongProvider songProvider = new SongProvider(context.getSongRepository());
         this.setListSongsProvider = new SetListSongsProvider(
-                context.getSetListRepository(), songProvider, configsProvider);
+                context.getSetListRepository(), songProvider, configsProvider, new Transposer());
     }
 
     @Given("song arranger configs are empty")

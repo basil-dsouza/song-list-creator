@@ -1,5 +1,7 @@
 package com.songlistcreator.core.application.arranger.catalog;
 
+import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
+import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import com.songlistcreator.core.domain.arranger.KeyboardStyle;
@@ -15,26 +17,40 @@ import java.util.*;
 @Slf4j
 @RequiredArgsConstructor
 public class ArrangerCatalogImporter {
+    public static final int MAX_VOICES = 2000;
+    public static final int MAX_STYLES = 2000;
+
     private final KeyboardRepository keyboardRepository;
     private final KeyboardStyleRepository styleRepository;
     private final VoiceRepository voiceRepository;
 
     public ArrangerImportPreview preview(ArrangerCatalogPayload payload) {
+        return buildPreview(payload).preview;
+    }
+
+    private PreviewContext buildPreview(ArrangerCatalogPayload payload) {
         List<String> errors = new ArrayList<>();
         List<String> warnings = new ArrayList<>();
 
         if (payload == null || payload.getKeyboard() == null || isBlank(payload.getKeyboard().getModel())) {
             errors.add("Keyboard object with a non-empty 'model' is required.");
-            return ArrangerImportPreview.builder()
+            ArrangerImportPreview p = ArrangerImportPreview.builder()
                     .errors(errors)
                     .warnings(warnings)
                     .build();
+            return new PreviewContext(p, null, Collections.emptyList(), Collections.emptyList());
         }
 
         String model = payload.getKeyboard().getModel().trim();
-        Optional<Keyboard> existingKeyboard = keyboardRepository.findByModelIgnoreCase(model);
-        String keyboardAction = existingKeyboard.isPresent() ? "UPDATE" : "CREATE";
-        Long existingKeyboardId = existingKeyboard.map(Keyboard::getId).orElse(null);
+        try {
+            UrlValidator.validateAndNormalize(payload.getKeyboard().getReferenceUrl());
+        } catch (IllegalArgumentException e) {
+            errors.add("keyboard.referenceUrl: " + e.getMessage());
+        }
+        Optional<Keyboard> existingKeyboardOpt = keyboardRepository.findByModelIgnoreCase(model);
+        Keyboard existingKeyboard = existingKeyboardOpt.orElse(null);
+        String keyboardAction = existingKeyboard != null ? "UPDATE" : "CREATE";
+        Long existingKeyboardId = existingKeyboard != null ? existingKeyboard.getId() : null;
 
         List<Voice> existingVoices = existingKeyboardId != null
                 ? voiceRepository.findByKeyboardId(existingKeyboardId)
@@ -51,32 +67,40 @@ public class ArrangerCatalogImporter {
                 existingVoiceByKey.putIfAbsent(key, v);
             }
             if (!isBlank(v.getName())) {
-                availableVoiceNames.add(v.getName().trim().toLowerCase());
+                availableVoiceNames.add(v.getName().trim().toLowerCase(Locale.ROOT));
             }
         }
 
         int voicesToCreate = 0;
         int voicesToUpdate = 0;
         if (payload.getVoices() != null) {
-            Set<String> seenVoiceKeys = new HashSet<>();
-            for (int i = 0; i < payload.getVoices().size(); i++) {
-                Voice voice = payload.getVoices().get(i);
-                String label = "voices[" + i + "]";
-                if (voice == null || isBlank(voice.getName()) || isBlank(voice.getBankCategory())) {
-                    errors.add(label + ": 'name' and 'bankCategory' are required.");
-                    continue;
+            if (payload.getVoices().size() > MAX_VOICES) {
+                errors.add("voices: exceeds maximum import limit of " + MAX_VOICES + ".");
+            } else {
+                Set<String> seenVoiceKeys = new HashSet<>();
+                for (int i = 0; i < payload.getVoices().size(); i++) {
+                    Voice voice = payload.getVoices().get(i);
+                    String label = "voices[" + i + "]";
+                    if (voice == null || isBlank(voice.getName()) || isBlank(voice.getBankCategory())) {
+                        errors.add(label + ": 'name' and 'bankCategory' are required.");
+                        continue;
+                    }
+                    if (voice.getSlotNumber() != null && voice.getSlotNumber() <= 0) {
+                        errors.add(label + ": 'slotNumber' must be positive.");
+                        continue;
+                    }
+                    String key = naturalKey(voice.getSlotNumber(), voice.getBankCategory(), voice.getName());
+                    if (!seenVoiceKeys.add(key)) {
+                        errors.add(label + " ('" + voice.getName().trim() + "'): duplicate natural key in upload (" + key + ").");
+                        continue;
+                    }
+                    if (existingVoiceByKey.containsKey(key)) {
+                        voicesToUpdate++;
+                    } else {
+                        voicesToCreate++;
+                    }
+                    availableVoiceNames.add(voice.getName().trim().toLowerCase(Locale.ROOT));
                 }
-                String key = naturalKey(voice.getSlotNumber(), voice.getBankCategory(), voice.getName());
-                if (!seenVoiceKeys.add(key)) {
-                    errors.add(label + " ('" + voice.getName().trim() + "'): duplicate natural key in upload (" + key + ").");
-                    continue;
-                }
-                if (existingVoiceByKey.containsKey(key)) {
-                    voicesToUpdate++;
-                } else {
-                    voicesToCreate++;
-                }
-                availableVoiceNames.add(voice.getName().trim().toLowerCase());
             }
         }
 
@@ -91,33 +115,38 @@ public class ArrangerCatalogImporter {
         int stylesToCreate = 0;
         int stylesToUpdate = 0;
         if (payload.getStyles() != null) {
-            Set<String> seenStyleKeys = new HashSet<>();
-            for (int i = 0; i < payload.getStyles().size(); i++) {
-                KeyboardStyle style = payload.getStyles().get(i);
-                String label = "styles[" + i + "]";
-                if (style == null || isBlank(style.getName()) || isBlank(style.getBankCategory()) || isBlank(style.getGenre())) {
-                    errors.add(label + ": 'name', 'bankCategory', and 'genre' are required.");
-                    continue;
-                }
-                String styleName = style.getName().trim();
-                String key = naturalKey(style.getSlotNumber(), style.getBankCategory(), styleName);
-                if (!seenStyleKeys.add(key)) {
-                    errors.add(label + " ('" + styleName + "'): duplicate natural key in upload (" + key + ").");
-                    continue;
-                }
+            if (payload.getStyles().size() > MAX_STYLES) {
+                errors.add("styles: exceeds maximum import limit of " + MAX_STYLES + ".");
+            } else {
+                Set<String> seenStyleKeys = new HashSet<>();
+                for (int i = 0; i < payload.getStyles().size(); i++) {
+                    KeyboardStyle style = payload.getStyles().get(i);
+                    String label = "styles[" + i + "]";
+                    if (style == null || isBlank(style.getName()) || isBlank(style.getBankCategory()) || isBlank(style.getGenre())) {
+                        errors.add(label + ": 'name', 'bankCategory', and 'genre' are required.");
+                        continue;
+                    }
+                    String styleName = style.getName().trim();
+                    String styleLabel = label + " ('" + styleName + "')";
+                    String key = naturalKey(style.getSlotNumber(), style.getBankCategory(), styleName);
+                    if (!seenStyleKeys.add(key)) {
+                        errors.add(styleLabel + ": duplicate natural key in upload (" + key + ").");
+                        continue;
+                    }
 
-                validateBpm(style, label + " ('" + styleName + "')", errors);
-                validateOts(style, label + " ('" + styleName + "')", availableVoiceNames, errors, warnings);
+                    ArrangerStyleValidator.validate(style, styleLabel, errors);
+                    addOtsWarnings(style, styleLabel, availableVoiceNames, warnings);
 
-                if (existingStyleByKey.containsKey(key)) {
-                    stylesToUpdate++;
-                } else {
-                    stylesToCreate++;
+                    if (existingStyleByKey.containsKey(key)) {
+                        stylesToUpdate++;
+                    } else {
+                        stylesToCreate++;
+                    }
                 }
             }
         }
 
-        return ArrangerImportPreview.builder()
+        ArrangerImportPreview preview = ArrangerImportPreview.builder()
                 .keyboardAction(keyboardAction)
                 .keyboardId(existingKeyboardId)
                 .keyboardModel(model)
@@ -128,10 +157,12 @@ public class ArrangerCatalogImporter {
                 .warnings(warnings)
                 .errors(errors)
                 .build();
+        return new PreviewContext(preview, existingKeyboard, existingVoices, existingStyles);
     }
 
     public ArrangerImportPreview commit(ArrangerCatalogPayload payload) {
-        ArrangerImportPreview preview = preview(payload);
+        PreviewContext ctx = buildPreview(payload);
+        ArrangerImportPreview preview = ctx.preview;
         if (!preview.isValid()) {
             log.warn("Arranger catalog import rejected with {} validation error(s)", preview.getErrors().size());
             return preview;
@@ -139,35 +170,44 @@ public class ArrangerCatalogImporter {
 
         Keyboard incomingKeyboard = payload.getKeyboard();
         String model = incomingKeyboard.getModel().trim();
+        String normalizedReferenceUrl = UrlValidator.validateAndNormalize(incomingKeyboard.getReferenceUrl());
         Date now = new Date();
 
-        Keyboard keyboardToSave = keyboardRepository.findByModelIgnoreCase(model)
-                .map(existing -> {
-                    existing.setManufacturer(incomingKeyboard.getManufacturer());
-                    existing.setModel(model);
-                    existing.setSeries(incomingKeyboard.getSeries());
-                    existing.setReferenceUrl(incomingKeyboard.getReferenceUrl());
-                    existing.setNotes(incomingKeyboard.getNotes());
-                    existing.setModified(now);
-                    return existing;
-                })
-                .orElseGet(() -> Keyboard.builder()
-                        .manufacturer(incomingKeyboard.getManufacturer())
-                        .model(model)
-                        .series(incomingKeyboard.getSeries())
-                        .referenceUrl(incomingKeyboard.getReferenceUrl())
-                        .notes(incomingKeyboard.getNotes())
-                        .created(now)
-                        .modified(now)
-                        .build());
+        Keyboard keyboardToSave;
+        if (ctx.existingKeyboard != null) {
+            keyboardToSave = ctx.existingKeyboard;
+            keyboardToSave.setManufacturer(incomingKeyboard.getManufacturer());
+            keyboardToSave.setModel(model);
+            keyboardToSave.setSeries(incomingKeyboard.getSeries());
+            keyboardToSave.setReferenceUrl(normalizedReferenceUrl);
+            keyboardToSave.setNotes(incomingKeyboard.getNotes());
+            keyboardToSave.setModified(now);
+        } else {
+            keyboardToSave = Keyboard.builder()
+                    .manufacturer(incomingKeyboard.getManufacturer())
+                    .model(model)
+                    .series(incomingKeyboard.getSeries())
+                    .referenceUrl(normalizedReferenceUrl)
+                    .notes(incomingKeyboard.getNotes())
+                    .created(now)
+                    .modified(now)
+                    .build();
+        }
 
         Keyboard savedKeyboard = keyboardRepository.save(keyboardToSave);
         Long keyboardId = savedKeyboard.getId();
         preview.setKeyboardId(keyboardId);
 
+        Map<String, Voice> voiceByName = new HashMap<>();
+        for (Voice v : ctx.existingVoices) {
+            if (!isBlank(v.getName())) {
+                voiceByName.putIfAbsent(v.getName().trim().toLowerCase(Locale.ROOT), v);
+            }
+        }
+
         if (payload.getVoices() != null && !payload.getVoices().isEmpty()) {
             Map<String, Voice> existingVoiceByKey = new HashMap<>();
-            for (Voice v : voiceRepository.findByKeyboardId(keyboardId)) {
+            for (Voice v : ctx.existingVoices) {
                 String key = naturalKey(v.getSlotNumber(), v.getBankCategory(), v.getName());
                 if (key != null) {
                     existingVoiceByKey.putIfAbsent(key, v);
@@ -192,19 +232,17 @@ public class ArrangerCatalogImporter {
                         .build();
                 voicesToSave.add(toSave);
             }
-            voiceRepository.saveAll(voicesToSave);
-        }
-
-        Map<String, Voice> voiceByName = new HashMap<>();
-        for (Voice v : voiceRepository.findByKeyboardId(keyboardId)) {
-            if (!isBlank(v.getName())) {
-                voiceByName.putIfAbsent(v.getName().trim().toLowerCase(), v);
+            List<Voice> savedVoices = voiceRepository.saveAll(voicesToSave);
+            for (Voice v : savedVoices) {
+                if (!isBlank(v.getName())) {
+                    voiceByName.put(v.getName().trim().toLowerCase(Locale.ROOT), v);
+                }
             }
         }
 
         if (payload.getStyles() != null && !payload.getStyles().isEmpty()) {
             Map<String, KeyboardStyle> existingStyleByKey = new HashMap<>();
-            for (KeyboardStyle s : styleRepository.findByKeyboardId(keyboardId)) {
+            for (KeyboardStyle s : ctx.existingStyles) {
                 String key = naturalKey(s.getSlotNumber(), s.getBankCategory(), s.getName());
                 if (key != null) {
                     existingStyleByKey.putIfAbsent(key, s);
@@ -256,7 +294,7 @@ public class ArrangerCatalogImporter {
         List<OtsEntry> resolved = new ArrayList<>(incoming.size());
         for (OtsEntry entry : incoming) {
             String trimmedName = entry.getVoiceName().trim();
-            Voice matchedVoice = voiceByName.get(trimmedName.toLowerCase());
+            Voice matchedVoice = voiceByName.get(trimmedName.toLowerCase(Locale.ROOT));
             String trimmedPart = isBlank(entry.getPart()) ? null : entry.getPart().trim();
             resolved.add(OtsEntry.builder()
                     .slot(entry.getSlot())
@@ -268,60 +306,19 @@ public class ArrangerCatalogImporter {
         return resolved;
     }
 
-    private void validateBpm(KeyboardStyle style, String label, List<String> errors) {
-        Integer def = style.getDefaultBpm();
-        Integer min = style.getBpmMin();
-        Integer max = style.getBpmMax();
-
-        if (def != null && def <= 0) {
-            errors.add(label + ": 'defaultBpm' must be positive.");
-        }
-        if (min != null && min <= 0) {
-            errors.add(label + ": 'bpmMin' must be positive.");
-        }
-        if (max != null && max <= 0) {
-            errors.add(label + ": 'bpmMax' must be positive.");
-        }
-        if (min != null && max != null && min > max) {
-            errors.add(label + ": 'bpmMin' (" + min + ") cannot exceed 'bpmMax' (" + max + ").");
-        }
-        if (def != null && min != null && def < min) {
-            errors.add(label + ": 'defaultBpm' (" + def + ") cannot be below 'bpmMin' (" + min + ").");
-        }
-        if (def != null && max != null && def > max) {
-            errors.add(label + ": 'defaultBpm' (" + def + ") cannot exceed 'bpmMax' (" + max + ").");
-        }
-    }
-
-    private void validateOts(
+    private void addOtsWarnings(
             KeyboardStyle style,
             String label,
             Set<String> availableVoiceNames,
-            List<String> errors,
             List<String> warnings) {
         if (style.getOtsEntries() == null || style.getOtsEntries().isEmpty()) {
             return;
         }
-        Set<String> seenSlotParts = new HashSet<>();
         for (OtsEntry entry : style.getOtsEntries()) {
-            if (entry == null) {
-                errors.add(label + ": null OTS entry.");
+            if (entry == null || isBlank(entry.getVoiceName())) {
                 continue;
             }
-            if (entry.getSlot() < 1 || entry.getSlot() > 4) {
-                errors.add(label + ": OTS slot must be between 1 and 4 (got " + entry.getSlot() + ").");
-            }
-            if (isBlank(entry.getVoiceName())) {
-                errors.add(label + ": OTS slot " + entry.getSlot() + " requires a non-empty 'voiceName'.");
-                continue;
-            }
-            String normPart = isBlank(entry.getPart()) ? "" : entry.getPart().trim().toUpperCase();
-            String slotPartKey = entry.getSlot() + "|" + normPart;
-            if (!seenSlotParts.add(slotPartKey)) {
-                errors.add(label + ": duplicate OTS entry for slot " + entry.getSlot()
-                        + (normPart.isEmpty() ? "" : " part " + normPart) + ".");
-            }
-            String normalizedVoiceName = entry.getVoiceName().trim().toLowerCase();
+            String normalizedVoiceName = entry.getVoiceName().trim().toLowerCase(Locale.ROOT);
             if (!availableVoiceNames.contains(normalizedVoiceName)) {
                 warnings.add(label + ": OTS slot " + entry.getSlot() + " voice '" + entry.getVoiceName().trim()
                         + "' not found in keyboard voices (will store name only).");
@@ -336,7 +333,15 @@ public class ArrangerCatalogImporter {
         if (isBlank(bankCategory) || isBlank(name)) {
             return null;
         }
-        return "NAME:" + bankCategory.trim().toLowerCase() + "|" + name.trim().toLowerCase();
+        return "NAME:" + bankCategory.trim().toLowerCase(Locale.ROOT) + "|" + name.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private record PreviewContext(
+            ArrangerImportPreview preview,
+            Keyboard existingKeyboard,
+            List<Voice> existingVoices,
+            List<KeyboardStyle> existingStyles
+    ) {
     }
 
     private static boolean isBlank(String s) {

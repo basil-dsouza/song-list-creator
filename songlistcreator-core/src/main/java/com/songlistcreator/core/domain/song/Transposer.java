@@ -11,81 +11,93 @@ public class Transposer {
     private static final List<String> CHROMATIC_FLAT = Arrays.asList(
             "C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B");
 
-    // Regex to find chords in brackets [Am], [C#m7], [G/B]
+    // Regex to find bracketed segments like [Am], [C#m7], [G/B], [Chorus]
     private static final Pattern CHORD_PATTERN = Pattern.compile("\\[(.*?)\\]");
 
+    // Strict chord pattern so non-chord bracketed text ([Chorus], [Bridge], [], etc.) is left untouched
+    public static final String VALID_CHORD_REGEX =
+            "^([A-G][#b]?)((?:maj|min|m|M|dim|aug|\\+|°|ø|Δ)?(?:6/9|2|4|5|6|7|9|11|13)?(?:sus[24]?|add(?:2|4|6|9|11|13)|maj(?:7|9|11|13)?|min(?:7|9|11|13)?|dim7?|[#b](?:5|9|11|13)|no[35])*)(?:/([A-G][#b]?))?$";
+    private static final Pattern VALID_CHORD_PATTERN = Pattern.compile(VALID_CHORD_REGEX);
+
     public String transpose(String lyrics, String fromKey, int semitones) {
-        if (semitones == 0)
+        if (lyrics == null || lyrics.isEmpty() || semitones == 0) {
             return lyrics;
+        }
 
-        // Normalize
-        int steps = semitones % 12;
-        if (steps < 0)
-            steps += 12;
+        // Normalize to 0..11
+        int steps = Math.floorMod(semitones, 12);
+        if (steps == 0) {
+            return lyrics;
+        }
 
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         Matcher matcher = CHORD_PATTERN.matcher(lyrics);
 
         while (matcher.find()) {
-            String chord = matcher.group(1);
-            String transposedChord = transposeChord(chord, steps);
-            matcher.appendReplacement(sb, "[" + transposedChord + "]");
+            String candidate = matcher.group(1);
+            String transposedChord = transposeChord(candidate, steps);
+            matcher.appendReplacement(sb, Matcher.quoteReplacement("[" + transposedChord + "]"));
         }
         matcher.appendTail(sb);
         return sb.toString();
     }
 
     private String transposeChord(String chord, int steps) {
-        // Handle slash chords: C/G -> transpose C and G separately
-        if (chord.contains("/")) {
-            String[] parts = chord.split("/");
-            if (parts.length == 2) {
-                return transposeNote(parts[0], steps) + "/" + transposeNote(parts[1], steps);
-            }
+        if (chord == null || chord.isEmpty()) {
+            return chord == null ? "" : chord;
         }
-        return transposeNote(chord, steps);
+        Matcher m = VALID_CHORD_PATTERN.matcher(chord);
+        if (!m.matches()) {
+            return chord;
+        }
+
+        String root = m.group(1);
+        String quality = m.group(2) != null ? m.group(2) : "";
+        String bass = m.group(3);
+
+        String result = transposeRoot(root, steps) + quality;
+        if (bass != null) {
+            result = result + "/" + transposeRoot(bass, steps);
+        }
+        return result;
     }
 
-    private String transposeNote(String note, int steps) {
-        // Simple parsing: Root + Quality
-        // Root is first 1 or 2 chars (C, C#, Db)
+    private String transposeRoot(String root, int steps) {
+        int index;
+        boolean useSharps;
 
-        String root = "";
-        String quality = "";
-
-        if (note.length() > 1 && (note.charAt(1) == '#' || note.charAt(1) == 'b')) {
-            root = note.substring(0, 2);
-            quality = note.substring(2);
-        } else {
-            root = note.substring(0, 1);
-            if (note.length() > 1) {
-                quality = note.substring(1);
-            }
+        switch (root) {
+            case "Cb":
+                index = 11;
+                useSharps = false;
+                break;
+            case "Fb":
+                index = 4;
+                useSharps = false;
+                break;
+            case "E#":
+                index = 5;
+                useSharps = true;
+                break;
+            case "B#":
+                index = 0;
+                useSharps = true;
+                break;
+            default:
+                index = CHROMATIC_SHARP.indexOf(root);
+                useSharps = true;
+                if (index == -1) {
+                    index = CHROMATIC_FLAT.indexOf(root);
+                    useSharps = false;
+                }
+                break;
         }
 
-        // Find root in scale
-        int index = CHROMATIC_SHARP.indexOf(root);
-        boolean useSharps = true;
-
         if (index == -1) {
-            index = CHROMATIC_FLAT.indexOf(root);
-            useSharps = false;
-        }
-
-        if (index == -1) {
-            // Unknown chord root, return as is
-            return note;
+            return root;
         }
 
         int newIndex = (index + steps) % 12;
-
-        // Decide whether to output sharp or flat.
-        // For simplicity reusing the input preference, but real logic depends on Target
-        // Key.
-        // Todo: Pass target key to decide.
-
-        String newRoot = useSharps ? CHROMATIC_SHARP.get(newIndex) : CHROMATIC_FLAT.get(newIndex);
-
-        return newRoot + quality;
+        return useSharps ? CHROMATIC_SHARP.get(newIndex) : CHROMATIC_FLAT.get(newIndex);
     }
 }

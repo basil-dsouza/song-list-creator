@@ -3,8 +3,11 @@ package com.songlistcreator.core.application.song.tags;
 import com.songlistcreator.core.domain.song.Song;
 
 import java.util.*;
+import java.util.regex.Pattern;
 
 public final class SongTagNormalizer {
+
+    private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
 
     private SongTagNormalizer() {
     }
@@ -13,7 +16,7 @@ public final class SongTagNormalizer {
         if (raw == null) {
             return null;
         }
-        String collapsed = raw.trim().replaceAll("\\s+", " ");
+        String collapsed = WHITESPACE_PATTERN.matcher(raw.trim()).replaceAll(" ");
         return collapsed.isEmpty() ? null : collapsed;
     }
 
@@ -32,7 +35,7 @@ public final class SongTagNormalizer {
                     for (String existingTag : s.getTags()) {
                         String norm = normalizeSingle(existingTag);
                         if (norm != null) {
-                            canonicalByLower.putIfAbsent(norm.toLowerCase(), norm);
+                            canonicalByLower.putIfAbsent(norm.toLowerCase(Locale.ROOT), norm);
                         }
                     }
                 }
@@ -46,7 +49,7 @@ public final class SongTagNormalizer {
             if (norm == null) {
                 continue;
             }
-            String lower = norm.toLowerCase();
+            String lower = norm.toLowerCase(Locale.ROOT);
             if (!seenLower.add(lower)) {
                 continue;
             }
@@ -64,7 +67,7 @@ public final class SongTagNormalizer {
         Set<String> seenLower = new HashSet<>();
         for (String raw : tags) {
             String norm = normalizeSingle(raw);
-            if (norm != null && seenLower.add(norm.toLowerCase())) {
+            if (norm != null && seenLower.add(norm.toLowerCase(Locale.ROOT))) {
                 result.add(norm);
             }
         }

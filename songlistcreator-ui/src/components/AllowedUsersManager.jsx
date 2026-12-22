@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
+import apiClient from '../api/client'
+import ConfirmDialog from './ConfirmDialog'
 
 function AllowedUsersManager() {
     const [adminEmails, setAdminEmails] = useState([])
@@ -9,10 +10,11 @@ function AllowedUsersManager() {
     const [note, setNote] = useState('')
     const [submitting, setSubmitting] = useState(false)
     const [statusMsg, setStatusMsg] = useState(null)
+    const [confirmRemoveEmail, setConfirmRemoveEmail] = useState(null)
 
     const reloadUsers = async () => {
         try {
-            const res = await axios.get('/api/admin/allowed-users')
+            const res = await apiClient.get('/api/admin/allowed-users')
             setAdminEmails(res.data?.adminEmails || [])
             setAllowedUsers(res.data?.allowedUsers || [])
         } catch (err) {
@@ -28,7 +30,7 @@ function AllowedUsersManager() {
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/admin/allowed-users')
+        apiClient.get('/api/admin/allowed-users')
             .then(res => {
                 if (cancelled) return
                 setAdminEmails(res.data?.adminEmails || [])
@@ -55,7 +57,7 @@ function AllowedUsersManager() {
         setSubmitting(true)
         setStatusMsg(null)
         try {
-            await axios.post('/api/admin/allowed-users', {
+            await apiClient.post('/api/admin/allowed-users', {
                 email: email.trim(),
                 note: note.trim() || null
             })
@@ -74,11 +76,13 @@ function AllowedUsersManager() {
         }
     }
 
-    const handleRemove = async (targetEmail) => {
-        if (!window.confirm(`Remove edit access for "${targetEmail}"?`)) return
+    const handleRemoveConfirmed = async () => {
+        const targetEmail = confirmRemoveEmail
+        setConfirmRemoveEmail(null)
+        if (!targetEmail) return
         setStatusMsg(null)
         try {
-            await axios.delete('/api/admin/allowed-users', {
+            await apiClient.delete('/api/admin/allowed-users', {
                 params: { email: targetEmail }
             })
             setStatusMsg({ type: 'success', text: `Removed "${targetEmail}" from allowlist.` })
@@ -197,7 +201,7 @@ function AllowedUsersManager() {
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={() => handleRemove(user.email)}
+                                    onClick={() => setConfirmRemoveEmail(user.email)}
                                     className="px-3 py-1.5 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs self-start sm:self-center shrink-0"
                                 >
                                     Remove
@@ -207,6 +211,17 @@ function AllowedUsersManager() {
                     </div>
                 )}
             </div>
+
+            {confirmRemoveEmail && (
+                <ConfirmDialog
+                    title="Remove Editor Access"
+                    message={`Remove edit access for "${confirmRemoveEmail}"?`}
+                    confirmLabel="Remove"
+                    destructive
+                    onConfirm={handleRemoveConfirmed}
+                    onCancel={() => setConfirmRemoveEmail(null)}
+                />
+            )}
         </div>
     )
 }

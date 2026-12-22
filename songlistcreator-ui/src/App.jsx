@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
-import axios from 'axios'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/useAuth'
 import GoogleSignInButton from './components/GoogleSignInButton'
+import Modal from './components/Modal'
 import SongList from './components/SongList'
 import SongEditor from './components/SongEditor'
 import SongViewer from './components/SongViewer'
@@ -12,14 +12,6 @@ import SetListEditor from './components/SetListEditor'
 import SetListViewer from './components/SetListViewer'
 import ArrangerCatalog from './components/ArrangerCatalog'
 import ManagePage from './components/ManagePage'
-
-// Send HttpOnly auth cookies across requests (Vite localhost -> Spring Boot, and same-origin prod)
-axios.defaults.withCredentials = true
-
-// Configure Axios base URL — only needed for local development
-if (import.meta.env.DEV) {
-  axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-}
 
 const ROLE_BADGE_MAP = {
   VIEWER: { label: 'View Only', classes: 'bg-gray-500/20 text-gray-300 border-gray-500/30' },
@@ -145,8 +137,8 @@ function AppShell() {
 
               <Link to="/" className="font-heading text-lg sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 truncate flex items-center gap-2">
                 <span className="text-2xl sm:text-3xl" aria-hidden="true">𝄞</span>
-                <span className="hidden xs:inline">SongList Creator</span>
-                <span className="xs:hidden">SLC</span>
+                <span className="hidden sm:inline">SongList Creator</span>
+                <span className="sm:hidden">SLC</span>
               </Link>
             </div>
 
@@ -180,9 +172,11 @@ function AppShell() {
 
             {/* Right: mobile hamburger */}
             <button
+              type="button"
               className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/10 transition-colors"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               <span className={`block w-5 h-0.5 bg-amber-400 transition-all duration-200 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`block w-5 h-0.5 bg-amber-400 transition-all duration-200 ${menuOpen ? 'opacity-0' : ''}`} />
@@ -282,65 +276,80 @@ function AppShell() {
               </GuardedRoute>
             }
           />
+          <Route
+            path="*"
+            element={
+              <div className="max-w-lg mx-auto glass-panel text-center py-12 space-y-3">
+                <h2 className="text-2xl font-heading font-bold text-amber-100">Page Not Found</h2>
+                <p className="text-sm text-gray-400">The page you are looking for does not exist.</p>
+                <div className="pt-2">
+                  <Link to="/" className="btn-primary text-sm">Back to Songs</Link>
+                </div>
+              </div>
+            }
+          />
         </Routes>
 
         {/* ── Sign In Modal ── */}
         {signInOpen && (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="glass-panel max-w-sm w-full space-y-4 text-center relative">
-              <button
-                type="button"
-                onClick={() => setSignInOpen(false)}
-                className="absolute top-3 right-3 text-gray-400 hover:text-white text-lg leading-none px-2 py-1"
-                aria-label="Close sign in dialog"
-              >
-                ✕
-              </button>
-              <h3 className="text-xl font-heading font-bold text-amber-100">Sign In</h3>
-              <p className="text-xs text-gray-400">
-                Sign in with your Google account. Allowlisted users can create and edit shared songs and set lists.
+          <Modal
+            onClose={() => setSignInOpen(false)}
+            labelledBy="sign-in-dialog-title"
+            maxWidthClass="max-w-sm"
+            panelClassName="p-6 space-y-4 text-center relative"
+          >
+            <button
+              type="button"
+              onClick={() => setSignInOpen(false)}
+              className="absolute top-3 right-3 text-gray-400 hover:text-white text-lg leading-none px-2 py-1"
+              aria-label="Close sign in dialog"
+            >
+              ✕
+            </button>
+            <h3 id="sign-in-dialog-title" className="text-xl font-heading font-bold text-amber-100">Sign In</h3>
+            <p className="text-xs text-gray-400">
+              Sign in with your Google account. Allowlisted users can create and edit shared songs and set lists.
+            </p>
+
+            {signInError && (
+              <div className="p-2.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 text-xs">
+                {signInError}
+              </div>
+            )}
+
+            {googleClientId ? (
+              <div className="py-2 flex justify-center">
+                <GoogleSignInButton
+                  clientId={googleClientId}
+                  onCredential={handleGoogleCredential}
+                  onError={(msg) => setSignInError(msg)}
+                />
+              </div>
+            ) : devMode ? (
+              <div className="space-y-2 pt-1">
+                <p className="text-xs text-amber-200/80">Local Dev Mode — select a test role:</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {DEV_ROLES.filter(r => r.role !== 'ANONYMOUS').map(item => (
+                    <button
+                      key={item.role}
+                      type="button"
+                      onClick={async () => {
+                        await devLogin(item.role)
+                        setSignInOpen(false)
+                      }}
+                      className="btn-secondary text-xs py-2"
+                    >
+                      Sign in as {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-gray-400 py-2">
+                Google Sign-In is not configured on this server yet.
               </p>
-
-              {signInError && (
-                <div className="p-2.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 text-xs">
-                  {signInError}
-                </div>
-              )}
-
-              {googleClientId ? (
-                <div className="py-2 flex justify-center">
-                  <GoogleSignInButton
-                    clientId={googleClientId}
-                    onCredential={handleGoogleCredential}
-                    onError={(msg) => setSignInError(msg)}
-                  />
-                </div>
-              ) : devMode ? (
-                <div className="space-y-2 pt-1">
-                  <p className="text-xs text-amber-200/80">Local Dev Mode — select a test role:</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {DEV_ROLES.filter(r => r.role !== 'ANONYMOUS').map(item => (
-                      <button
-                        key={item.role}
-                        type="button"
-                        onClick={async () => {
-                          await devLogin(item.role)
-                          setSignInOpen(false)
-                        }}
-                        className="btn-secondary text-xs py-2"
-                      >
-                        Sign in as {item.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs text-gray-400 py-2">
-                  Google Sign-In is not configured on this server yet.
-                </p>
-              )}
-            </div>
-          </div>
+            )}
+          </Modal>
         )}
       </div>
     </Router>

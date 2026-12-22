@@ -41,4 +41,34 @@ public class TransposerTest {
         String output = transposer.transpose(input, "C", 5);
         assertEquals("Just some words", output);
     }
+
+    @Test
+    public void testNullAndEmptyLyrics() {
+        assertNull(transposer.transpose(null, "C", 2));
+        assertEquals("", transposer.transpose("", "C", 2));
+        assertEquals("[C]", transposer.transpose("[C]", "C", 12));
+        assertEquals("[C]", transposer.transpose("[C]", "C", -12));
+    }
+
+    @Test
+    public void testMalformedAndSpecialCharactersDoNotCrash() {
+        assertEquals("[]", transposer.transpose("[]", "C", 2));
+        assertEquals("[C/]", transposer.transpose("[C/]", "C", 2));
+        assertEquals("[/G]", transposer.transpose("[/G]", "C", 2));
+        assertEquals("[$1] [\\] [foo$bar]", transposer.transpose("[$1] [\\] [foo$bar]", "C", 2));
+    }
+
+    @Test
+    public void testNonChordBracketsAreUntouched() {
+        String input = "[Chorus]\n[Bridge]\n[Verse 1]\n[A capella]\n[C]Hello [G]world";
+        String expected = "[Chorus]\n[Bridge]\n[Verse 1]\n[A capella]\n[D]Hello [A]world";
+        assertEquals(expected, transposer.transpose(input, "C", 2));
+    }
+
+    @Test
+    public void testExtendedAndSlashChordsAndNegativeSteps() {
+        assertEquals("[D6/9] [Dadd9/F#] [Dm7b5]", transposer.transpose("[C6/9] [Cadd9/E] [Cm7b5]", "C", 2));
+        assertEquals("[B] [G]", transposer.transpose("[Db] [A]", "C", -2));
+        assertEquals("[A#] [G]", transposer.transpose("[C] [A]", "C", -2));
+    }
 }

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 import TagChipInput from './TagChipInput'
+import { useUnsavedChangesWarning } from '../hooks/useUnsavedChangesWarning'
 
 function SongEditor() {
     const { id } = useParams()
@@ -17,11 +18,16 @@ function SongEditor() {
     })
     const [loading, setLoading] = useState(Boolean(id))
     const [formatting, setFormatting] = useState(false)
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState(null)
+    const [isDirty, setIsDirty] = useState(false)
+
+    useUnsavedChangesWarning(isDirty)
 
     useEffect(() => {
         if (!id) return
         let cancelled = false
-        axios.get(`/api/songs/${id}`)
+        apiClient.get(`/api/songs/${id}`)
             .then(res => {
                 if (cancelled) return
                 const song = res.data
@@ -34,8 +40,14 @@ function SongEditor() {
                     lyrics: song.lyrics || '',
                     tags: song.tags || []
                 })
+                setError(null)
             })
-            .catch(err => console.error(err))
+            .catch(err => {
+                console.error(err)
+                if (!cancelled) {
+                    setError('Failed to load song. Please try again.')
+                }
+            })
             .finally(() => {
                 if (!cancelled) setLoading(false)
             })
@@ -44,6 +56,8 @@ function SongEditor() {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
+        setError(null)
+        setSaving(true)
         const payload = {
             ...formData,
             timeSignature: formData.timeSignature.trim() || null,
@@ -52,35 +66,39 @@ function SongEditor() {
         }
 
         try {
-            console.log(`[SongEditor] Saving song: ${formData.title} (ID: ${id || 'New'})`)
             if (id) {
-                await axios.put(`/api/songs/${id}`, payload)
-                console.log(`[SongEditor] Updated song ${id}`)
+                await apiClient.put(`/api/songs/${id}`, payload)
             } else {
-                const res = await axios.post('/api/songs', payload)
-                console.log(`[SongEditor] Created song ${res.data.id}`)
+                await apiClient.post('/api/songs', payload)
             }
+            setIsDirty(false)
             navigate('/')
         } catch (err) {
             console.error('[SongEditor] Error saving song:', err)
+            setError(err.response?.data?.error || 'Failed to save song. Please try again.')
+        } finally {
+            setSaving(false)
         }
     }
 
     const handleFormatChords = async () => {
         if (!formData.lyrics) return
+        setError(null)
         try {
             setFormatting(true)
-            const res = await axios.post('/api/songs/format', { text: formData.lyrics })
+            const res = await apiClient.post('/api/songs/format', { text: formData.lyrics })
             setFormData(prev => ({ ...prev, lyrics: res.data.formattedText }))
+            setIsDirty(true)
         } catch (err) {
             console.error('[SongEditor] Error formatting chords:', err)
-            alert('Failed to format chords. Please check console.')
+            setError(err.response?.data?.error || 'Failed to format chords. Please try again.')
         } finally {
             setFormatting(false)
         }
     }
 
     const handleChange = (e) => {
+        setIsDirty(true)
         setFormData({ ...formData, [e.target.name]: e.target.value })
     }
 
@@ -89,6 +107,11 @@ function SongEditor() {
     return (
         <div className="max-w-2xl mx-auto glass-panel text-left">
             <h2 className="text-xl sm:text-2xl font-heading font-bold mb-6 text-amber-50">{id ? 'Edit Song' : 'New Song'}</h2>
+            {error && (
+                <div className="mb-4 p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 text-sm" role="alert">
+                    {error}
+                </div>
+            )}
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium mb-1 text-amber-200/70">Title</label>
@@ -188,7 +211,7 @@ function SongEditor() {
 
                 <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4">
                     <button type="button" onClick={() => navigate('/')} className="px-4 py-2 text-gray-400 hover:text-white/80 transition-colors text-sm">Cancel</button>
-                    <button type="submit" className="btn-primary">Save Song</button>
+                    <button type="submit" disabled={saving} className="btn-primary disabled:opacity-50">{saving ? 'Saving...' : 'Save Song'}</button>
                 </div>
             </form>
         </div>

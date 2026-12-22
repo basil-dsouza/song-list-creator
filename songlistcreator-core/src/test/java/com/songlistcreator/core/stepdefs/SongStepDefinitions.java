@@ -60,15 +60,7 @@ public class SongStepDefinitions {
 
     @When("I search for songs with the query {string}")
     public void i_search_for_songs_with_the_query(String query) {
-        // Simple search logic as mock only supports title match currently
         searchResults = songSearcher.searchSongs(context.getUserId(), query);
-        
-        // Enhance mock search if empty by fetching all and filtering manually for the sake of the test
-        if (searchResults.isEmpty()) {
-            searchResults = context.getSongRepository().findAll().stream()
-                .filter(s -> s.getTitle().contains(query) && s.getUserId().equals(context.getUserId()))
-                .toList();
-        }
     }
 
     @When("I delete the song titled {string}")

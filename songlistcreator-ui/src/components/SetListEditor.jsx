@@ -1,25 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 import { useAuth } from '../context/useAuth'
 import SongSelectionList from './SongSelectionList'
-
-function parseUrlEntries(songsParam) {
-    if (!songsParam || !songsParam.trim()) return []
-    return songsParam.split(',').map(entry => {
-        const parts = entry.trim().split(':')
-        const songIdStr = parts[0]
-        const transposition = parseInt(parts[1] || '0', 10) || 0
-        const cfgToken = parts[2]
-        let arrangerConfigId = null
-        if (cfgToken === 'none') {
-            arrangerConfigId = -1
-        } else if (cfgToken && /^\d+$/.test(cfgToken)) {
-            arrangerConfigId = parseInt(cfgToken, 10)
-        }
-        return { songId: songIdStr, transposition, arrangerConfigId }
-    }).filter(e => e.songId)
-}
+import ConfirmDialog from './ConfirmDialog'
+import { parseSongEntriesParam, encodeSongEntriesParam } from '../utils/setListUrl'
+import { useUnsavedChangesWarning } from '../hooks/useUnsavedChangesWarning'
 
 function SetListEditor() {
     const { id } = useParams()
@@ -33,6 +19,11 @@ function SetListEditor() {
     const [selectedSongs, setSelectedSongs] = useState([]) // { songId, title, key, transposition, arrangerConfigId, ... }
     const [configsBySongId, setConfigsBySongId] = useState({})
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+    const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
+    const [isDirty, setIsDirty] = useState(false)
+
+    useUnsavedChangesWarning(isDirty)
 
     const loadConfigsForSongIds = async (songIds) => {
         const uniqueIds = [...new Set(songIds.filter(Boolean))]
@@ -41,7 +32,7 @@ function SetListEditor() {
             const pairs = await Promise.all(
                 uniqueIds.map(async sid => {
                     try {
-                        const res = await axios.get(`/api/songs/${sid}/arranger-configs`)
+                        const res = await apiClient.get(`/api/songs/${sid}/arranger-configs`)
                         return [String(sid), res.data]
                     } catch {
                         return [String(sid), []]
@@ -63,14 +54,14 @@ function SetListEditor() {
 
         const loadAll = async () => {
             try {
-                const kbRes = await axios.get('/api/keyboards').catch(() => ({ data: [] }))
+                const kbRes = await apiClient.get('/api/keyboards').catch(() => ({ data: [] }))
                 if (cancelled) return
                 setKeyboards(kbRes.data)
 
                 if (id) {
                     const [setListResponse, songsResponse] = await Promise.all([
-                        axios.get(`/api/setlists/${id}`),
-                        axios.get(`/api/setlists/${id}/songs`)
+                        apiClient.get(`/api/setlists/${id}`),
+                        apiClient.get(`/api/setlists/${id}/songs`)
                     ])
                     if (cancelled) return
 
@@ -96,11 +87,11 @@ function SetListEditor() {
                     if (kbParam && /^\d+$/.test(kbParam)) setKeyboardId(kbParam)
 
                     if (songsParam) {
-                        const entries = parseUrlEntries(songsParam)
+                        const entries = parseSongEntriesParam(songsParam)
                         const fetched = await Promise.all(
                             entries.map(async ({ songId, transposition, arrangerConfigId }) => {
                                 try {
-                                    const res = await axios.get(`/api/songs/${songId}`)
+                                    const res = await apiClient.get(`/api/songs/${songId}`)
                                     return {
                                         ...res.data,
                                         songId: res.data.id,
@@ -119,8 +110,9 @@ function SetListEditor() {
                         await loadConfigsForSongIds(valid.map(s => s.songId))
                     }
                 }
-            } catch (error) {
-                console.error('Error fetching data:', error)
+            } catch (err) {
+                console.error('Error fetching data:', err)
+                if (!cancelled) setError('Failed to load set list data. Please try again.')
             } finally {
                 if (!cancelled) setLoading(false)
             }
@@ -136,6 +128,7 @@ function SetListEditor() {
             handleOpenAsUrl(e)
             return
         }
+        setError(null)
         const songsPayload = selectedSongs.map(s => ({
             songId: s.songId || s.id,
             transposition: s.transposition || 0,
@@ -149,53 +142,48 @@ function SetListEditor() {
         }
 
         try {
-            console.log(`[SetListEditor] Saving setlist: ${name} (ID: ${id || 'New'})`)
             if (id) {
-                await axios.put(`/api/setlists/${id}`, setListData)
-                console.log(`[SetListEditor] Updated setlist ${id}`)
+                await apiClient.put(`/api/setlists/${id}`, setListData)
             } else {
-                const res = await axios.post('/api/setlists', setListData)
-                console.log(`[SetListEditor] Created setlist ${res.data.id}`)
+                await apiClient.post('/api/setlists', setListData)
             }
+            setIsDirty(false)
             navigate('/setlists')
-        } catch (error) {
-            console.error('[SetListEditor] Error saving setlist:', error)
+        } catch (err) {
+            console.error('[SetListEditor] Error saving setlist:', err)
+            setError(err.response?.data?.error || 'Failed to save set list. Please try again.')
         }
     }
 
     const handleOpenAsUrl = (e) => {
         e.preventDefault()
         if (selectedSongs.length === 0) {
-            alert('Please select at least one song to create a URL set list.')
+            setError('Please select at least one song to create a URL set list.')
             return
         }
-
+        setError(null)
         const setName = encodeURIComponent(name.trim() || 'Quick Set List')
         const kbPart = keyboardId ? `&keyboard=${encodeURIComponent(keyboardId)}` : ''
-        const songsParam = selectedSongs.map(s => {
-            const sid = s.songId || s.id
-            const trans = s.transposition || 0
-            const cfg = s.arrangerConfigId
-            if (cfg === -1) return `${sid}:${trans}:none`
-            if (cfg && cfg > 0) return `${sid}:${trans}:${cfg}`
-            return `${sid}:${trans}`
-        }).join(',')
+        const songsParam = encodeSongEntriesParam(selectedSongs)
+        setIsDirty(false)
         navigate(`/setlists/view?name=${setName}${kbPart}&songs=${songsParam}`)
     }
 
-    const handleDelete = async () => {
-        if (!window.confirm('Are you sure you want to delete this set list?')) return
+    const handleDeleteConfirmed = async () => {
+        setConfirmDeleteOpen(false)
+        setError(null)
         try {
-            console.log(`[SetListEditor] Deleting setlist ${id}`)
-            await axios.delete(`/api/setlists/${id}`)
-            console.log(`[SetListEditor] Deleted setlist ${id}`)
+            await apiClient.delete(`/api/setlists/${id}`)
+            setIsDirty(false)
             navigate('/setlists')
-        } catch (error) {
-            console.error('[SetListEditor] Error deleting setlist:', error)
+        } catch (err) {
+            console.error('[SetListEditor] Error deleting setlist:', err)
+            setError(err.response?.data?.error || 'Failed to delete set list. Please try again.')
         }
     }
 
     const toggleSong = (song) => {
+        setIsDirty(true)
         const exists = selectedSongs.find(s => s.songId === song.id || s.id === song.id)
         if (exists) {
             setSelectedSongs(prev => prev.filter(s => s.songId !== song.id && s.id !== song.id))
@@ -207,7 +195,20 @@ function SetListEditor() {
         }
     }
 
+    const moveSong = (index, delta) => {
+        const target = index + delta
+        if (target < 0 || target >= selectedSongs.length) return
+        setIsDirty(true)
+        setSelectedSongs(prev => {
+            const next = [...prev]
+            const [item] = next.splice(index, 1)
+            next.splice(target, 0, item)
+            return next
+        })
+    }
+
     const updateTransposition = (songId, change) => {
+        setIsDirty(true)
         setSelectedSongs(prev => prev.map(s => {
             if (s.songId === songId || s.id === songId) {
                 return { ...s, transposition: (s.transposition || 0) + change }
@@ -217,6 +218,7 @@ function SetListEditor() {
     }
 
     const updateArrangerConfig = (songId, value) => {
+        setIsDirty(true)
         const parsed = value === '' ? null : Number(value)
         setSelectedSongs(prev => prev.map(s => {
             if (s.songId === songId || s.id === songId) {
@@ -239,6 +241,12 @@ function SetListEditor() {
                 </span>
             </div>
 
+            {error && (
+                <div className="mb-4 p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 text-sm" role="alert">
+                    {error}
+                </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 w-full min-w-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full min-w-0">
                     <div>
@@ -246,7 +254,7 @@ function SetListEditor() {
                         <input
                             type="text"
                             value={name}
-                            onChange={(e) => setName(e.target.value)}
+                            onChange={(e) => { setIsDirty(true); setName(e.target.value) }}
                             className="input-field w-full text-sm"
                             placeholder="e.g. Sunday Morning Worship"
                             required
@@ -257,7 +265,7 @@ function SetListEditor() {
                         <label className="block text-amber-200/70 text-sm mb-2">Default Arranger Keyboard (optional)</label>
                         <select
                             value={keyboardId}
-                            onChange={(e) => setKeyboardId(e.target.value)}
+                            onChange={(e) => { setIsDirty(true); setKeyboardId(e.target.value) }}
                             className="input-field w-full text-sm"
                         >
                             <option value="">None (No Default Keyboard)</option>
@@ -304,12 +312,35 @@ function SetListEditor() {
                                                     <span className="text-[10px] sm:text-xs text-gray-400 block truncate">{song.artist} • Key: {song.key}</span>
                                                 </div>
 
-                                                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                                                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                                                    <div className="flex flex-col">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveSong(index, -1)}
+                                                            disabled={index === 0}
+                                                            aria-label={`Move ${song.title} up`}
+                                                            title="Move up"
+                                                            className="px-1 leading-none text-[10px] text-gray-400 hover:text-amber-300 disabled:opacity-30"
+                                                        >
+                                                            ▲
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveSong(index, 1)}
+                                                            disabled={index === selectedSongs.length - 1}
+                                                            aria-label={`Move ${song.title} down`}
+                                                            title="Move down"
+                                                            className="px-1 leading-none text-[10px] text-gray-400 hover:text-amber-300 disabled:opacity-30"
+                                                        >
+                                                            ▼
+                                                        </button>
+                                                    </div>
                                                     <div className="flex items-center bg-navy-950/60 rounded border border-amber-900/20">
                                                         <button
                                                             type="button"
                                                             onClick={() => updateTransposition(sid, -1)}
                                                             className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-gray-400 hover:text-amber-400 hover:bg-white/10 text-xs sm:text-sm"
+                                                            aria-label={`Transpose ${song.title} down`}
                                                             title="Transpose down"
                                                         >
                                                             -
@@ -321,6 +352,7 @@ function SetListEditor() {
                                                             type="button"
                                                             onClick={() => updateTransposition(sid, 1)}
                                                             className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-gray-400 hover:text-amber-400 hover:bg-white/10 text-xs sm:text-sm"
+                                                            aria-label={`Transpose ${song.title} up`}
                                                             title="Transpose up"
                                                         >
                                                             +
@@ -331,6 +363,7 @@ function SetListEditor() {
                                                         type="button"
                                                         onClick={() => toggleSong(song)}
                                                         className="text-gray-500 hover:text-red-400 transition-colors p-1 text-xs sm:text-sm"
+                                                        aria-label={`Remove ${song.title}`}
                                                         title="Remove song"
                                                     >
                                                         ✕
@@ -388,7 +421,7 @@ function SetListEditor() {
                     {isEditor && id && (
                         <button
                             type="button"
-                            onClick={handleDelete}
+                            onClick={() => setConfirmDeleteOpen(true)}
                             className="px-4 py-2 bg-red-500/15 hover:bg-red-500/30 text-red-300 rounded-lg transition-all text-sm w-full sm:w-auto"
                         >
                             Delete
@@ -400,6 +433,17 @@ function SetListEditor() {
                     </Link>
                 </div>
             </form>
+
+            {confirmDeleteOpen && (
+                <ConfirmDialog
+                    title="Delete Set List"
+                    message={`Are you sure you want to delete "${name || 'this set list'}"?`}
+                    confirmLabel="Delete"
+                    destructive
+                    onConfirm={handleDeleteConfirmed}
+                    onCancel={() => setConfirmDeleteOpen(false)}
+                />
+            )}
         </div>
     )
 }

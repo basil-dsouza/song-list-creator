@@ -51,7 +51,8 @@ public class SetListRecord {
             for (int i = 0; i < songIds.size(); i++) {
                 int transposition = 0;
                 if (transpositions != null && i < transpositions.size()) {
-                    transposition = transpositions.get(i);
+                    Integer stored = transpositions.get(i);
+                    transposition = stored != null ? stored : 0;
                 }
                 Long arrangerConfigId = null;
                 if (arrangerConfigIds != null && i < arrangerConfigIds.size()) {

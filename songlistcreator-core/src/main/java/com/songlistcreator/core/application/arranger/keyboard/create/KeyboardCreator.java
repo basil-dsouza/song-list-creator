@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.keyboard.create;
 
+import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import lombok.RequiredArgsConstructor;
@@ -22,9 +23,12 @@ public class KeyboardCreator {
             throw new IllegalArgumentException("A keyboard with model '" + normalizedModel + "' already exists.");
         }
 
+        String normalizedUrl = UrlValidator.validateAndNormalize(keyboard.getReferenceUrl());
+
         Date now = new Date();
         keyboard.setId(null);
         keyboard.setModel(normalizedModel);
+        keyboard.setReferenceUrl(normalizedUrl);
         keyboard.setCreated(now);
         keyboard.setModified(now);
 

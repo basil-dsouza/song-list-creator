@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import axios from 'axios'
+import apiClient from '../api/client'
 import { Link } from 'react-router-dom'
 
 function DebugTools() {
@@ -58,7 +58,7 @@ function DebugTools() {
                     rhythm: "Standard"
                 }
 
-                await axios.post('/api/songs', songData)
+                await apiClient.post('/api/songs', songData)
                 addLog(`✓ Created: ${songData.title} by ${songData.artist}`)
                 count++;
             } catch (error) {
@@ -69,11 +69,6 @@ function DebugTools() {
 
         addLog(`Top 20 Seeding complete! Created ${count} songs.`)
         setSeeding(false)
-    }
-
-    const clearDatabase = async () => {
-        if (!confirm('WARNING: This functionality is not yet implemented fully on backend (bulk delete).')) return;
-        addLog("Clear database not implemented yet.")
     }
 
     return (

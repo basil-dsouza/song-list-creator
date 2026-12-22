@@ -1,21 +1,40 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 
 function SetListList() {
     const [setLists, setSetLists] = useState([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
 
     useEffect(() => {
-        fetchSetLists()
+        let cancelled = false
+        apiClient.get('/api/setlists')
+            .then(response => {
+                if (!cancelled) {
+                    setError(null)
+                    setSetLists(response.data)
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching setlists:', err)
+                if (!cancelled) setError('Failed to load set lists. Please try again.')
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false)
+            })
+        return () => { cancelled = true }
     }, [])
 
     const fetchSetLists = async () => {
+        setLoading(true)
+        setError(null)
         try {
-            const response = await axios.get('/api/setlists')
+            const response = await apiClient.get('/api/setlists')
             setSetLists(response.data)
-        } catch (error) {
-            console.error('Error fetching setlists:', error)
+        } catch (err) {
+            console.error('Error fetching setlists:', err)
+            setError('Failed to load set lists. Please try again.')
         } finally {
             setLoading(false)
         }
@@ -30,7 +49,14 @@ function SetListList() {
                 <Link to="/setlists/new" className="btn-primary text-center sm:w-auto">Create New Set List</Link>
             </div>
 
-            {setLists.length === 0 ? (
+            {error ? (
+                <div className="glass-panel text-center py-10 space-y-3 border-red-500/30" role="alert">
+                    <p className="text-red-300 text-sm">{error}</p>
+                    <button type="button" onClick={fetchSetLists} className="btn-secondary text-sm">
+                        Retry
+                    </button>
+                </div>
+            ) : setLists.length === 0 ? (
                 <div className="glass-panel text-center py-10">
                     <p className="text-gray-400 mb-4">No set lists yet.</p>
                     <Link to="/setlists/new" className="btn-primary">Create your first set list</Link>
@@ -41,7 +67,7 @@ function SetListList() {
                         <Link key={setList.id} to={`/setlists/${setList.id}`}>
                             <div className="song-card group">
                                 <h3 className="text-lg sm:text-xl font-bold group-hover:text-amber-400 transition-colors">{setList.name}</h3>
-                                <p className="text-gray-400 text-sm">{setList.songIds?.length || 0} songs</p>
+                                <p className="text-gray-400 text-sm">{setList.songs?.length ?? setList.songIds?.length ?? 0} songs</p>
                             </div>
                         </Link>
                     ))}

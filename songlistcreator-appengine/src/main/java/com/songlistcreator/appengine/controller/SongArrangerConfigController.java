@@ -13,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -31,14 +30,10 @@ public class SongArrangerConfigController {
 
     @PostMapping("/api/songs/{songId}/arranger-configs")
     public ResponseEntity<?> createConfig(@PathVariable Long songId, @RequestBody SongArrangerConfig config) {
-        try {
-            SongArrangerConfig saved = configCreator.createConfig(songId, config);
-            return configsProvider.getConfig(saved.getId())
-                    .<ResponseEntity<?>>map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.ok(saved));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        SongArrangerConfig saved = configCreator.createConfig(songId, config);
+        return configsProvider.getConfig(saved.getId())
+                .<ResponseEntity<?>>map(ResponseEntity::ok)
+                .orElse(ResponseEntity.ok(saved));
     }
 
     @PutMapping("/api/songs/{songId}/arranger-configs/{configId}")
@@ -46,15 +41,11 @@ public class SongArrangerConfigController {
             @PathVariable Long songId,
             @PathVariable Long configId,
             @RequestBody SongArrangerConfig config) {
-        try {
-            return configUpdater.updateConfig(songId, configId, config)
-                    .<ResponseEntity<?>>map(saved -> configsProvider.getConfig(saved.getId())
-                            .<ResponseEntity<?>>map(ResponseEntity::ok)
-                            .orElse(ResponseEntity.ok(saved)))
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        return configUpdater.updateConfig(songId, configId, config)
+                .<ResponseEntity<?>>map(saved -> configsProvider.getConfig(saved.getId())
+                        .<ResponseEntity<?>>map(ResponseEntity::ok)
+                        .orElse(ResponseEntity.ok(saved)))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/api/songs/{songId}/arranger-configs/{configId}")

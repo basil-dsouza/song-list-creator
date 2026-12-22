@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/setlists")
@@ -85,21 +86,27 @@ public class SetListController {
     @PutMapping("/{id}/songs/{songId}")
     public ResponseEntity<SetList> updateSong(@PathVariable Long id, @PathVariable Long songId,
             @RequestBody SetListEntry entry) {
+        if (entry == null) {
+            return ResponseEntity.badRequest().build();
+        }
         return setListProvider.getSetList(id)
-                .filter(sl -> sl.getUserId().equals(DEFAULT_USER_ID))
-                .map(setList -> {
-                    if (setList.getSongs() != null) {
-                        setList.getSongs().stream()
-                                .filter(e -> e.getSongId().equals(songId))
-                                .findFirst()
-                                .ifPresent(e -> {
-                                    e.setTransposition(entry.getTransposition());
-                                    e.setArrangerConfigId(entry.getArrangerConfigId());
-                                });
-                        setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail());
+                .filter(sl -> Objects.equals(sl.getUserId(), DEFAULT_USER_ID))
+                .flatMap(setList -> {
+                    if (setList.getSongs() == null) {
+                        return java.util.Optional.empty();
                     }
-                    return ResponseEntity.ok(setList);
+                    java.util.Optional<SetListEntry> match = setList.getSongs().stream()
+                            .filter(e -> Objects.equals(e.getSongId(), songId))
+                            .findFirst();
+                    if (match.isEmpty()) {
+                        return java.util.Optional.empty();
+                    }
+                    match.get().setTransposition(entry.getTransposition());
+                    match.get().setArrangerConfigId(entry.getArrangerConfigId());
+                    setListUpdater.updateSetList(id, setList, DEFAULT_USER_ID, CurrentUserHelper.getCurrentUserEmail());
+                    return java.util.Optional.of(setList);
                 })
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

@@ -1,28 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 import ArrangerConfigSummary from './ArrangerConfigSummary'
 import { useAuth } from '../context/useAuth'
 import LyricsDisplay from './LyricsDisplay'
 import ZoomControls from './ZoomControls'
-
-function parseSongEntriesParam(songsParam) {
-    if (!songsParam || !songsParam.trim()) return []
-    // Format: "101:0,102:2:5004,103:-1:none"
-    return songsParam.split(',').map(entry => {
-        const parts = entry.trim().split(':')
-        const songId = parts[0]
-        const transposition = parseInt(parts[1] || '0', 10) || 0
-        const cfgToken = parts[2]
-        let arrangerConfigId = null
-        if (cfgToken === 'none') {
-            arrangerConfigId = -1
-        } else if (cfgToken && /^\d+$/.test(cfgToken)) {
-            arrangerConfigId = parseInt(cfgToken, 10)
-        }
-        return { songId, transposition, arrangerConfigId }
-    }).filter(e => e.songId)
-}
+import { parseSongEntriesParam } from '../utils/setListUrl'
 
 function SetListViewer() {
     const { id } = useParams()
@@ -33,13 +16,22 @@ function SetListViewer() {
     const [setList, setSetList] = useState(null)
     const [songs, setSongs] = useState([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+    const [actionError, setActionError] = useState(null)
     const [copied, setCopied] = useState(false)
     const [saving, setSaving] = useState(false)
     const [saveSuccess, setSaveSuccess] = useState(null)
     const [lyricsOnly, setLyricsOnly] = useState(false)
     const [zoom, setZoom] = useState(100)
+    const copyTimerRef = useRef(null)
+    const saveTimerRef = useRef(null)
 
     const isStateless = !id
+
+    useEffect(() => () => {
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+        if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    }, [])
 
     useEffect(() => {
         let cancelled = false
@@ -48,14 +40,18 @@ function SetListViewer() {
             if (id) {
                 try {
                     const [setListRes, songsRes] = await Promise.all([
-                        axios.get(`/api/setlists/${id}`),
-                        axios.get(`/api/setlists/${id}/songs`)
+                        apiClient.get(`/api/setlists/${id}`),
+                        apiClient.get(`/api/setlists/${id}/songs`)
                     ])
                     if (cancelled) return
+                    setError(null)
                     setSetList(setListRes.data)
                     setSongs(songsRes.data)
-                } catch (error) {
-                    console.error('Error fetching setlist or songs:', error)
+                } catch (err) {
+                    console.error('Error fetching setlist or songs:', err)
+                    if (!cancelled) {
+                        setError(err.response?.status === 404 ? 'Set List not found.' : 'Failed to load set list.')
+                    }
                 } finally {
                     if (!cancelled) setLoading(false)
                 }
@@ -77,7 +73,7 @@ function SetListViewer() {
             }
 
             try {
-                const resolvePromise = axios.post('/api/arranger-configs/resolve', {
+                const resolvePromise = apiClient.post('/api/arranger-configs/resolve', {
                     keyboardId,
                     entries: songEntries.map(e => ({
                         songId: Number(e.songId),
@@ -88,7 +84,7 @@ function SetListViewer() {
                 const songPromises = songEntries.map(async ({ songId, transposition, arrangerConfigId }) => {
                     try {
                         if (transposition !== 0) {
-                            const res = await axios.get(`/api/songs/${songId}/transpose?semitones=${transposition}`)
+                            const res = await apiClient.get(`/api/songs/${songId}/transpose?semitones=${transposition}`)
                             return {
                                 song: res.data,
                                 transposition,
@@ -96,7 +92,7 @@ function SetListViewer() {
                                 transposedLyrics: res.data.lyrics
                             }
                         }
-                        const res = await axios.get(`/api/songs/${songId}`)
+                        const res = await apiClient.get(`/api/songs/${songId}`)
                         return {
                             song: res.data,
                             transposition: 0,
@@ -117,10 +113,12 @@ function SetListViewer() {
                     .map((item, idx) => item ? { ...item, arrangerConfig: resolvedList[idx] || null } : null)
                     .filter(Boolean)
 
+                setError(null)
                 setSetList({ name, id: null, keyboardId })
                 setSongs(merged)
-            } catch (error) {
-                console.error('Error loading songs for stateless set list:', error)
+            } catch (err) {
+                console.error('Error loading songs for stateless set list:', err)
+                if (!cancelled) setError('Failed to load songs for this set list.')
             } finally {
                 if (!cancelled) setLoading(false)
             }
@@ -134,15 +132,18 @@ function SetListViewer() {
         try {
             await navigator.clipboard.writeText(window.location.href)
             setCopied(true)
-            setTimeout(() => setCopied(false), 2500)
+            if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+            copyTimerRef.current = setTimeout(() => setCopied(false), 2500)
         } catch (err) {
             console.error('Failed to copy URL:', err)
+            setActionError('Failed to copy link to clipboard.')
         }
     }
 
     const handleSavePermanent = async () => {
         if (!setList || songs.length === 0) return
         setSaving(true)
+        setActionError(null)
         try {
             const payload = {
                 name: setList.name,
@@ -153,21 +154,22 @@ function SetListViewer() {
                     arrangerConfigId: item.arrangerConfigId ?? null
                 }))
             }
-            const res = await axios.post('/api/setlists', payload)
+            const res = await apiClient.post('/api/setlists', payload)
             setSaveSuccess('Saved to your Set Lists!')
-            setTimeout(() => {
+            if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+            saveTimerRef.current = setTimeout(() => {
                 navigate(`/setlists/${res.data.id}`)
             }, 1200)
         } catch (err) {
             console.error('Failed to save set list to database:', err)
-            alert('Failed to save set list.')
+            setActionError(err.response?.data?.error || 'Failed to save set list.')
         } finally {
             setSaving(false)
         }
     }
 
     if (loading) return <div className="text-center mt-10 text-amber-200/60">Loading Set List...</div>
-    if (!setList) return <div className="text-center mt-10 text-gray-400">Set List not found</div>
+    if (error || !setList) return <div className="text-center mt-10 text-red-300">{error || 'Set List not found'}</div>
 
     const keyboardQuery = searchParams.get('keyboard') ? `&keyboard=${encodeURIComponent(searchParams.get('keyboard'))}` : ''
     const editUrl = isStateless
@@ -176,6 +178,12 @@ function SetListViewer() {
 
     return (
         <div className="max-w-4xl mx-auto px-1 sm:px-0">
+            {actionError && (
+                <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-red-500/40 bg-red-950/50 px-4 py-2.5 text-sm text-red-200" role="alert">
+                    <span>{actionError}</span>
+                    <button type="button" onClick={() => setActionError(null)} className="text-red-300 hover:text-red-100 text-xs">Dismiss</button>
+                </div>
+            )}
             {/* Sticky header — stacks on mobile */}
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 sm:mb-8 glass-panel sm:sticky sm:top-4 z-10 !bg-navy-900/80 backdrop-blur-md">
                 <div className="min-w-0 text-left">
@@ -248,7 +256,7 @@ function SetListViewer() {
                     const transVal = transposition || 0
 
                     return (
-                        <div key={actualSong.id || index} className="glass-panel p-4 sm:p-8 relative text-left">
+                        <div key={`${actualSong.id ?? 'song'}-${index}`} className="glass-panel p-4 sm:p-8 relative text-left">
                             <div className="absolute top-3 right-3 sm:top-4 sm:right-4 text-amber-500/15 font-heading text-xl sm:text-2xl italic">#{index + 1}</div>
                             <div className="border-b border-amber-900/20 pb-3 sm:pb-4 mb-4 sm:mb-6 space-y-2.5">
                                 <div>

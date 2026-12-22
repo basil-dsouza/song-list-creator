@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useDeferredValue } from 'react'
 
 function StyleFinder({
     styles = [],
@@ -10,6 +10,7 @@ function StyleFinder({
     initialTargetBpm = ''
 }) {
     const [searchQuery, setSearchQuery] = useState('')
+    const deferredSearchQuery = useDeferredValue(searchQuery)
     const [genreFilter, setGenreFilter] = useState('')
     const [subGenreFilter, setSubGenreFilter] = useState('')
     const [bankFilter, setBankFilter] = useState('')
@@ -53,7 +54,7 @@ function StyleFinder({
     }, [styles, genreFilter])
 
     const filteredStyles = useMemo(() => {
-        const q = searchQuery.trim().toLowerCase()
+        const q = deferredSearchQuery.trim().toLowerCase()
         const bpm = targetBpm.trim() !== '' ? parseInt(targetBpm, 10) : null
 
         return styles.filter(s => {
@@ -97,7 +98,7 @@ function StyleFinder({
 
             return true
         })
-    }, [styles, searchQuery, genreFilter, subGenreFilter, bankFilter, timeSigFilter, feelFilter, classFilter, tagFilter, targetBpm, favoritesOnly])
+    }, [styles, deferredSearchQuery, genreFilter, subGenreFilter, bankFilter, timeSigFilter, feelFilter, classFilter, tagFilter, targetBpm, favoritesOnly])
 
     const hasActiveFilters = Boolean(
         searchQuery || genreFilter || subGenreFilter || bankFilter ||
@@ -146,6 +147,7 @@ function StyleFinder({
                     <input
                         type="text"
                         placeholder="Search by style name, slot #, notes, tags, or OTS voice..."
+                        aria-label="Search styles"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="input-field text-sm flex-1"
@@ -156,6 +158,7 @@ function StyleFinder({
                             min="20"
                             max="300"
                             placeholder="Target BPM"
+                            aria-label="Target BPM"
                             value={targetBpm}
                             onChange={(e) => setTargetBpm(e.target.value)}
                             className="input-field text-sm w-28"
@@ -164,6 +167,7 @@ function StyleFinder({
                         <button
                             type="button"
                             onClick={() => setFavoritesOnly(!favoritesOnly)}
+                            aria-pressed={favoritesOnly}
                             className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors shrink-0 ${
                                 favoritesOnly
                                     ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
@@ -179,6 +183,7 @@ function StyleFinder({
                     <select
                         value={genreFilter}
                         onChange={(e) => { setGenreFilter(e.target.value); setSubGenreFilter('') }}
+                        aria-label="Filter by genre"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Genres</option>
@@ -188,6 +193,7 @@ function StyleFinder({
                     <select
                         value={subGenreFilter}
                         onChange={(e) => setSubGenreFilter(e.target.value)}
+                        aria-label="Filter by sub-genre"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Sub-Genres</option>
@@ -197,6 +203,7 @@ function StyleFinder({
                     <select
                         value={bankFilter}
                         onChange={(e) => setBankFilter(e.target.value)}
+                        aria-label="Filter by panel bank"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Panel Banks</option>
@@ -206,6 +213,7 @@ function StyleFinder({
                     <select
                         value={timeSigFilter}
                         onChange={(e) => setTimeSigFilter(e.target.value)}
+                        aria-label="Filter by time signature"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Timings</option>
@@ -215,6 +223,7 @@ function StyleFinder({
                     <select
                         value={feelFilter}
                         onChange={(e) => setFeelFilter(e.target.value)}
+                        aria-label="Filter by feel"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Feels</option>
@@ -224,6 +233,7 @@ function StyleFinder({
                     <select
                         value={classFilter}
                         onChange={(e) => setClassFilter(e.target.value)}
+                        aria-label="Filter by style class"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Classes</option>
@@ -233,6 +243,7 @@ function StyleFinder({
                     <select
                         value={tagFilter}
                         onChange={(e) => setTagFilter(e.target.value)}
+                        aria-label="Filter by energy tag"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Energy Tags</option>
@@ -333,6 +344,8 @@ function StyleFinder({
                                             <button
                                                 type="button"
                                                 onClick={() => onToggleFavorite(style)}
+                                                aria-label={style.favorite ? `Remove ${style.name} from favorites` : `Add ${style.name} to favorites`}
+                                                aria-pressed={Boolean(style.favorite)}
                                                 title={style.favorite ? 'Remove from Favorites' : 'Add to Favorites'}
                                                 className={`p-1.5 rounded-lg border transition-colors text-base leading-none ${
                                                     style.favorite
@@ -360,6 +373,7 @@ function StyleFinder({
                                         <button
                                             type="button"
                                             onClick={() => toggleOts(style.id)}
+                                            aria-expanded={isOtsExpanded}
                                             className="text-xs text-amber-400/90 hover:text-amber-300 transition-colors flex items-center gap-1"
                                         >
                                             <span>{isOtsExpanded ? '▾' : '▸'}</span>
@@ -373,7 +387,7 @@ function StyleFinder({
                                                         <span className="font-mono font-bold text-amber-400 mr-2">OTS {group.slot}:</span>
                                                         <span className="text-gray-200">
                                                             {group.entries.map((e, idx) => (
-                                                                <span key={idx}>
+                                                                <span key={`${group.slot}-${e.part ?? ''}-${e.voiceName ?? ''}-${idx}`}>
                                                                     {idx > 0 ? ' + ' : ''}
                                                                     {e.part && <span className="text-gray-400 font-mono mr-1">[{e.part}]</span>}
                                                                     {e.voiceName}

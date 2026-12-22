@@ -1,23 +1,45 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 
 function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick }) {
     const [songs, setSongs] = useState([])
     const [searchQuery, setSearchQuery] = useState('')
+    const deferredSearchQuery = useDeferredValue(searchQuery)
     const [selectedTags, setSelectedTags] = useState([])
     const [tagDropdownOpen, setTagDropdownOpen] = useState(false)
     const [tagSearchText, setTagSearchText] = useState('')
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
     const tagMenuRef = useRef(null)
+
+    const fetchSongs = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const response = await apiClient.get('/api/songs')
+            setSongs(response.data)
+        } catch (err) {
+            console.error('Error fetching songs:', err)
+            setError('Failed to load songs. Please try again.')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/songs')
+        apiClient.get('/api/songs')
             .then(response => {
-                if (!cancelled) setSongs(response.data)
+                if (!cancelled) {
+                    setError(null)
+                    setSongs(response.data)
+                }
             })
-            .catch(error => console.error('Error fetching songs:', error))
+            .catch(err => {
+                console.error('Error fetching songs:', err)
+                if (!cancelled) setError('Failed to load songs. Please try again.')
+            })
             .finally(() => {
                 if (!cancelled) setLoading(false)
             })
@@ -64,7 +86,7 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
     }, [availableTags, selectedLowerSet, tagSearchText])
 
     const filteredSongs = useMemo(() => {
-        const query = searchQuery.toLowerCase()
+        const query = deferredSearchQuery.toLowerCase()
         return songs.filter(song => {
             if (query) {
                 const matchesTitle = song.title?.toLowerCase().includes(query)
@@ -80,7 +102,7 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
 
             return true
         })
-    }, [songs, searchQuery, selectedTags])
+    }, [songs, deferredSearchQuery, selectedTags])
 
     const addFilterTag = (tagName) => {
         if (!selectedLowerSet.has(tagName.toLowerCase())) {
@@ -95,6 +117,16 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
     }
 
     if (loading) return <div className="text-center py-10 text-amber-200/60">Loading songs...</div>
+    if (error) {
+        return (
+            <div className="text-center py-8 px-4 space-y-3 border border-red-500/30 bg-red-950/30 rounded-lg" role="alert">
+                <p className="text-red-300 text-sm">{error}</p>
+                <button type="button" onClick={fetchSongs} className="btn-secondary text-sm">
+                    Retry
+                </button>
+            </div>
+        )
+    }
 
     return (
         <div className="w-full min-w-0 max-w-full">
@@ -196,12 +228,21 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
                         <div
                             key={song.id}
                             onClick={() => mode === 'select' && onSongClick && onSongClick(song)}
+                            role={mode === 'select' ? 'button' : undefined}
+                            tabIndex={mode === 'select' ? 0 : undefined}
+                            aria-pressed={mode === 'select' ? selectedSongIds.includes(song.id) : undefined}
+                            onKeyDown={(e) => {
+                                if (mode === 'select' && onSongClick && (e.key === 'Enter' || e.key === ' ')) {
+                                    e.preventDefault()
+                                    onSongClick(song)
+                                }
+                            }}
                             className={`
-                                group p-2.5 sm:p-4 rounded-lg border transition-all cursor-pointer relative w-full min-w-0
+                                group p-2.5 sm:p-4 rounded-lg border transition-all relative w-full min-w-0
                                 ${mode === 'select'
                                     ? (selectedSongIds.includes(song.id)
-                                        ? 'bg-amber-600/15 border-amber-500/40 hover:bg-amber-600/25'
-                                        : 'bg-white/5 border-amber-900/10 hover:bg-white/10 hover:border-amber-900/30')
+                                        ? 'cursor-pointer bg-amber-600/15 border-amber-500/40 hover:bg-amber-600/25'
+                                        : 'cursor-pointer bg-white/5 border-amber-900/10 hover:bg-white/10 hover:border-amber-900/30')
                                     : 'bg-white/5 border-amber-900/10 hover:bg-white/10 hover:border-amber-900/30'
                                 }
                             `}

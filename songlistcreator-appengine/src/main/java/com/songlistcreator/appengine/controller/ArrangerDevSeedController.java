@@ -77,7 +77,7 @@ public class ArrangerDevSeedController {
             log.error("Failed to seed arranger catalogs", e);
             return ResponseEntity.internalServerError().body(Map.of(
                     "status", "error",
-                    "message", e.getMessage()
+                    "message", "Failed to seed arranger catalogs."
             ));
         }
     }
@@ -179,7 +179,7 @@ public class ArrangerDevSeedController {
             log.error("Failed to seed song arranger configs", e);
             return ResponseEntity.internalServerError().body(Map.of(
                     "status", "error",
-                    "message", e.getMessage()
+                    "message", "Failed to seed song arranger configs."
             ));
         }
     }

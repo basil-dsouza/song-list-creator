@@ -35,17 +35,13 @@ public class AllowedUserAdminController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addAllowedUser(@RequestBody AddAllowedUserRequest request) {
+    public ResponseEntity<?> addAllowedUser(@RequestBody(required = false) AddAllowedUserRequest request) {
         if (request == null) {
             return ResponseEntity.badRequest().body(Map.of("error", "Request body is required"));
         }
-        try {
-            String actor = CurrentUserHelper.getCurrentUserEmail();
-            AllowedUser saved = allowedUserAdder.addAllowedUser(request.getEmail(), request.getNote(), actor);
-            return ResponseEntity.ok(saved);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        String actor = CurrentUserHelper.getCurrentUserEmail();
+        AllowedUser saved = allowedUserAdder.addAllowedUser(request.getEmail(), request.getNote(), actor);
+        return ResponseEntity.ok(saved);
     }
 
     @DeleteMapping

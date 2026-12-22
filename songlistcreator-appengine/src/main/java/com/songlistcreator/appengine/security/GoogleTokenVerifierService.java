@@ -20,9 +20,30 @@ import java.util.Optional;
 public class GoogleTokenVerifierService {
 
     private final AuthProperties authProperties;
+    private volatile String cachedClientId;
+    private volatile GoogleIdTokenVerifier cachedVerifier;
 
     public boolean isConfigured() {
         return authProperties.getGoogleClientId() != null && !authProperties.getGoogleClientId().isBlank();
+    }
+
+    private GoogleIdTokenVerifier getOrCreateVerifier() {
+        String clientId = authProperties.getGoogleClientId().trim();
+        GoogleIdTokenVerifier verifier = cachedVerifier;
+        if (verifier != null && clientId.equals(cachedClientId)) {
+            return verifier;
+        }
+        synchronized (this) {
+            if (cachedVerifier != null && clientId.equals(cachedClientId)) {
+                return cachedVerifier;
+            }
+            cachedVerifier = new GoogleIdTokenVerifier.Builder(
+                    new NetHttpTransport(), GsonFactory.getDefaultInstance())
+                    .setAudience(Collections.singletonList(clientId))
+                    .build();
+            cachedClientId = clientId;
+            return cachedVerifier;
+        }
     }
 
     public Optional<VerifiedGoogleUser> verifyIdToken(String idTokenString) {
@@ -30,12 +51,7 @@ public class GoogleTokenVerifierService {
             return Optional.empty();
         }
         try {
-            GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
-                    new NetHttpTransport(), GsonFactory.getDefaultInstance())
-                    .setAudience(Collections.singletonList(authProperties.getGoogleClientId().trim()))
-                    .build();
-
-            GoogleIdToken idToken = verifier.verify(idTokenString);
+            GoogleIdToken idToken = getOrCreateVerifier().verify(idTokenString);
             if (idToken == null) {
                 return Optional.empty();
             }

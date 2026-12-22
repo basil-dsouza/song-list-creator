@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useDeferredValue } from 'react'
 
 function VoiceFinder({
     voices = [],
@@ -8,6 +8,7 @@ function VoiceFinder({
     selectedVoiceId
 }) {
     const [searchQuery, setSearchQuery] = useState('')
+    const deferredSearchQuery = useDeferredValue(searchQuery)
     const [bankFilter, setBankFilter] = useState('')
     const [typeFilter, setTypeFilter] = useState('')
     const [tagFilter, setTagFilter] = useState('')
@@ -33,7 +34,7 @@ function VoiceFinder({
     }, [voices])
 
     const filteredVoices = useMemo(() => {
-        const q = searchQuery.trim().toLowerCase()
+        const q = deferredSearchQuery.trim().toLowerCase()
 
         return voices.filter(v => {
             if (favoritesOnly && !v.favorite) return false
@@ -55,7 +56,7 @@ function VoiceFinder({
             }
             return true
         })
-    }, [voices, searchQuery, bankFilter, typeFilter, tagFilter, favoritesOnly])
+    }, [voices, deferredSearchQuery, bankFilter, typeFilter, tagFilter, favoritesOnly])
 
     const hasActiveFilters = Boolean(searchQuery || bankFilter || typeFilter || tagFilter || favoritesOnly)
 
@@ -78,6 +79,7 @@ function VoiceFinder({
                     <input
                         type="text"
                         placeholder="Search voices by name, slot #, category, notes, or tags..."
+                        aria-label="Search voices"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="input-field text-sm flex-1"
@@ -85,6 +87,7 @@ function VoiceFinder({
                     <button
                         type="button"
                         onClick={() => setFavoritesOnly(!favoritesOnly)}
+                        aria-pressed={favoritesOnly}
                         className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors shrink-0 ${
                             favoritesOnly
                                 ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
@@ -99,6 +102,7 @@ function VoiceFinder({
                     <select
                         value={bankFilter}
                         onChange={(e) => setBankFilter(e.target.value)}
+                        aria-label="Filter by voice category"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Categories</option>
@@ -108,6 +112,7 @@ function VoiceFinder({
                     <select
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
+                        aria-label="Filter by voice type"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Voice Types</option>
@@ -117,6 +122,7 @@ function VoiceFinder({
                     <select
                         value={tagFilter}
                         onChange={(e) => setTagFilter(e.target.value)}
+                        aria-label="Filter by tag"
                         className="input-field text-xs !p-2"
                     >
                         <option value="">All Tags</option>
@@ -192,6 +198,8 @@ function VoiceFinder({
                                             <button
                                                 type="button"
                                                 onClick={() => onToggleFavorite(voice)}
+                                                aria-label={voice.favorite ? `Remove ${voice.name} from favorites` : `Add ${voice.name} to favorites`}
+                                                aria-pressed={Boolean(voice.favorite)}
                                                 title={voice.favorite ? 'Remove from Favorites' : 'Add to Favorites'}
                                                 className={`p-1.5 rounded-lg border transition-colors text-base leading-none ${
                                                     voice.favorite

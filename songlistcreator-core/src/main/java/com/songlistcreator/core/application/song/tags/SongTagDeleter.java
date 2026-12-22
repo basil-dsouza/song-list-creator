@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.song.tags;
 
+import com.songlistcreator.core.application.user.EmailNormalizer;
 import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,11 +16,16 @@ public class SongTagDeleter {
     private final SongRepository songRepository;
 
     public int deleteTag(String userId, String tag) {
+        return deleteTag(userId, tag, null);
+    }
+
+    public int deleteTag(String userId, String tag, String actorEmail) {
         String normalizedTarget = SongTagNormalizer.normalizeSingle(tag);
         if (normalizedTarget == null) {
             throw new IllegalArgumentException("Tag must be non-empty.");
         }
 
+        String normalizedActor = EmailNormalizer.normalize(actorEmail);
         List<Song> songs = songRepository.findByUserId(userId);
         int updatedCount = 0;
         Date now = new Date();
@@ -36,7 +42,7 @@ public class SongTagDeleter {
                 if (norm == null) {
                     continue;
                 }
-                if (norm.equals(normalizedTarget)) {
+                if (norm.equalsIgnoreCase(normalizedTarget)) {
                     removed = true;
                 } else {
                     remaining.add(norm);
@@ -46,12 +52,16 @@ public class SongTagDeleter {
             if (removed) {
                 song.setTags(SongTagNormalizer.deduplicatePreservingOrder(remaining));
                 song.setModified(now);
+                if (normalizedActor != null) {
+                    song.setModifiedBy(normalizedActor);
+                }
                 songRepository.save(song);
                 updatedCount++;
             }
         }
 
-        log.info("Deleted tag '{}' across {} song(s) [User='{}']", normalizedTarget, updatedCount, userId);
+        log.info("Deleted tag '{}' across {} song(s) [User='{}', Actor='{}']",
+                normalizedTarget, updatedCount, userId, normalizedActor);
         return updatedCount;
     }
 }

@@ -7,9 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Repository
 @RequiredArgsConstructor
@@ -43,15 +46,24 @@ public class AppEngineSongRepository implements SongRepository {
 
     @Override
     public List<Song> findByUserIdAndTitle(String userId, String title) {
-        // Simple case-sensitive search handled by Datastore repository convention
-        return songRecordRepository.findByUserIdAndTitle(userId, title).stream()
+        if (title == null) {
+            return Collections.emptyList();
+        }
+        String needle = title.toLowerCase(Locale.ROOT);
+        return songRecordRepository.findByUserId(userId).stream()
+                .filter(r -> r.getTitle() != null && r.getTitle().toLowerCase(Locale.ROOT).contains(needle))
                 .map(SongRecord::toDomain)
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Song> findByUserIdAndArtist(String userId, String artist) {
-        return songRecordRepository.findByUserIdAndArtist(userId, artist).stream()
+        if (artist == null) {
+            return Collections.emptyList();
+        }
+        String needle = artist.toLowerCase(Locale.ROOT);
+        return songRecordRepository.findByUserId(userId).stream()
+                .filter(r -> r.getArtist() != null && r.getArtist().toLowerCase(Locale.ROOT).contains(needle))
                 .map(SongRecord::toDomain)
                 .collect(Collectors.toList());
     }
@@ -65,7 +77,10 @@ public class AppEngineSongRepository implements SongRepository {
 
     @Override
     public List<Song> findByIds(List<Long> ids) {
-        return ((List<SongRecord>) songRecordRepository.findAllById(ids)).stream()
+        if (ids == null || ids.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return StreamSupport.stream(songRecordRepository.findAllById(ids).spliterator(), false)
                 .map(SongRecord::toDomain)
                 .collect(Collectors.toList());
     }

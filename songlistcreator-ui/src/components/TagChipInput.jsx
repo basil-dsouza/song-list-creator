@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import axios from 'axios'
+import apiClient from '../api/client'
 
 function TagChipInput({ tags = [], onChange }) {
     const [libraryTags, setLibraryTags] = useState([])
@@ -9,7 +9,7 @@ function TagChipInput({ tags = [], onChange }) {
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/songs/tags')
+        apiClient.get('/api/songs/tags')
             .then(res => {
                 if (!cancelled && Array.isArray(res.data)) {
                     setLibraryTags(res.data)

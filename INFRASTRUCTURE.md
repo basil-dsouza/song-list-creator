@@ -1,7 +1,7 @@
 # Infrastructure & Configuration
 
 ## Google App Engine (Standard Environment)
-The application runs on the Java 17 Runtime.
+The application runs on the Java 21 Runtime (`instance_class: F1`, `min_idle_instances: 0`, `max_instances: 1`).
 
 ### Modules
 - **songlistcreator-appengine**: The web service entry point.
@@ -17,9 +17,11 @@ We use Google Cloud Datastore (NoSQL) for persistence.
   ```
 
 #### Repositories
-We use Spring Data Datastore.
-- `SpringDataSongRepository`: Extends `DatastoreRepository`.
-- `DatastoreSong`: Maps the `songs` Kind in Datastore.
+We use Spring Data Datastore with `*Record` entities and `*RecordRepository` interfaces:
+- `SongRecordRepository` / `SongRecord` (`songs` Kind)
+- `SetListRecord` (`setlists` Kind)
+- `AllowedUserRecord` (`allowed_users` Kind)
+- `KeyboardRecord`, `KeyboardStyleRecord`, `VoiceRecord`, `SongArrangerConfigRecord`
 
 ### Dependencies
 - `spring-cloud-gcp-starter-data-datastore`: For Datastore access.

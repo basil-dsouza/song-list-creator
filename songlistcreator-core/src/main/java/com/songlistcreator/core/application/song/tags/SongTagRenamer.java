@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.song.tags;
 
+import com.songlistcreator.core.application.user.EmailNormalizer;
 import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongRepository;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +14,10 @@ public class SongTagRenamer {
     private final SongRepository songRepository;
 
     public int renameTag(String userId, String oldTag, String newTag) {
+        return renameTag(userId, oldTag, newTag, null);
+    }
+
+    public int renameTag(String userId, String oldTag, String newTag, String actorEmail) {
         String normalizedOld = SongTagNormalizer.normalizeSingle(oldTag);
         String normalizedNew = SongTagNormalizer.normalizeSingle(newTag);
         if (normalizedOld == null || normalizedNew == null) {
@@ -22,6 +27,7 @@ public class SongTagRenamer {
             return 0;
         }
 
+        String normalizedActor = EmailNormalizer.normalize(actorEmail);
         List<Song> songs = songRepository.findByUserId(userId);
         int updatedCount = 0;
         Date now = new Date();
@@ -38,7 +44,7 @@ public class SongTagRenamer {
                 if (norm == null) {
                     continue;
                 }
-                if (norm.equals(normalizedOld)) {
+                if (norm.equalsIgnoreCase(normalizedOld)) {
                     updatedTags.add(normalizedNew);
                     matched = true;
                 } else {
@@ -49,12 +55,16 @@ public class SongTagRenamer {
             if (matched) {
                 song.setTags(SongTagNormalizer.deduplicatePreservingOrder(updatedTags));
                 song.setModified(now);
+                if (normalizedActor != null) {
+                    song.setModifiedBy(normalizedActor);
+                }
                 songRepository.save(song);
                 updatedCount++;
             }
         }
 
-        log.info("Renamed tag '{}' -> '{}' across {} song(s) [User='{}']", normalizedOld, normalizedNew, updatedCount, userId);
+        log.info("Renamed tag '{}' -> '{}' across {} song(s) [User='{}', Actor='{}']",
+                normalizedOld, normalizedNew, updatedCount, userId, normalizedActor);
         return updatedCount;
     }
 }

@@ -17,6 +17,7 @@ public class SetListCreator {
     }
 
     public SetList createSetList(SetList setList, String userId, String actorEmail) {
+        setList.setId(null);
         setList.setUserId(userId);
         if (setList.getSongs() == null) {
             setList.setSongs(new ArrayList<>());

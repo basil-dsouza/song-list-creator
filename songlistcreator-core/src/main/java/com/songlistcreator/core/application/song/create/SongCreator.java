@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.song.create;
 
+import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.application.song.tags.SongTagNormalizer;
 import com.songlistcreator.core.application.user.EmailNormalizer;
 import com.songlistcreator.core.domain.song.Song;
@@ -20,7 +21,9 @@ public class SongCreator {
     }
 
     public Song createSong(Song song, String userId, String actorEmail) {
+        song.setId(null);
         song.setUserId(userId);
+        song.setReferenceUrl(UrlValidator.validateAndNormalize(song.getReferenceUrl()));
         song.setTimeSignature(SongTagNormalizer.trimToNull(song.getTimeSignature()));
         song.setTempo(SongTagNormalizer.trimToNull(song.getTempo()));
 

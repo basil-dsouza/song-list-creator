@@ -1,5 +1,7 @@
 package com.songlistcreator.core.application.song.format;
 
+import com.songlistcreator.core.domain.song.Transposer;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -7,16 +9,16 @@ import java.util.regex.Pattern;
 
 public class ChordProConverter {
 
-    // Matches standard chords like C, Am, G/B, F#m7, Csus4, etc.
-    private static final String CHORD_REGEX = "^[A-G][b#]?(m|min|maj|dim|aug)?(2|4|5|6|7|9|11|13)?(sus2|sus4)?(/[A-G][b#]?)?$";
-    private static final Pattern CHORD_PATTERN = Pattern.compile(CHORD_REGEX);
+    private static final Pattern CHORD_PATTERN = Pattern.compile(Transposer.VALID_CHORD_REGEX);
+    private static final Pattern TOKEN_PATTERN = Pattern.compile("\\S+");
+    private static final Pattern PUNCTUATION_PATTERN = Pattern.compile("[(),]");
 
     public String convertToChordPro(String input) {
         if (input == null || input.isEmpty()) {
             return input;
         }
 
-        String[] lines = input.split("\r?\n");
+        String[] lines = input.split("\r?\n", -1);
         List<String> outputLines = new ArrayList<>();
 
         for (int i = 0; i < lines.length; i++) {
@@ -52,12 +54,15 @@ public class ChordProConverter {
         int validChords = 0;
         for (String token : tokens) {
             // Remove some common punctuation from tokens just in case
-            token = token.replaceAll("[(),]", "");
-            if (CHORD_PATTERN.matcher(token).matches()) {
+            String cleanToken = PUNCTUATION_PATTERN.matcher(token).replaceAll("");
+            if (cleanToken.isEmpty()) {
+                return false;
+            }
+            if (CHORD_PATTERN.matcher(cleanToken).matches()) {
                 validChords++;
-            } else if (!token.isEmpty() && !token.equals("|") && !token.equals("-")) { 
+            } else if (!cleanToken.equals("|") && !cleanToken.equals("-")) {
                 // Allow bar lines or dashes, but any other text means it's a lyric line
-                return false; 
+                return false;
             }
         }
         return validChords > 0;
@@ -67,7 +72,7 @@ public class ChordProConverter {
         StringBuilder result = new StringBuilder();
         
         int lyricIndex = 0;
-        Matcher m = Pattern.compile("\\S+").matcher(chordLine);
+        Matcher m = TOKEN_PATTERN.matcher(chordLine);
         
         while (m.find()) {
             String chord = m.group();
@@ -86,10 +91,10 @@ public class ChordProConverter {
             }
             
             // Clean up the chord if it has punctuation before wrapping
-            String cleanChord = chord.replaceAll("[(),]", "");
+            String cleanChord = PUNCTUATION_PATTERN.matcher(chord).replaceAll("");
             
             // Append the chord in ChordPro format
-            if (!cleanChord.equals("|") && !cleanChord.equals("-")) {
+            if (!cleanChord.isEmpty() && !cleanChord.equals("|") && !cleanChord.equals("-")) {
                 result.append("[").append(cleanChord).append("]");
             } else {
                 result.append(chord).append(" ");

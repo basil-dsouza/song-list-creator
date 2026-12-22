@@ -6,9 +6,7 @@ import com.songlistcreator.core.domain.song.SongArrangerConfigRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 
 @Slf4j
@@ -27,27 +25,8 @@ public class SongArrangerConfigUpdater {
         return configRepository.findById(configId)
                 .filter(existing -> songId != null && songId.equals(existing.getSongId()))
                 .map(existing -> {
-                    List<SongArrangerConfig> existingForSong = configRepository.findBySongId(songId);
-                    List<SongArrangerConfig> siblings = new ArrayList<>();
-                    for (SongArrangerConfig c : existingForSong) {
-                        if (!configId.equals(c.getId()) && updated.getKeyboardId().equals(c.getKeyboardId())) {
-                            siblings.add(c);
-                        }
-                    }
-
-                    boolean shouldBeDefault = updated.isDefault() || siblings.isEmpty();
-                    if (shouldBeDefault && !siblings.isEmpty()) {
-                        List<SongArrangerConfig> toUnset = new ArrayList<>();
-                        for (SongArrangerConfig sibling : siblings) {
-                            if (sibling.isDefault()) {
-                                sibling.setDefault(false);
-                                toUnset.add(sibling);
-                            }
-                        }
-                        if (!toUnset.isEmpty()) {
-                            configRepository.saveAll(toUnset);
-                        }
-                    }
+                    boolean shouldBeDefault = SongArrangerConfigCreator.resolveDefaultAndUnsetSiblings(
+                            configRepository, songId, updated.getKeyboardId(), configId, updated.isDefault());
 
                     existing.setKeyboardId(updated.getKeyboardId());
                     existing.setLabel(SongArrangerConfigCreator.trimToNull(updated.getLabel()));

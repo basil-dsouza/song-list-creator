@@ -43,7 +43,10 @@ Spring properties (injected via environment variables / GitHub Actions Secrets d
 - `app.auth.jwt-secret=${APP_AUTH_JWT_SECRET:}`
 - `app.auth.admin-emails=${APP_ADMIN_EMAILS:}` *(comma-separated admin emails, matched case-insensitively)*
 - `app.auth.cookie-secure=${APP_AUTH_COOKIE_SECURE:true}` *(set `false` in `application-local.properties` for HTTP localhost)*
-- `app.auth.dev-mode=false` *(set `true` **only** in `application-local.properties` for local dev mock login switcher — strictly disabled in production)*
+- `app.auth.dev-mode=false` *(set `true` **only** in `application-local.properties` for local dev mock login switcher — enforced at startup by `AuthConfigurationValidator`)*
+- `app.cors.allowed-origins=${APP_CORS_ALLOWED_ORIGINS:}` *(empty in production = same-origin only; defaults to `http://localhost:5173,http://127.0.0.1:5173` in `local`/`remote` profiles)*
+
+> **Startup Guard (`AuthConfigurationValidator`):** Fails fast on boot if `app.auth.dev-mode=true` outside the `local` profile, or if `app.auth.dev-mode=false` with a blank or `< 32`-byte `app.auth.jwt-secret`.
 
 ---
 
@@ -58,7 +61,7 @@ All authorized editors edit the **existing shared data population** (`userId = "
 | Browse/search/view Songs, Saved Set Lists, Tags, Arranger Catalogs | Yes | Yes | Yes | Yes |
 | Transpose Songs (read-only) | Yes | Yes | Yes | Yes |
 | Create / edit / view **URL-only Set Lists** | Yes | Yes | Yes | Yes |
-| Create / edit / delete **Songs**, **Persisted Set Lists**, **Song Arranger Configs** & Auto-Format Chords | No (`401`) | No (`403`) | **Yes** | **Yes** |
+| Create / edit / delete **Songs**, **Persisted Set Lists**, **Song Arranger Configs**, toggle global **Arranger Catalog Favorites** & Auto-Format Chords | No (`401`) | No (`403`) | **Yes** | **Yes** |
 | Access `/manage` & `/api/admin/**` (Allowed Users, Migration, Keyboard Catalog, Bulk Tag Mgmt, dev-only Debug Tools) | No (`401`) | No (`403`) | No (`403`) | **Yes** |
 
 ---

@@ -73,4 +73,18 @@ class ChordProConverterTest {
             
         assertThat(converter.convertToChordPro(input)).isEqualTo(expected);
     }
+
+    @Test
+    void testPunctuationOnlyTokensDoNotEmitEmptyBrackets() {
+        assertThat(converter.isChordLine("()  ,,")).isFalse();
+        assertThat(converter.isChordLine("C  ()  G")).isFalse();
+        assertThat(converter.convertToChordPro("()\nHello")).isEqualTo("()\nHello");
+    }
+
+    @Test
+    void testPreservesTrailingBlankLinesAndExtendedChords() {
+        String input = "Cadd9   Cm7b5   C7b9   C6/9\nLyrics\n\n";
+        String expected = "[Cadd9]Lyrics  [Cm7b5]        [C7b9]       [C6/9]\n\n";
+        assertThat(converter.convertToChordPro(input)).isEqualTo(expected);
+    }
 }

@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.style.update;
 
+import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
 import com.songlistcreator.core.domain.arranger.KeyboardStyle;
 import com.songlistcreator.core.domain.arranger.KeyboardStyleRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ public class KeyboardStyleUpdater {
         if (updated == null || isBlank(updated.getName()) || isBlank(updated.getBankCategory()) || isBlank(updated.getGenre())) {
             throw new IllegalArgumentException("Style name, bankCategory, and genre are required.");
         }
+        ArrangerStyleValidator.validateOrThrow(updated);
 
         return styleRepository.findById(styleId)
                 .filter(existing -> keyboardId != null && keyboardId.equals(existing.getKeyboardId()))

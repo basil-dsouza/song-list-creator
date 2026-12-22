@@ -1,3 +1,11 @@
+import { memo, useMemo } from 'react'
+
+const SECTION_HEADING_RE = /^(chorus|verse|bridge|intro|outro|pre-chorus|prechorus|tag|refrain|solo|instrumental|interlude|ending|coda|turnaround|vamp)\b/i
+
+function isSectionHeading(text) {
+    return SECTION_HEADING_RE.test(text.trim())
+}
+
 function parseChordLineIntoWordGroups(line) {
     // Step 1: split line into [{ chord, text }] segments where each [Chord] attaches to the text after it.
     const rawParts = line.split(/(\[[^\]]+\])/g)
@@ -83,84 +91,88 @@ function ChordLyricUnit({ chord, text }) {
 }
 
 function LyricsDisplay({ lyrics, lyricsOnly = false }) {
+    const parsedLines = useMemo(() => {
+        if (!lyrics) return []
+        return lyrics.split('\n').map((line) => {
+            if (lyricsOnly) {
+                const hadBrackets = /\[[^\]]*\]/.test(line)
+                const stripped = line.replace(/\[[^\]]*\]/g, '')
+                const normalized = stripped.replace(/[ \t]{2,}/g, ' ').trim()
+                if (hadBrackets && normalized === '') {
+                    return { kind: 'skip' }
+                }
+                if (line.trim() === '') {
+                    return { kind: 'blank' }
+                }
+                if (isSectionHeading(normalized)) {
+                    return { kind: 'heading', text: normalized }
+                }
+                return { kind: 'text', text: normalized }
+            }
+            if (line.includes('[')) {
+                return { kind: 'chordLine', groups: parseChordLineIntoWordGroups(line) }
+            }
+            if (isSectionHeading(line)) {
+                return { kind: 'heading', text: line }
+            }
+            return { kind: 'plain', text: line }
+        })
+    }, [lyrics, lyricsOnly])
+
     if (!lyrics) {
         return <p className="text-gray-500 italic">No lyrics provided.</p>
     }
 
-    const lines = lyrics.split('\n')
-
-    const isSectionHeading = (text) => {
-        const trimmed = text.trim()
-        return trimmed.startsWith('Chorus') || trimmed.startsWith('Verse') || trimmed.startsWith('Bridge')
-    }
-
     if (lyricsOnly) {
-        const renderedLines = []
-        lines.forEach((line, i) => {
-            const hadBrackets = /\[[^\]]*\]/.test(line)
-            const stripped = line.replace(/\[[^\]]*\]/g, '')
-            const normalized = stripped.replace(/[ \t]{2,}/g, ' ').trim()
-
-            // Collapse lines that contained only chords and whitespace
-            if (hadBrackets && normalized === '') {
-                return
-            }
-
-            // Preserve intentional blank lines
-            if (line.trim() === '') {
-                renderedLines.push(<div key={i} className="min-h-[1em]" />)
-                return
-            }
-
-            if (isSectionHeading(normalized)) {
-                renderedLines.push(
-                    <h4 key={i} className="text-amber-200/60 font-bold mt-[1em] mb-[0.25em] uppercase text-[0.75em] tracking-wider">
-                        {normalized}
-                    </h4>
-                )
-                return
-            }
-
-            renderedLines.push(
-                <div key={i} className="leading-relaxed mb-[0.15em] whitespace-pre-wrap">
-                    {stripped.replace(/[ \t]{2,}/g, ' ').trim()}
-                </div>
-            )
-        })
-
-        return <div>{renderedLines}</div>
+        return (
+            <div>
+                {parsedLines.map((item, i) => {
+                    if (item.kind === 'skip') return null
+                    if (item.kind === 'blank') return <div key={`b-${i}`} className="min-h-[1em]" />
+                    if (item.kind === 'heading') {
+                        return (
+                            <h4 key={`h-${i}`} className="text-amber-200/60 font-bold mt-[1em] mb-[0.25em] uppercase text-[0.75em] tracking-wider">
+                                {item.text}
+                            </h4>
+                        )
+                    }
+                    return (
+                        <div key={`t-${i}`} className="leading-relaxed mb-[0.15em] whitespace-pre-wrap">
+                            {item.text}
+                        </div>
+                    )
+                })}
+            </div>
+        )
     }
 
     return (
         <div>
-            {lines.map((line, i) => {
-                if (line.includes('[')) {
-                    const groups = parseChordLineIntoWordGroups(line)
+            {parsedLines.map((item, i) => {
+                if (item.kind === 'chordLine') {
                     return (
-                        <div key={i} className="flex flex-wrap items-end gap-y-[0.35em] mb-[0.4em]">
-                            {groups.map((group, gIdx) => (
-                                <span key={gIdx} className="inline-flex items-end whitespace-nowrap">
+                        <div key={`c-${i}`} className="flex flex-wrap items-end gap-y-[0.35em] mb-[0.4em]">
+                            {item.groups.map((group, gIdx) => (
+                                <span key={`g-${gIdx}`} className="inline-flex items-end whitespace-nowrap">
                                     {group.map((unit, uIdx) => (
-                                        <ChordLyricUnit key={uIdx} chord={unit.chord} text={unit.text} />
+                                        <ChordLyricUnit key={`u-${uIdx}`} chord={unit.chord} text={unit.text} />
                                     ))}
                                 </span>
                             ))}
                         </div>
                     )
                 }
-
-                if (isSectionHeading(line)) {
+                if (item.kind === 'heading') {
                     return (
-                        <h4 key={i} className="text-amber-200/60 font-bold mt-[1em] mb-[0.5em] uppercase text-[0.75em] tracking-wider">
-                            {line}
+                        <h4 key={`h-${i}`} className="text-amber-200/60 font-bold mt-[1em] mb-[0.5em] uppercase text-[0.75em] tracking-wider">
+                            {item.text}
                         </h4>
                     )
                 }
-
-                return <div key={i} className="min-h-[1.5em] leading-[1.4]">{line}</div>
+                return <div key={`p-${i}`} className="min-h-[1.5em] leading-[1.4]">{item.text}</div>
             })}
         </div>
     )
 }
 
-export default LyricsDisplay
+export default memo(LyricsDisplay)

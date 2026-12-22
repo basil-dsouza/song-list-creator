@@ -4,7 +4,10 @@ import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongRepository;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -37,28 +40,40 @@ public class InMemorySongRepository implements SongRepository {
     @Override
     public List<Song> findByUserId(String userId) {
         return store.values().stream()
-                .filter(s -> userId.equals(s.getUserId()))
+                .filter(s -> Objects.equals(userId, s.getUserId()))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Song> findByUserIdAndTitle(String userId, String title) {
+        if (title == null) {
+            return Collections.emptyList();
+        }
+        String needle = title.toLowerCase(Locale.ROOT);
         return store.values().stream()
-                .filter(s -> userId.equals(s.getUserId()) && title.equalsIgnoreCase(s.getTitle()))
+                .filter(s -> Objects.equals(userId, s.getUserId())
+                        && s.getTitle() != null
+                        && s.getTitle().toLowerCase(Locale.ROOT).contains(needle))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Song> findByUserIdAndArtist(String userId, String artist) {
+        if (artist == null) {
+            return Collections.emptyList();
+        }
+        String needle = artist.toLowerCase(Locale.ROOT);
         return store.values().stream()
-                .filter(s -> userId.equals(s.getUserId()) && artist.equalsIgnoreCase(s.getArtist()))
+                .filter(s -> Objects.equals(userId, s.getUserId())
+                        && s.getArtist() != null
+                        && s.getArtist().toLowerCase(Locale.ROOT).contains(needle))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Song> findByUserIdAndTag(String userId, String tag) {
         return store.values().stream()
-                .filter(s -> userId.equals(s.getUserId()) && s.getTags() != null && s.getTags().contains(tag))
+                .filter(s -> Objects.equals(userId, s.getUserId()) && s.getTags() != null && s.getTags().contains(tag))
                 .collect(Collectors.toList());
     }
 

@@ -19,9 +19,9 @@ public class SetListSongsProvider {
     private final SetListRepository setListRepository;
     private final SongProvider songProvider;
     private final SongArrangerConfigsProvider arrangerConfigsProvider;
+    private final Transposer transposer;
 
     public List<SetListSongDTO> getSongsInSetList(Long id) {
-        Transposer transposer = new Transposer();
         return setListRepository.findById(id)
                 .map(setList -> {
                     List<SetListSongDTO> result = new ArrayList<>();
@@ -29,7 +29,7 @@ public class SetListSongsProvider {
                     if (entries != null && !entries.isEmpty()) {
                         List<Long> songIds = entries.stream().map(SetListEntry::getSongId).collect(Collectors.toList());
                         Map<Long, Song> songMap = songProvider.getSongs(songIds).stream()
-                                .collect(Collectors.toMap(Song::getId, s -> s));
+                                .collect(Collectors.toMap(Song::getId, s -> s, (a, b) -> a));
 
                         List<SongArrangerConfigDTO> resolvedConfigs = arrangerConfigsProvider
                                 .resolveForEntries(setList.getKeyboardId(), entries);

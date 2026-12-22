@@ -1,32 +1,39 @@
-import { useState, useEffect, useMemo } from 'react'
-import axios from 'axios'
+import { useState, useEffect, useMemo, useDeferredValue } from 'react'
+import apiClient from '../api/client'
+import ConfirmDialog from './ConfirmDialog'
 
 function TagManager() {
     const [tags, setTags] = useState([])
     const [loading, setLoading] = useState(true)
     const [searchText, setSearchText] = useState('')
+    const deferredSearchText = useDeferredValue(searchText)
     const [sortBy, setSortBy] = useState('name') // 'name' | 'count'
     const [editingTag, setEditingTag] = useState(null) // original tag name
     const [newTagText, setNewTagText] = useState('')
     const [busy, setBusy] = useState(false)
     const [statusMsg, setStatusMsg] = useState(null)
+    const [confirmState, setConfirmState] = useState(null)
 
     const refreshTags = async () => {
         try {
-            const res = await axios.get('/api/songs/tags')
+            const res = await apiClient.get('/api/songs/tags')
             setTags(res.data)
         } catch (err) {
             console.error('Failed to refresh tags:', err)
+            setStatusMsg({ type: 'error', text: 'Failed to refresh tags.' })
         }
     }
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/songs/tags')
+        apiClient.get('/api/songs/tags')
             .then(res => {
                 if (!cancelled) setTags(res.data)
             })
-            .catch(err => console.error('Failed to load tags:', err))
+            .catch(err => {
+                console.error('Failed to load tags:', err)
+                if (!cancelled) setStatusMsg({ type: 'error', text: 'Failed to load tags.' })
+            })
             .finally(() => {
                 if (!cancelled) setLoading(false)
             })
@@ -34,7 +41,7 @@ function TagManager() {
     }, [])
 
     const sortedFilteredTags = useMemo(() => {
-        const q = searchText.trim().toLowerCase()
+        const q = deferredSearchText.trim().toLowerCase()
         const filtered = tags.filter(t => !q || t.name.toLowerCase().includes(q))
         return [...filtered].sort((a, b) => {
             if (sortBy === 'count') {
@@ -42,12 +49,34 @@ function TagManager() {
             }
             return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
         })
-    }, [tags, searchText, sortBy])
+    }, [tags, deferredSearchText, sortBy])
 
     const startEditing = (tag) => {
         setEditingTag(tag.name)
         setNewTagText(tag.name)
         setStatusMsg(null)
+    }
+
+    const executeRename = async (oldTagObj, targetName) => {
+        setBusy(true)
+        setStatusMsg(null)
+        try {
+            const res = await apiClient.put('/api/admin/tags/rename', {
+                oldTag: oldTagObj.name,
+                newTag: targetName
+            })
+            setEditingTag(null)
+            setStatusMsg({
+                type: 'success',
+                text: `Updated "${oldTagObj.name}" → "${targetName}" across ${res.data.updatedSongs} song(s).`
+            })
+            await refreshTags()
+        } catch (err) {
+            console.error('Failed to rename tag:', err)
+            setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to rename tag.' })
+        } finally {
+            setBusy(false)
+        }
     }
 
     const handleRename = async (oldTagObj) => {
@@ -67,54 +96,47 @@ function TagManager() {
         const targetName = mergeTarget ? mergeTarget.name : trimmed
 
         if (mergeTarget || targetName !== trimmed) {
-            const ok = window.confirm(
-                `Tag "${targetName}" already exists. This will merge "${oldTagObj.name}" into "${targetName}" across ${oldTagObj.count} song(s). Continue?`
-            )
-            if (!ok) return
+            setConfirmState({
+                title: 'Merge Tag',
+                message: `Tag "${targetName}" already exists. This will merge "${oldTagObj.name}" into "${targetName}" across ${oldTagObj.count} song(s). Continue?`,
+                confirmLabel: 'Merge',
+                destructive: false,
+                onConfirm: () => {
+                    setConfirmState(null)
+                    executeRename(oldTagObj, targetName)
+                }
+            })
+            return
         }
 
-        setBusy(true)
-        setStatusMsg(null)
-        try {
-            const res = await axios.put('/api/admin/tags/rename', {
-                oldTag: oldTagObj.name,
-                newTag: targetName
-            })
-            setEditingTag(null)
-            setStatusMsg({
-                type: 'success',
-                text: `Updated "${oldTagObj.name}" → "${targetName}" across ${res.data.updatedSongs} song(s).`
-            })
-            await refreshTags()
-        } catch (err) {
-            console.error('Failed to rename tag:', err)
-            setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to rename tag.' })
-        } finally {
-            setBusy(false)
-        }
+        await executeRename(oldTagObj, targetName)
     }
 
-    const handleDelete = async (tagObj) => {
-        const ok = window.confirm(
-            `Remove tag "${tagObj.name}" from all ${tagObj.count} song(s)?`
-        )
-        if (!ok) return
-
-        setBusy(true)
-        setStatusMsg(null)
-        try {
-            const res = await axios.delete('/api/admin/tags', { params: { tag: tagObj.name } })
-            setStatusMsg({
-                type: 'success',
-                text: `Removed "${tagObj.name}" from ${res.data.updatedSongs} song(s).`
-            })
-            await refreshTags()
-        } catch (err) {
-            console.error('Failed to delete tag:', err)
-            setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to delete tag.' })
-        } finally {
-            setBusy(false)
-        }
+    const handleDelete = (tagObj) => {
+        setConfirmState({
+            title: 'Delete Tag',
+            message: `Remove tag "${tagObj.name}" from all ${tagObj.count} song(s)?`,
+            confirmLabel: 'Delete',
+            destructive: true,
+            onConfirm: async () => {
+                setConfirmState(null)
+                setBusy(true)
+                setStatusMsg(null)
+                try {
+                    const res = await apiClient.delete('/api/admin/tags', { params: { tag: tagObj.name } })
+                    setStatusMsg({
+                        type: 'success',
+                        text: `Removed "${tagObj.name}" from ${res.data.updatedSongs} song(s).`
+                    })
+                    await refreshTags()
+                } catch (err) {
+                    console.error('Failed to delete tag:', err)
+                    setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to delete tag.' })
+                } finally {
+                    setBusy(false)
+                }
+            }
+        })
     }
 
     if (loading) {
@@ -135,6 +157,7 @@ function TagManager() {
                         <input
                             type="text"
                             placeholder="Search tags..."
+                            aria-label="Search tags"
                             value={searchText}
                             onChange={(e) => setSearchText(e.target.value)}
                             className="input-field text-xs !py-2 w-44 sm:w-56"
@@ -142,6 +165,7 @@ function TagManager() {
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
+                            aria-label="Sort tags"
                             className="input-field text-xs !py-2 w-32"
                         >
                             <option value="name">Sort: A–Z</option>
@@ -237,6 +261,17 @@ function TagManager() {
                     })
                 )}
             </div>
+
+            {confirmState && (
+                <ConfirmDialog
+                    title={confirmState.title}
+                    message={confirmState.message}
+                    confirmLabel={confirmState.confirmLabel}
+                    destructive={confirmState.destructive}
+                    onConfirm={confirmState.onConfirm}
+                    onCancel={() => setConfirmState(null)}
+                />
+            )}
         </div>
     )
 }

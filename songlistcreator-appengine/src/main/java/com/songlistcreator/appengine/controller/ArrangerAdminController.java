@@ -55,23 +55,15 @@ public class ArrangerAdminController {
     private final ObjectMapper objectMapper;
 
     @PostMapping
-    public ResponseEntity<?> createKeyboard(@RequestBody Keyboard keyboard) {
-        try {
-            return ResponseEntity.ok(keyboardCreator.createKeyboard(keyboard));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Keyboard> createKeyboard(@RequestBody Keyboard keyboard) {
+        return ResponseEntity.ok(keyboardCreator.createKeyboard(keyboard));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateKeyboard(@PathVariable Long id, @RequestBody Keyboard keyboard) {
-        try {
-            return keyboardUpdater.updateKeyboard(id, keyboard)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Keyboard> updateKeyboard(@PathVariable Long id, @RequestBody Keyboard keyboard) {
+        return keyboardUpdater.updateKeyboard(id, keyboard)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}/usage")
@@ -88,35 +80,33 @@ public class ArrangerAdminController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteKeyboard(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteKeyboard(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "true") boolean cascade) {
         if (keyboardProvider.getKeyboard(id).isEmpty()) {
             return ResponseEntity.notFound().build();
+        }
+        if (!cascade && songArrangerConfigRepository.countByKeyboardId(id) > 0) {
+            throw new IllegalArgumentException(
+                    "Cannot delete keyboard while song arranger configs reference it (pass cascade=true to delete them).");
         }
         keyboardDeleter.deleteKeyboard(id);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{id}/styles")
-    public ResponseEntity<?> createStyle(@PathVariable Long id, @RequestBody KeyboardStyle style) {
-        try {
-            return ResponseEntity.ok(styleCreator.createStyle(id, style));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<KeyboardStyle> createStyle(@PathVariable Long id, @RequestBody KeyboardStyle style) {
+        return ResponseEntity.ok(styleCreator.createStyle(id, style));
     }
 
     @PutMapping("/{id}/styles/{styleId}")
-    public ResponseEntity<?> updateStyle(
+    public ResponseEntity<KeyboardStyle> updateStyle(
             @PathVariable Long id,
             @PathVariable Long styleId,
             @RequestBody KeyboardStyle style) {
-        try {
-            return styleUpdater.updateStyle(id, styleId, style)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        return styleUpdater.updateStyle(id, styleId, style)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}/styles/{styleId}")
@@ -127,26 +117,18 @@ public class ArrangerAdminController {
     }
 
     @PostMapping("/{id}/voices")
-    public ResponseEntity<?> createVoice(@PathVariable Long id, @RequestBody Voice voice) {
-        try {
-            return ResponseEntity.ok(voiceCreator.createVoice(id, voice));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Voice> createVoice(@PathVariable Long id, @RequestBody Voice voice) {
+        return ResponseEntity.ok(voiceCreator.createVoice(id, voice));
     }
 
     @PutMapping("/{id}/voices/{voiceId}")
-    public ResponseEntity<?> updateVoice(
+    public ResponseEntity<Voice> updateVoice(
             @PathVariable Long id,
             @PathVariable Long voiceId,
             @RequestBody Voice voice) {
-        try {
-            return voiceUpdater.updateVoice(id, voiceId, voice)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        return voiceUpdater.updateVoice(id, voiceId, voice)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}/voices/{voiceId}")

@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
-import axios from 'axios'
+import { useState, useEffect, useRef } from 'react'
+import apiClient from '../api/client'
 import StyleFinder from './StyleFinder'
 import VoiceFinder from './VoiceFinder'
+import Modal from './Modal'
 
 function parseNumericBpm(tempoStr) {
     if (!tempoStr) return ''
@@ -30,8 +31,10 @@ function SongArrangerConfigModal({
     const [isDefault, setIsDefault] = useState(existingCfg ? Boolean(existingCfg.default) : true)
     const [selectedStyle, setSelectedStyle] = useState(existingConfigDto?.style || null)
     const [otsSlot, setOtsSlot] = useState(existingCfg?.otsSlot ? String(existingCfg.otsSlot) : '')
-    const [voices, setVoices] = useState(
-        (existingConfigDto?.voices || []).map(v => ({
+    const nextVoiceRowKeyRef = useRef(1)
+    const [voices, setVoices] = useState(() =>
+        (existingConfigDto?.voices || []).map((v, i) => ({
+            _key: `init-${i}`,
             part: v.part || 'R1',
             voiceId: v.voiceId || null,
             voiceName: v.voiceName || ''
@@ -53,8 +56,8 @@ function SongArrangerConfigModal({
         if (!keyboardId) return
         let cancelled = false
         Promise.all([
-            axios.get(`/api/keyboards/${keyboardId}/styles`),
-            axios.get(`/api/keyboards/${keyboardId}/voices`)
+            apiClient.get(`/api/keyboards/${keyboardId}/styles`),
+            apiClient.get(`/api/keyboards/${keyboardId}/voices`)
         ])
             .then(([stylesRes, voicesRes]) => {
                 if (cancelled) return
@@ -86,7 +89,9 @@ function SongArrangerConfigModal({
     }
 
     const handleSelectVoiceFromFinder = (voice) => {
+        const key = `v-${nextVoiceRowKeyRef.current++}`
         setVoices(prev => [...prev, {
+            _key: key,
             part: prev.length === 0 ? 'R1' : 'R2',
             voiceId: voice.id,
             voiceName: voice.name
@@ -122,9 +127,9 @@ function SongArrangerConfigModal({
 
         try {
             if (existingCfg?.id) {
-                await axios.put(`/api/songs/${song.id}/arranger-configs/${existingCfg.id}`, payload)
+                await apiClient.put(`/api/songs/${song.id}/arranger-configs/${existingCfg.id}`, payload)
             } else {
-                await axios.post(`/api/songs/${song.id}/arranger-configs`, payload)
+                await apiClient.post(`/api/songs/${song.id}/arranger-configs`, payload)
             }
             onSaved()
         } catch (err) {
@@ -138,16 +143,21 @@ function SongArrangerConfigModal({
     const initialBpm = parseNumericBpm(song?.tempo)
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
-            <div className="bg-navy-900 border border-amber-900/30 rounded-xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto custom-scrollbar text-left space-y-5">
+        <Modal
+            onClose={onClose}
+            labelledBy="song-arranger-config-title"
+            maxWidthClass="max-w-4xl"
+            overlayClass="p-3 sm:p-4"
+            panelClassName="p-5 sm:p-6 max-h-[92vh] overflow-y-auto custom-scrollbar text-left space-y-5"
+        >
                 <div className="flex justify-between items-center border-b border-amber-900/20 pb-3">
                     <div>
-                        <h3 className="text-xl font-heading font-bold text-amber-50">
+                        <h3 id="song-arranger-config-title" className="text-xl font-heading font-bold text-amber-50">
                             {existingCfg ? 'Edit Arranger Config' : 'Add Arranger Config'}
                         </h3>
                         <p className="text-xs text-gray-400 mt-0.5">{song?.title}</p>
                     </div>
-                    <button type="button" onClick={onClose} className="text-gray-400 hover:text-amber-400 text-lg">✕</button>
+                    <button type="button" onClick={onClose} aria-label="Close arranger config dialog" className="text-gray-400 hover:text-amber-400 text-lg">✕</button>
                 </div>
 
                 {error && (
@@ -310,7 +320,7 @@ function SongArrangerConfigModal({
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => setVoices([...voices, { part: 'R1', voiceId: null, voiceName: '' }])}
+                                    onClick={() => setVoices([...voices, { _key: `v-${nextVoiceRowKeyRef.current++}`, part: 'R1', voiceId: null, voiceName: '' }])}
                                     className="text-xs text-amber-400 hover:text-amber-300"
                                 >
                                     + Add Custom Row
@@ -319,7 +329,7 @@ function SongArrangerConfigModal({
                         </div>
 
                         {voices.map((v, idx) => (
-                            <div key={idx} className="flex gap-2 items-center">
+                            <div key={v._key} className="flex gap-2 items-center">
                                 <input
                                     value={v.part}
                                     onChange={(e) => {
@@ -327,6 +337,7 @@ function SongArrangerConfigModal({
                                         next[idx] = { ...next[idx], part: e.target.value }
                                         setVoices(next)
                                     }}
+                                    aria-label="Voice part"
                                     className="input-field text-xs w-24 !p-2"
                                     placeholder="R1 / Solo"
                                 />
@@ -337,12 +348,14 @@ function SongArrangerConfigModal({
                                         next[idx] = { ...next[idx], voiceName: e.target.value, voiceId: null }
                                         setVoices(next)
                                     }}
+                                    aria-label="Voice name"
                                     className="input-field text-xs flex-1 !p-2"
                                     placeholder="Voice Name"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setVoices(voices.filter((_, i) => i !== idx))}
+                                    aria-label="Remove voice row"
                                     className="text-red-400 hover:text-red-300 text-xs px-2"
                                 >
                                     ✕
@@ -381,8 +394,7 @@ function SongArrangerConfigModal({
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+        </Modal>
     )
 }
 

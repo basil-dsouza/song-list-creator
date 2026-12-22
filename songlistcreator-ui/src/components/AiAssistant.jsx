@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
-import axios from 'axios'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import apiClient from '../api/client'
 import AiPreviewPanel from './AiPreviewPanel'
+
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 const MODES = [
     { id: 'METADATA', label: 'Song Metadata' },
@@ -86,13 +88,18 @@ function AiAssistant({ initialSongId }) {
 
     const [applying, setApplying] = useState(false)
     const [applyResult, setApplyResult] = useState(null)
+    const copyTimerRef = useRef(null)
+
+    useEffect(() => () => {
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }, [])
 
     const loadBaseData = useCallback(async () => {
         try {
             const [songsRes, tagsRes, kbRes] = await Promise.all([
-                axios.get('/api/songs'),
-                axios.get('/api/songs/tags'),
-                axios.get('/api/keyboards')
+                apiClient.get('/api/songs'),
+                apiClient.get('/api/songs/tags'),
+                apiClient.get('/api/keyboards')
             ])
             setSongs(songsRes.data || [])
             setTags(tagsRes.data || [])
@@ -114,9 +121,9 @@ function AiAssistant({ initialSongId }) {
     useEffect(() => {
         let cancelled = false
         Promise.all([
-            axios.get('/api/songs'),
-            axios.get('/api/songs/tags'),
-            axios.get('/api/keyboards')
+            apiClient.get('/api/songs'),
+            apiClient.get('/api/songs/tags'),
+            apiClient.get('/api/keyboards')
         ])
             .then(([songsRes, tagsRes, kbRes]) => {
                 if (cancelled) return
@@ -147,9 +154,9 @@ function AiAssistant({ initialSongId }) {
         }
         try {
             const [stylesRes, voicesRes, statusRes] = await Promise.all([
-                axios.get(`/api/keyboards/${kbId}/styles`),
-                axios.get(`/api/keyboards/${kbId}/voices`),
-                axios.get(`/api/admin/ai/song-config-status?keyboardId=${kbId}`)
+                apiClient.get(`/api/keyboards/${kbId}/styles`),
+                apiClient.get(`/api/keyboards/${kbId}/voices`),
+                apiClient.get(`/api/admin/ai/song-config-status?keyboardId=${kbId}`)
             ])
             setStyles(stylesRes.data || [])
             setVoices(voicesRes.data || [])
@@ -171,9 +178,9 @@ function AiAssistant({ initialSongId }) {
             return () => { cancelled = true }
         }
         Promise.all([
-            axios.get(`/api/keyboards/${keyboardId}/styles`),
-            axios.get(`/api/keyboards/${keyboardId}/voices`),
-            axios.get(`/api/admin/ai/song-config-status?keyboardId=${keyboardId}`)
+            apiClient.get(`/api/keyboards/${keyboardId}/styles`),
+            apiClient.get(`/api/keyboards/${keyboardId}/voices`),
+            apiClient.get(`/api/admin/ai/song-config-status?keyboardId=${keyboardId}`)
         ])
             .then(([stylesRes, voicesRes, statusRes]) => {
                 if (cancelled) return
@@ -291,7 +298,7 @@ function AiAssistant({ initialSongId }) {
                 payload.voicePool = voicePool
                 payload.voiceCategories = voiceCategories
             }
-            const res = await axios.post('/api/admin/ai/prompt', payload)
+            const res = await apiClient.post('/api/admin/ai/prompt', payload)
             setPromptResult(res.data)
             setPromptText(res.data.prompt || '')
         } catch (err) {
@@ -306,7 +313,8 @@ function AiAssistant({ initialSongId }) {
         try {
             await navigator.clipboard.writeText(promptText)
             setCopied(true)
-            setTimeout(() => setCopied(false), 2000)
+            if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+            copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
         } catch (err) {
             console.error('Clipboard copy failed:', err)
         }
@@ -315,6 +323,11 @@ function AiAssistant({ initialSongId }) {
     const handleUploadJson = (e) => {
         const file = e.target.files?.[0]
         if (!file) return
+        if (file.size > MAX_UPLOAD_BYTES) {
+            setParseError('File is too large. Please upload a JSON file smaller than 5 MB.')
+            e.target.value = ''
+            return
+        }
         const reader = new FileReader()
         reader.onload = () => {
             setResponseText(String(reader.result || ''))
@@ -380,7 +393,7 @@ function AiAssistant({ initialSongId }) {
                     : mode === 'TAG_CLEANUP'
                         ? '/api/admin/ai/apply/tags'
                         : '/api/admin/ai/apply/arranger-configs'
-            const res = await axios.post(endpoint, payload)
+            const res = await apiClient.post(endpoint, payload)
             setApplyResult(res.data)
             await loadBaseData()
             if (keyboardId) {

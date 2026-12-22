@@ -1,5 +1,6 @@
 package com.songlistcreator.appengine.controller;
 
+import com.songlistcreator.appengine.security.CurrentUserHelper;
 import com.songlistcreator.core.application.song.tags.SongTagDeleter;
 import com.songlistcreator.core.application.song.tags.SongTagRenamer;
 import lombok.Data;
@@ -20,33 +21,27 @@ public class TagAdminController {
     private final SongTagDeleter songTagDeleter;
 
     @PutMapping("/rename")
-    public ResponseEntity<?> renameTag(@RequestBody RenameTagRequest request) {
-        if (request == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Request body is required."));
+    public ResponseEntity<?> renameTag(@RequestBody(required = false) RenameTagRequest request) {
+        if (request == null || request.getOldTag() == null || request.getNewTag() == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Both oldTag and newTag are required."));
         }
-        try {
-            int updated = songTagRenamer.renameTag(DEFAULT_USER_ID, request.getOldTag(), request.getNewTag());
-            return ResponseEntity.ok(Map.of(
-                    "oldTag", request.getOldTag(),
-                    "newTag", request.getNewTag(),
-                    "updatedSongs", updated
-            ));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        String actor = CurrentUserHelper.getCurrentUserEmail();
+        int updated = songTagRenamer.renameTag(DEFAULT_USER_ID, request.getOldTag(), request.getNewTag(), actor);
+        return ResponseEntity.ok(Map.of(
+                "oldTag", request.getOldTag(),
+                "newTag", request.getNewTag(),
+                "updatedSongs", updated
+        ));
     }
 
     @DeleteMapping
     public ResponseEntity<?> deleteTag(@RequestParam String tag) {
-        try {
-            int updated = songTagDeleter.deleteTag(DEFAULT_USER_ID, tag);
-            return ResponseEntity.ok(Map.of(
-                    "tag", tag,
-                    "updatedSongs", updated
-            ));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        String actor = CurrentUserHelper.getCurrentUserEmail();
+        int updated = songTagDeleter.deleteTag(DEFAULT_USER_ID, tag, actor);
+        return ResponseEntity.ok(Map.of(
+                "tag", tag,
+                "updatedSongs", updated
+        ));
     }
 
     @Data

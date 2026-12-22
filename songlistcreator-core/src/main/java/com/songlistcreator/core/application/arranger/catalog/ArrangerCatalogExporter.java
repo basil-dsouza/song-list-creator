@@ -10,7 +10,6 @@ import com.songlistcreator.core.domain.arranger.VoiceRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -20,16 +19,6 @@ public class ArrangerCatalogExporter {
     private final KeyboardRepository keyboardRepository;
     private final KeyboardStyleRepository styleRepository;
     private final VoiceRepository voiceRepository;
-
-    private static final Comparator<Voice> VOICE_ORDER = Comparator
-            .comparing(Voice::getSlotNumber, Comparator.nullsLast(Integer::compareTo))
-            .thenComparing(Voice::getBankCategory, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER))
-            .thenComparing(Voice::getName, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-
-    private static final Comparator<KeyboardStyle> STYLE_ORDER = Comparator
-            .comparing(KeyboardStyle::getSlotNumber, Comparator.nullsLast(Integer::compareTo))
-            .thenComparing(KeyboardStyle::getBankCategory, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER))
-            .thenComparing(KeyboardStyle::getName, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
 
     public Optional<ArrangerCatalogPayload> exportCatalog(Long keyboardId) {
         return keyboardRepository.findById(keyboardId).map(kb -> {
@@ -42,7 +31,7 @@ public class ArrangerCatalogExporter {
                     .build();
 
             List<Voice> cleanVoices = voiceRepository.findByKeyboardId(keyboardId).stream()
-                    .sorted(VOICE_ORDER)
+                    .sorted(ArrangerComparators.VOICE_ORDER)
                     .map(v -> Voice.builder()
                             .slotNumber(v.getSlotNumber())
                             .bankCategory(v.getBankCategory())
@@ -55,7 +44,7 @@ public class ArrangerCatalogExporter {
                     .collect(Collectors.toList());
 
             List<KeyboardStyle> cleanStyles = styleRepository.findByKeyboardId(keyboardId).stream()
-                    .sorted(STYLE_ORDER)
+                    .sorted(ArrangerComparators.STYLE_ORDER)
                     .map(s -> KeyboardStyle.builder()
                             .slotNumber(s.getSlotNumber())
                             .bankCategory(s.getBankCategory())

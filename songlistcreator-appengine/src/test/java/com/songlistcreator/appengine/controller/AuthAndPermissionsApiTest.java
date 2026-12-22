@@ -95,7 +95,7 @@ class AuthAndPermissionsApiTest {
         mockMvc.perform(get("/api/admin/allowed-users"))
                 .andExpect(status().isUnauthorized());
 
-        // 2. Viewer: authenticated but not allowlisted -> favorite allowed, editor & admin blocked (403)
+        // 2. Viewer: authenticated but not allowlisted -> favorite, editor & admin blocked (403)
         mockMvc.perform(get("/api/auth/me").cookie(viewerCookie))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.authenticated").value(true))
@@ -105,8 +105,7 @@ class AuthAndPermissionsApiTest {
                         .cookie(viewerCookie)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"favorite\":true}"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.favorite").value(true));
+                .andExpect(status().isForbidden());
 
         mockMvc.perform(post("/api/songs")
                         .cookie(viewerCookie)
@@ -143,10 +142,63 @@ class AuthAndPermissionsApiTest {
                 .andExpect(jsonPath("$.adminEmails[0]").value("admin@test.com"))
                 .andExpect(jsonPath("$.allowedUsers.length()").value(2));
 
-        // 4. Editor can create/update songs, setlists, and song arranger configs; audit fields tracked
+        // 4. Editor can toggle favorites and create/update songs, setlists, and song arranger configs; audit fields tracked
         mockMvc.perform(get("/api/auth/me").cookie(editorCookie))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.role").value("EDITOR"));
+
+        mockMvc.perform(put("/api/keyboards/" + kb.getId() + "/styles/" + style.getId() + "/favorite")
+                        .cookie(editorCookie)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"favorite\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.favorite").value(true));
+
+        // Invalid referenceUrl scheme is rejected with 400
+        mockMvc.perform(post("/api/songs")
+                        .cookie(editorCookie)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Bad URL Song\",\"referenceUrl\":\"javascript:alert(1)\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").exists());
+
+        // Malformed JSON payload returns 400 via GlobalExceptionHandler
+        mockMvc.perform(post("/api/songs")
+                        .cookie(editorCookie)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{not-valid-json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").exists());
+
+        // Security headers (CSP + Referrer-Policy)
+        mockMvc.perform(get("/api/songs"))
+                .andExpect(status().isOk())
+                .andExpect(header().exists("Content-Security-Policy"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"));
+
+        // CORS: untrusted origin is rejected; local Vite origin is allowed in local profile
+        mockMvc.perform(get("/api/songs").header("Origin", "https://evil.example.com"))
+                .andExpect(status().isForbidden())
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+
+        mockMvc.perform(get("/api/songs").header("Origin", "http://localhost:5173"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+
+        // SPA fallback excludes /api/** and forwards non-API routes to /index.html
+        mockMvc.perform(get("/api/does-not-exist").cookie(adminCookie))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/songs/1/does-not-exist").cookie(adminCookie))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/does-not-exist").cookie(adminCookie))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/song/123"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+        mockMvc.perform(get("/a/b/c/d"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
 
         JsonNode createdSong = objectMapper.readTree(
                 mockMvc.perform(post("/api/songs")
@@ -215,7 +267,10 @@ class AuthAndPermissionsApiTest {
                         .content("{\"title\":\"Revoked Attempt\"}"))
                 .andExpect(status().isForbidden());
 
-        // Cleanup
+        // Cleanup: cascade=false blocks deleting keyboard referenced by a song arranger config
+        mockMvc.perform(delete("/api/admin/keyboards/" + kb.getId() + "?cascade=false").cookie(adminCookie))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").exists());
         mockMvc.perform(delete("/api/songs/" + songId).cookie(adminCookie)).andExpect(status().isNoContent());
         mockMvc.perform(delete("/api/setlists/" + setListId).cookie(adminCookie)).andExpect(status().isNoContent());
         mockMvc.perform(delete("/api/admin/keyboards/" + kb.getId() + "?cascade=true").cookie(adminCookie))

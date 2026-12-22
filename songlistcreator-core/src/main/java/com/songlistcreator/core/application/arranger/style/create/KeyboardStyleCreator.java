@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.style.create;
 
+import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import com.songlistcreator.core.domain.arranger.KeyboardStyle;
 import com.songlistcreator.core.domain.arranger.KeyboardStyleRepository;
@@ -33,6 +34,7 @@ public class KeyboardStyleCreator {
         if (style == null || isBlank(style.getName()) || isBlank(style.getBankCategory()) || isBlank(style.getGenre())) {
             throw new IllegalArgumentException("Style name, bankCategory, and genre are required.");
         }
+        ArrangerStyleValidator.validateOrThrow(style);
     }
 
     private boolean isBlank(String s) {

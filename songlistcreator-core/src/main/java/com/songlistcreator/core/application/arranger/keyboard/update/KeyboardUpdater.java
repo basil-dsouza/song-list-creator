@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.keyboard.update;
 
+import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class KeyboardUpdater {
         }
 
         String normalizedModel = updated.getModel().trim();
+        String normalizedUrl = UrlValidator.validateAndNormalize(updated.getReferenceUrl());
         return keyboardRepository.findById(id).map(existing -> {
             keyboardRepository.findByModelIgnoreCase(normalizedModel)
                     .filter(conflict -> !conflict.getId().equals(id))
@@ -29,7 +31,7 @@ public class KeyboardUpdater {
             existing.setManufacturer(updated.getManufacturer());
             existing.setModel(normalizedModel);
             existing.setSeries(updated.getSeries());
-            existing.setReferenceUrl(updated.getReferenceUrl());
+            existing.setReferenceUrl(normalizedUrl);
             existing.setNotes(updated.getNotes());
             existing.setModified(new Date());
 

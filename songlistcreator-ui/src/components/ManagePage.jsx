@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import axios from 'axios'
+import apiClient from '../api/client'
 import { useAuth } from '../context/useAuth'
 import AllowedUsersManager from './AllowedUsersManager'
 import ArrangerManager from './ArrangerManager'
 import TagManager from './TagManager'
 import AiAssistant from './AiAssistant'
-import DebugTools from './DebugTools'
+
+const DevDebugTools = import.meta.env.DEV ? lazy(() => import('./DebugTools')) : null
 
 const VALID_TABS = new Set(['users', 'arrangers', 'tags', 'ai', 'debug'])
 
@@ -27,7 +28,7 @@ function ManagePage() {
         setSeedingArrangers(true)
         setSeedResult(null)
         try {
-            const res = await axios.post('/api/admin/dev/seed-arrangers')
+            const res = await apiClient.post('/api/admin/dev/seed-arrangers')
             setSeedResult({
                 type: 'success',
                 text: `Seeded ${res.data.keyboardsProcessed} keyboard catalog(s) from dev-seed/arranger-catalog-seed.json.`
@@ -47,7 +48,7 @@ function ManagePage() {
         setSeedingSongConfigs(true)
         setSongConfigSeedResult(null)
         try {
-            const res = await axios.post('/api/admin/dev/seed-song-arranger-configs')
+            const res = await apiClient.post('/api/admin/dev/seed-song-arranger-configs')
             setSongConfigSeedResult({
                 type: 'success',
                 text: `Created ${res.data.created} song arranger config(s) (skipped ${res.data.skipped}).`
@@ -176,7 +177,11 @@ function ManagePage() {
                             {seedingSongConfigs ? 'Seeding Song Configs...' : 'Seed Sample Song Arranger Configs'}
                         </button>
                     </div>
-                    <DebugTools />
+                    {DevDebugTools && (
+                        <Suspense fallback={<div className="text-center py-6 text-amber-200/60 text-sm">Loading Debug Tools...</div>}>
+                            <DevDebugTools />
+                        </Suspense>
+                    )}
                 </div>
             )}
         </div>

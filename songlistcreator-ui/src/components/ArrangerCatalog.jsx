@@ -1,30 +1,75 @@
-import { useState, useEffect } from 'react'
-import axios from 'axios'
+import { useState, useEffect, useCallback } from 'react'
+import apiClient from '../api/client'
 import { useAuth } from '../context/useAuth'
+import { isSafeHttpUrl } from '../utils/url'
 import StyleFinder from './StyleFinder'
 import VoiceFinder from './VoiceFinder'
 
 function ArrangerCatalog() {
-    const { isAuthenticated } = useAuth()
+    const { isEditor } = useAuth()
     const [keyboards, setKeyboards] = useState([])
     const [selectedKeyboardId, setSelectedKeyboardId] = useState('')
     const [styles, setStyles] = useState([])
     const [voices, setVoices] = useState([])
     const [activeTab, setActiveTab] = useState('styles')
     const [loadingKeyboards, setLoadingKeyboards] = useState(true)
+    const [keyboardsError, setKeyboardsError] = useState(null)
     const [loadingCatalog, setLoadingCatalog] = useState(false)
+    const [catalogError, setCatalogError] = useState(null)
+
+    const fetchKeyboards = useCallback(async () => {
+        setLoadingKeyboards(true)
+        setKeyboardsError(null)
+        try {
+            const res = await apiClient.get('/api/keyboards')
+            setKeyboards(res.data)
+            if (res.data.length > 0) {
+                setSelectedKeyboardId(prev => prev || String(res.data[0].keyboard.id))
+            }
+        } catch (err) {
+            console.error('Failed to fetch keyboards:', err)
+            setKeyboardsError('Failed to load arranger keyboards. Please try again.')
+        } finally {
+            setLoadingKeyboards(false)
+        }
+    }, [])
+
+    const fetchCatalog = useCallback(async (keyboardId) => {
+        if (!keyboardId) return
+        setLoadingCatalog(true)
+        setCatalogError(null)
+        try {
+            const [stylesRes, voicesRes] = await Promise.all([
+                apiClient.get(`/api/keyboards/${keyboardId}/styles`),
+                apiClient.get(`/api/keyboards/${keyboardId}/voices`)
+            ])
+            setStyles(stylesRes.data)
+            setVoices(voicesRes.data)
+        } catch (err) {
+            console.error('Failed to fetch keyboard catalog:', err)
+            setCatalogError('Failed to load styles and voices for this keyboard. Please try again.')
+        } finally {
+            setLoadingCatalog(false)
+        }
+    }, [])
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/keyboards')
+        apiClient.get('/api/keyboards')
             .then(res => {
                 if (cancelled) return
+                setKeyboardsError(null)
                 setKeyboards(res.data)
                 if (res.data.length > 0) {
                     setSelectedKeyboardId(String(res.data[0].keyboard.id))
+                    setLoadingCatalog(true)
+                    setCatalogError(null)
                 }
             })
-            .catch(err => console.error('Failed to fetch keyboards:', err))
+            .catch(err => {
+                console.error('Failed to fetch keyboards:', err)
+                if (!cancelled) setKeyboardsError('Failed to load arranger keyboards. Please try again.')
+            })
             .finally(() => {
                 if (!cancelled) setLoadingKeyboards(false)
             })
@@ -35,15 +80,19 @@ function ArrangerCatalog() {
         if (!selectedKeyboardId) return
         let cancelled = false
         Promise.all([
-            axios.get(`/api/keyboards/${selectedKeyboardId}/styles`),
-            axios.get(`/api/keyboards/${selectedKeyboardId}/voices`)
+            apiClient.get(`/api/keyboards/${selectedKeyboardId}/styles`),
+            apiClient.get(`/api/keyboards/${selectedKeyboardId}/voices`)
         ])
             .then(([stylesRes, voicesRes]) => {
                 if (cancelled) return
+                setCatalogError(null)
                 setStyles(stylesRes.data)
                 setVoices(voicesRes.data)
             })
-            .catch(err => console.error('Failed to fetch keyboard catalog:', err))
+            .catch(err => {
+                console.error('Failed to fetch keyboard catalog:', err)
+                if (!cancelled) setCatalogError('Failed to load styles and voices for this keyboard. Please try again.')
+            })
             .finally(() => {
                 if (!cancelled) setLoadingCatalog(false)
             })
@@ -54,7 +103,7 @@ function ArrangerCatalog() {
         const nextFav = !style.favorite
         setStyles(prev => prev.map(s => s.id === style.id ? { ...s, favorite: nextFav } : s))
         try {
-            await axios.put(`/api/keyboards/${selectedKeyboardId}/styles/${style.id}/favorite`, { favorite: nextFav })
+            await apiClient.put(`/api/keyboards/${selectedKeyboardId}/styles/${style.id}/favorite`, { favorite: nextFav })
         } catch (err) {
             console.error('Failed to toggle style favorite:', err)
             setStyles(prev => prev.map(s => s.id === style.id ? { ...s, favorite: !nextFav } : s))
@@ -65,7 +114,7 @@ function ArrangerCatalog() {
         const nextFav = !voice.favorite
         setVoices(prev => prev.map(v => v.id === voice.id ? { ...v, favorite: nextFav } : v))
         try {
-            await axios.put(`/api/keyboards/${selectedKeyboardId}/voices/${voice.id}/favorite`, { favorite: nextFav })
+            await apiClient.put(`/api/keyboards/${selectedKeyboardId}/voices/${voice.id}/favorite`, { favorite: nextFav })
         } catch (err) {
             console.error('Failed to toggle voice favorite:', err)
             setVoices(prev => prev.map(v => v.id === voice.id ? { ...v, favorite: !nextFav } : v))
@@ -92,7 +141,11 @@ function ArrangerCatalog() {
                         <label className="block text-xs text-amber-200/70 mb-1">Keyboard</label>
                         <select
                             value={selectedKeyboardId}
-                            onChange={(e) => setSelectedKeyboardId(e.target.value)}
+                            onChange={(e) => {
+                                setLoadingCatalog(true)
+                                setCatalogError(null)
+                                setSelectedKeyboardId(e.target.value)
+                            }}
                             className="input-field text-sm"
                         >
                             {keyboards.map(({ keyboard, styleCount, voiceCount }) => (
@@ -105,7 +158,14 @@ function ArrangerCatalog() {
                 )}
             </div>
 
-            {keyboards.length === 0 ? (
+            {keyboardsError ? (
+                <div className="glass-panel text-center py-10 space-y-3 border-red-500/30">
+                    <p className="text-red-300 text-sm">{keyboardsError}</p>
+                    <button type="button" onClick={fetchKeyboards} className="btn-secondary text-sm">
+                        Retry
+                    </button>
+                </div>
+            ) : keyboards.length === 0 ? (
                 <div className="glass-panel text-center py-12 text-gray-400">
                     <p className="text-lg mb-2">No arranger keyboards in catalog yet.</p>
                     <p className="text-xs text-gray-500">Ask an admin to import or add keyboards via the management screen.</p>
@@ -129,11 +189,11 @@ function ArrangerCatalog() {
                                     <p className="text-xs text-gray-400 mt-1">{selectedKeyboard.notes}</p>
                                 )}
                             </div>
-                            {selectedKeyboard.referenceUrl && (
+                            {isSafeHttpUrl(selectedKeyboard.referenceUrl) && (
                                 <a
                                     href={selectedKeyboard.referenceUrl}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="btn-secondary text-xs shrink-0 self-start sm:self-center"
                                 >
                                     Reference Data List ↗
@@ -168,17 +228,24 @@ function ArrangerCatalog() {
                         </button>
                     </div>
 
-                    {activeTab === 'styles' ? (
+                    {catalogError ? (
+                        <div className="glass-panel text-center py-10 space-y-3 border-red-500/30">
+                            <p className="text-red-300 text-sm">{catalogError}</p>
+                            <button type="button" onClick={() => fetchCatalog(selectedKeyboardId)} className="btn-secondary text-sm">
+                                Retry
+                            </button>
+                        </div>
+                    ) : activeTab === 'styles' ? (
                         <StyleFinder
                             styles={styles}
                             loading={loadingCatalog}
-                            onToggleFavorite={isAuthenticated ? handleToggleStyleFavorite : undefined}
+                            onToggleFavorite={isEditor ? handleToggleStyleFavorite : undefined}
                         />
                     ) : (
                         <VoiceFinder
                             voices={voices}
                             loading={loadingCatalog}
-                            onToggleFavorite={isAuthenticated ? handleToggleVoiceFavorite : undefined}
+                            onToggleFavorite={isEditor ? handleToggleVoiceFavorite : undefined}
                         />
                     )}
                 </>

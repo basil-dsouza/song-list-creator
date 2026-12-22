@@ -60,7 +60,7 @@ function ArrangerConfigSummary({ dto, compact = false }) {
                 <div className="text-gray-200 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="text-amber-400/80 font-medium">Voices:</span>
                     {voices.map((v, idx) => (
-                        <span key={idx} className="inline-flex items-center gap-1">
+                        <span key={`${v.voiceId ?? v.voiceName ?? 'voice'}-${v.part ?? ''}-${idx}`} className="inline-flex items-center gap-1">
                             {v.part && <span className="font-mono text-[11px] text-amber-300/90">[{v.part}]</span>}
                             <span>{v.voiceName}</span>
                             {(v.slotNumber != null || v.bankCategory) && (

@@ -61,8 +61,8 @@ public class ArrangerCatalogController {
     public ResponseEntity<KeyboardStyle> updateStyleFavorite(
             @PathVariable Long id,
             @PathVariable Long styleId,
-            @RequestBody Map<String, Boolean> body) {
-        boolean favorite = Boolean.TRUE.equals(body.get("favorite"));
+            @RequestBody(required = false) Map<String, Boolean> body) {
+        boolean favorite = body != null && Boolean.TRUE.equals(body.get("favorite"));
         return styleUpdater.updateFavorite(id, styleId, favorite)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -72,8 +72,8 @@ public class ArrangerCatalogController {
     public ResponseEntity<Voice> updateVoiceFavorite(
             @PathVariable Long id,
             @PathVariable Long voiceId,
-            @RequestBody Map<String, Boolean> body) {
-        boolean favorite = Boolean.TRUE.equals(body.get("favorite"));
+            @RequestBody(required = false) Map<String, Boolean> body) {
+        boolean favorite = body != null && Boolean.TRUE.equals(body.get("favorite"));
         return voiceUpdater.updateFavorite(id, voiceId, favorite)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());

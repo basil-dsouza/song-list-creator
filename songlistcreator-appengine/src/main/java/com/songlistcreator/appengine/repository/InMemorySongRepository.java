@@ -45,17 +45,25 @@ public class InMemorySongRepository implements SongRepository {
 
     @Override
     public List<Song> findByUserIdAndTitle(String userId, String title) {
+        if (title == null) {
+            return Collections.emptyList();
+        }
+        String needle = title.toLowerCase(Locale.ROOT);
         return store.values().stream()
                 .filter(s -> Objects.equals(s.getUserId(), userId))
-                .filter(s -> s.getTitle().toLowerCase().contains(title.toLowerCase()))
+                .filter(s -> s.getTitle() != null && s.getTitle().toLowerCase(Locale.ROOT).contains(needle))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Song> findByUserIdAndArtist(String userId, String artist) {
+        if (artist == null) {
+            return Collections.emptyList();
+        }
+        String needle = artist.toLowerCase(Locale.ROOT);
         return store.values().stream()
                 .filter(s -> Objects.equals(s.getUserId(), userId))
-                .filter(s -> s.getArtist() != null && s.getArtist().toLowerCase().contains(artist.toLowerCase()))
+                .filter(s -> s.getArtist() != null && s.getArtist().toLowerCase(Locale.ROOT).contains(needle))
                 .collect(Collectors.toList());
     }
 

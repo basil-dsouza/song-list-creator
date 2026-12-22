@@ -29,27 +29,8 @@ public class SongArrangerConfigCreator {
         }
         validateOtsSlot(config.getOtsSlot());
 
-        List<SongArrangerConfig> existingForSong = configRepository.findBySongId(songId);
-        List<SongArrangerConfig> siblings = new ArrayList<>();
-        for (SongArrangerConfig c : existingForSong) {
-            if (config.getKeyboardId().equals(c.getKeyboardId())) {
-                siblings.add(c);
-            }
-        }
-
-        boolean shouldBeDefault = config.isDefault() || siblings.isEmpty();
-        if (shouldBeDefault && !siblings.isEmpty()) {
-            List<SongArrangerConfig> toUnset = new ArrayList<>();
-            for (SongArrangerConfig sibling : siblings) {
-                if (sibling.isDefault()) {
-                    sibling.setDefault(false);
-                    toUnset.add(sibling);
-                }
-            }
-            if (!toUnset.isEmpty()) {
-                configRepository.saveAll(toUnset);
-            }
-        }
+        boolean shouldBeDefault = resolveDefaultAndUnsetSiblings(
+                configRepository, songId, config.getKeyboardId(), null, config.isDefault());
 
         Date now = new Date();
         config.setId(null);
@@ -67,6 +48,37 @@ public class SongArrangerConfigCreator {
         log.info("Created SongArrangerConfig [ID={}, SongID={}, KeyboardID={}, Default={}]",
                 saved.getId(), songId, saved.getKeyboardId(), saved.isDefault());
         return saved;
+    }
+
+    static boolean resolveDefaultAndUnsetSiblings(
+            SongArrangerConfigRepository configRepository,
+            Long songId,
+            Long keyboardId,
+            Long excludeConfigId,
+            boolean requestedDefault) {
+        List<SongArrangerConfig> existingForSong = configRepository.findBySongId(songId);
+        List<SongArrangerConfig> siblings = new ArrayList<>();
+        for (SongArrangerConfig c : existingForSong) {
+            if ((excludeConfigId == null || !excludeConfigId.equals(c.getId()))
+                    && keyboardId.equals(c.getKeyboardId())) {
+                siblings.add(c);
+            }
+        }
+
+        boolean shouldBeDefault = requestedDefault || siblings.isEmpty();
+        if (shouldBeDefault && !siblings.isEmpty()) {
+            List<SongArrangerConfig> toUnset = new ArrayList<>();
+            for (SongArrangerConfig sibling : siblings) {
+                if (sibling.isDefault()) {
+                    sibling.setDefault(false);
+                    toUnset.add(sibling);
+                }
+            }
+            if (!toUnset.isEmpty()) {
+                configRepository.saveAll(toUnset);
+            }
+        }
+        return shouldBeDefault;
     }
 
     static void validateOtsSlot(Integer otsSlot) {

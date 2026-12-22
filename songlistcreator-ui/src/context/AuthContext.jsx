@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import axios from 'axios'
+import apiClient from '../api/client'
 import { AuthContext } from './useAuth'
 
 const ANONYMOUS_STATE = {
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
 
     const refreshAuth = useCallback(async () => {
         try {
-            const res = await axios.get('/api/auth/me')
+            const res = await apiClient.get('/api/auth/me')
             setAuthState(res.data || ANONYMOUS_STATE)
         } catch (err) {
             console.error('Failed to fetch auth status:', err)
@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
 
     useEffect(() => {
         let cancelled = false
-        axios.get('/api/auth/me')
+        apiClient.get('/api/auth/me')
             .then(res => {
                 if (!cancelled) {
                     setAuthState(res.data || ANONYMOUS_STATE)
@@ -50,21 +50,29 @@ export function AuthProvider({ children }) {
         return () => { cancelled = true }
     }, [])
 
+    useEffect(() => {
+        const handleUnauthorized = () => {
+            refreshAuth()
+        }
+        window.addEventListener('slc:unauthorized', handleUnauthorized)
+        return () => window.removeEventListener('slc:unauthorized', handleUnauthorized)
+    }, [refreshAuth])
+
     const loginWithGoogle = useCallback(async (credential) => {
-        const res = await axios.post('/api/auth/google', { credential })
+        const res = await apiClient.post('/api/auth/google', { credential })
         setAuthState(res.data || ANONYMOUS_STATE)
         return res.data
     }, [])
 
     const devLogin = useCallback(async (role, email) => {
-        const res = await axios.post('/api/auth/dev-login', { role, email })
+        const res = await apiClient.post('/api/auth/dev-login', { role, email })
         setAuthState(res.data || ANONYMOUS_STATE)
         return res.data
     }, [])
 
     const logout = useCallback(async () => {
         try {
-            const res = await axios.post('/api/auth/logout')
+            const res = await apiClient.post('/api/auth/logout')
             setAuthState(res.data || ANONYMOUS_STATE)
         } catch (err) {
             console.error('Logout error:', err)

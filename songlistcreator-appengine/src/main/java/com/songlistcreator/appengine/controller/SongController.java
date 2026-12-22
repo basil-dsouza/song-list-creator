@@ -85,8 +85,8 @@ public class SongController {
     }
 
     @PostMapping("/format")
-    public ResponseEntity<Map<String, String>> formatChords(@RequestBody Map<String, String> request) {
-        String text = request.getOrDefault("text", "");
+    public ResponseEntity<Map<String, String>> formatChords(@RequestBody(required = false) Map<String, String> request) {
+        String text = request != null ? request.getOrDefault("text", "") : "";
         String formatted = chordProConverter.convertToChordPro(text);
         return ResponseEntity.ok(Map.of("formattedText", formatted));
     }

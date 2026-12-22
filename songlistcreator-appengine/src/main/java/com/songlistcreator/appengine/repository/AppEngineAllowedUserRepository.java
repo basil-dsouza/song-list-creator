@@ -19,12 +19,13 @@ import java.util.concurrent.ConcurrentHashMap;
 @Profile("!local")
 public class AppEngineAllowedUserRepository implements AllowedUserRepository {
 
-    private static final long CACHE_TTL_MS = 60_000L;
+    private static final long CACHE_TTL_NANOS = 60_000_000_000L;
 
     private final DatastoreAllowedUserRepository datastoreRepository;
 
     private volatile Map<String, AllowedUser> cache = Map.of();
-    private volatile long cacheExpiresAt = 0L;
+    private volatile long cacheExpiresAtNanos = 0L;
+    private volatile boolean cacheValid = false;
 
     @Override
     public AllowedUser save(AllowedUser allowedUser) {
@@ -57,13 +58,13 @@ public class AppEngineAllowedUserRepository implements AllowedUserRepository {
     }
 
     private Map<String, AllowedUser> getCache() {
-        long now = System.currentTimeMillis();
-        if (now < cacheExpiresAt) {
+        long now = System.nanoTime();
+        if (cacheValid && (now - cacheExpiresAtNanos) < 0) {
             return cache;
         }
         synchronized (this) {
-            now = System.currentTimeMillis();
-            if (now < cacheExpiresAt) {
+            now = System.nanoTime();
+            if (cacheValid && (now - cacheExpiresAtNanos) < 0) {
                 return cache;
             }
             Map<String, AllowedUser> loaded = new ConcurrentHashMap<>();
@@ -76,12 +77,13 @@ public class AppEngineAllowedUserRepository implements AllowedUserRepository {
                 }
             });
             cache = loaded;
-            cacheExpiresAt = now + CACHE_TTL_MS;
+            cacheExpiresAtNanos = now + CACHE_TTL_NANOS;
+            cacheValid = true;
             return cache;
         }
     }
 
     private void invalidateCache() {
-        cacheExpiresAt = 0L;
+        cacheValid = false;
     }
 }

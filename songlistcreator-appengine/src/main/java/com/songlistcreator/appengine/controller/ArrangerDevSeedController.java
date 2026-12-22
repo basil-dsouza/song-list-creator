@@ -1,7 +1,7 @@
 package com.songlistcreator.appengine.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogImporter;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogPayload;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerImportPreview;

@@ -1,7 +1,6 @@
 package com.songlistcreator.appengine.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.ObjectMapper;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogExporter;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogImporter;
 import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogPayload;
@@ -157,9 +156,8 @@ public class ArrangerAdminController {
         return catalogExporter.exportCatalog(id)
                 .map(payload -> {
                     try {
-                        ObjectMapper prettyMapper = objectMapper.copy()
-                                .enable(SerializationFeature.INDENT_OUTPUT);
-                        byte[] jsonBytes = prettyMapper.writeValueAsString(payload)
+                        byte[] jsonBytes = objectMapper.writerWithDefaultPrettyPrinter()
+                                .writeValueAsString(payload)
                                 .getBytes(StandardCharsets.UTF_8);
                         String modelSlug = payload.getKeyboard().getModel()
                                 .trim()

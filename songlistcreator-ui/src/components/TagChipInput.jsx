@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import apiClient from '../api/client'
 
-function TagChipInput({ tags = [], onChange }) {
+function TagChipInput({ tags = [], onChange, inputId }) {
     const [libraryTags, setLibraryTags] = useState([])
     const [inputValue, setInputValue] = useState('')
     const [isOpen, setIsOpen] = useState(false)
@@ -101,6 +101,7 @@ function TagChipInput({ tags = [], onChange }) {
                     </span>
                 ))}
                 <input
+                    id={inputId}
                     type="text"
                     value={inputValue}
                     onFocus={() => setIsOpen(true)}

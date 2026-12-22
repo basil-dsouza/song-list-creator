@@ -28,7 +28,10 @@ public class SongStepDefinitions {
         this.context = context;
         this.songCreator = new SongCreator(context.getSongRepository());
         this.songSearcher = new SongSearcher(context.getSongRepository());
-        this.songDeleter = new SongDeleter(context.getSongRepository(), context.getSongArrangerConfigRepository());
+        this.songDeleter = new SongDeleter(
+                context.getSongRepository(),
+                context.getSongArrangerConfigRepository(),
+                context.getSetListRepository());
         this.songProvider = new SongProvider(context.getSongRepository());
     }
 

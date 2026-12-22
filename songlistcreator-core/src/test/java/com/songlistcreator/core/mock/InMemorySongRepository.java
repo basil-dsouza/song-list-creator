@@ -28,6 +28,18 @@ public class InMemorySongRepository implements SongRepository {
     }
 
     @Override
+    public List<Song> saveAll(List<Song> songs) {
+        if (songs == null || songs.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<Song> saved = new ArrayList<>(songs.size());
+        for (Song song : songs) {
+            saved.add(save(song));
+        }
+        return saved;
+    }
+
+    @Override
     public Optional<Song> findById(Long id) {
         return Optional.ofNullable(store.get(id));
     }

@@ -250,8 +250,9 @@ function SetListEditor() {
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 w-full min-w-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full min-w-0">
                     <div>
-                        <label className="block text-amber-200/70 text-sm mb-2">Set List Name</label>
+                        <label htmlFor="setlist-name" className="block text-amber-200/70 text-sm mb-2">Set List Name</label>
                         <input
+                            id="setlist-name"
                             type="text"
                             value={name}
                             onChange={(e) => { setIsDirty(true); setName(e.target.value) }}
@@ -262,8 +263,9 @@ function SetListEditor() {
                     </div>
 
                     <div>
-                        <label className="block text-amber-200/70 text-sm mb-2">Default Arranger Keyboard (optional)</label>
+                        <label htmlFor="setlist-keyboard" className="block text-amber-200/70 text-sm mb-2">Default Arranger Keyboard (optional)</label>
                         <select
+                            id="setlist-keyboard"
                             value={keyboardId}
                             onChange={(e) => { setIsDirty(true); setKeyboardId(e.target.value) }}
                             className="input-field w-full text-sm"
@@ -281,7 +283,7 @@ function SetListEditor() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full min-w-0">
                     {/* Left Column: Selection */}
                     <div className="w-full min-w-0">
-                        <label className="block text-amber-200/70 text-sm mb-2">Add Songs</label>
+                        <h3 className="block text-amber-200/70 text-sm font-normal mb-2">Add Songs</h3>
                         <div className="border border-amber-900/20 rounded-lg bg-navy-950/40 p-2 sm:p-3 w-full min-w-0">
                             <SongSelectionList
                                 mode="select"
@@ -293,7 +295,7 @@ function SetListEditor() {
 
                     {/* Right Column: Selected, Transposition & Arranger Config */}
                     <div className="w-full min-w-0">
-                        <label className="block text-amber-200/70 text-sm mb-2">Selected Songs &amp; Keys</label>
+                        <h3 className="block text-amber-200/70 text-sm font-normal mb-2">Selected Songs &amp; Keys</h3>
                         {selectedSongs.length === 0 ? (
                             <div className="text-gray-500 italic p-4 border border-amber-900/15 rounded-lg bg-navy-950/40 min-h-[160px] sm:min-h-[440px] flex items-center justify-center text-center text-sm w-full">
                                 Select songs from the list to add them here.
@@ -377,6 +379,7 @@ function SetListEditor() {
                                                     <select
                                                         value={song.arrangerConfigId ?? ''}
                                                         onChange={(e) => updateArrangerConfig(sid, e.target.value)}
+                                                        aria-label={`Arranger config for ${song.title}`}
                                                         className="input-field text-[11px] sm:text-xs py-1! px-2! flex-1"
                                                     >
                                                         <option value="">Auto (Keyboard Default)</option>

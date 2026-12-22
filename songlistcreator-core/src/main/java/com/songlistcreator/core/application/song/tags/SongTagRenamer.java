@@ -29,7 +29,7 @@ public class SongTagRenamer {
 
         String normalizedActor = EmailNormalizer.normalize(actorEmail);
         List<Song> songs = songRepository.findByUserId(userId);
-        int updatedCount = 0;
+        List<Song> modifiedSongs = new ArrayList<>();
         Date now = new Date();
 
         for (Song song : songs) {
@@ -58,11 +58,15 @@ public class SongTagRenamer {
                 if (normalizedActor != null) {
                     song.setModifiedBy(normalizedActor);
                 }
-                songRepository.save(song);
-                updatedCount++;
+                modifiedSongs.add(song);
             }
         }
 
+        if (!modifiedSongs.isEmpty()) {
+            songRepository.saveAll(modifiedSongs);
+        }
+
+        int updatedCount = modifiedSongs.size();
         log.info("Renamed tag '{}' -> '{}' across {} song(s) [User='{}', Actor='{}']",
                 normalizedOld, normalizedNew, updatedCount, userId, normalizedActor);
         return updatedCount;

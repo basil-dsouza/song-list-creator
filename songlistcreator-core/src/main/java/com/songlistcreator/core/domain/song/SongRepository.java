@@ -7,6 +7,8 @@ import java.util.Optional;
 public interface SongRepository {
     Song save(Song song);
 
+    List<Song> saveAll(List<Song> songs);
+
     Optional<Song> findById(Long id);
 
     void deleteById(Long id);

@@ -114,8 +114,9 @@ function SongEditor() {
             )}
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Title</label>
+                    <label htmlFor="song-title" className="block text-sm font-medium mb-1 text-amber-200/70">Title</label>
                     <input
+                        id="song-title"
                         name="title"
                         value={formData.title}
                         onChange={handleChange}
@@ -127,8 +128,9 @@ function SongEditor() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Artist</label>
+                        <label htmlFor="song-artist" className="block text-sm font-medium mb-1 text-amber-200/70">Artist</label>
                         <input
+                            id="song-artist"
                             name="artist"
                             value={formData.artist}
                             onChange={handleChange}
@@ -137,8 +139,9 @@ function SongEditor() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Key</label>
+                        <label htmlFor="song-key" className="block text-sm font-medium mb-1 text-amber-200/70">Key</label>
                         <input
+                            id="song-key"
                             name="key"
                             value={formData.key}
                             onChange={handleChange}
@@ -150,8 +153,9 @@ function SongEditor() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Time Signature</label>
+                        <label htmlFor="song-time-signature" className="block text-sm font-medium mb-1 text-amber-200/70">Time Signature</label>
                         <input
+                            id="song-time-signature"
                             name="timeSignature"
                             list="time-sig-presets"
                             value={formData.timeSignature}
@@ -168,8 +172,9 @@ function SongEditor() {
                         </datalist>
                     </div>
                     <div>
-                        <label className="block text-sm font-medium mb-1 text-amber-200/70">Tempo</label>
+                        <label htmlFor="song-tempo" className="block text-sm font-medium mb-1 text-amber-200/70">Tempo</label>
                         <input
+                            id="song-tempo"
                             name="tempo"
                             value={formData.tempo}
                             onChange={handleChange}
@@ -180,8 +185,9 @@ function SongEditor() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium mb-1 text-amber-200/70">Tags</label>
+                    <label htmlFor="song-tags" className="block text-sm font-medium mb-1 text-amber-200/70">Tags</label>
                     <TagChipInput
+                        inputId="song-tags"
                         tags={formData.tags}
                         onChange={(nextTags) => setFormData(prev => ({ ...prev, tags: nextTags }))}
                     />
@@ -189,7 +195,7 @@ function SongEditor() {
 
                 <div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-1">
-                        <label className="block text-sm font-medium text-amber-200/70">Lyrics &amp; Chords (ChordPro: [Am]Text)</label>
+                        <label htmlFor="song-lyrics" className="block text-sm font-medium text-amber-200/70">Lyrics &amp; Chords (ChordPro: [Am]Text)</label>
                         <button
                             type="button"
                             onClick={handleFormatChords}
@@ -201,6 +207,7 @@ function SongEditor() {
                         </button>
                     </div>
                     <textarea
+                        id="song-lyrics"
                         name="lyrics"
                         value={formData.lyrics}
                         onChange={handleChange}

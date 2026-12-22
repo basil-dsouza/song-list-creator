@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -25,6 +26,21 @@ public class AppEngineSongRepository implements SongRepository {
     public Song save(Song song) {
         SongRecord entity = SongRecord.fromDomain(song);
         return songRecordRepository.save(entity).toDomain();
+    }
+
+    @Override
+    public List<Song> saveAll(List<Song> songs) {
+        if (songs == null || songs.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<SongRecord> records = songs.stream()
+                .map(SongRecord::fromDomain)
+                .collect(Collectors.toList());
+        List<Song> saved = new ArrayList<>();
+        for (SongRecord record : songRecordRepository.saveAll(records)) {
+            saved.add(record.toDomain());
+        }
+        return saved;
     }
 
     @Override

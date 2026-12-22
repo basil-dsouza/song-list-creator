@@ -1,10 +1,12 @@
 package com.songlistcreator.core.application.common;
 
+import com.songlistcreator.core.application.arranger.keyboard.delete.KeyboardDeleter;
 import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
 import com.songlistcreator.core.application.setlist.add_song.SetListSongAdder;
 import com.songlistcreator.core.application.setlist.remove_song.SetListSongRemover;
 import com.songlistcreator.core.application.song.arranger.SongArrangerConfigCreator;
 import com.songlistcreator.core.application.song.arranger.SongArrangerConfigDeleter;
+import com.songlistcreator.core.application.song.delete.SongDeleter;
 import com.songlistcreator.core.application.song.get.SongProvider;
 import com.songlistcreator.core.application.song.tags.SongTagDeleter;
 import com.songlistcreator.core.application.song.tags.SongTagRenamer;
@@ -13,12 +15,15 @@ import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardStyle;
 import com.songlistcreator.core.domain.arranger.OtsEntry;
 import com.songlistcreator.core.domain.setlist.SetList;
+import com.songlistcreator.core.domain.setlist.SetListEntry;
 import com.songlistcreator.core.domain.song.Song;
 import com.songlistcreator.core.domain.song.SongArrangerConfig;
 import com.songlistcreator.core.mock.InMemoryKeyboardRepository;
+import com.songlistcreator.core.mock.InMemoryKeyboardStyleRepository;
 import com.songlistcreator.core.mock.InMemorySetListRepository;
 import com.songlistcreator.core.mock.InMemorySongArrangerConfigRepository;
 import com.songlistcreator.core.mock.InMemorySongRepository;
+import com.songlistcreator.core.mock.InMemoryVoiceRepository;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -147,5 +152,116 @@ class CoreHardeningTest {
         SongArrangerConfigDeleter deleter = new SongArrangerConfigDeleter(cfgRepo);
         assertThat(deleter.deleteConfig(song.getId(), first.getId())).isTrue();
         assertThat(cfgRepo.findById(second.getId()).orElseThrow().isDefault()).isTrue();
+    }
+
+    @Test
+    void songDeleterRemovesStaleSetListEntries() {
+        InMemorySongRepository songRepo = new InMemorySongRepository();
+        InMemorySongArrangerConfigRepository cfgRepo = new InMemorySongArrangerConfigRepository();
+        InMemorySetListRepository setListRepo = new InMemorySetListRepository();
+
+        Song s1 = songRepo.save(Song.builder().userId("u1").title("Keep").build());
+        Song s2 = songRepo.save(Song.builder().userId("u1").title("Delete").build());
+        SetList sl = setListRepo.save(SetList.builder()
+                .userId("u1")
+                .name("Sunday")
+                .songs(new ArrayList<>(List.of(
+                        new SetListEntry(s1.getId(), 0, null),
+                        new SetListEntry(s2.getId(), 2, null)
+                )))
+                .build());
+
+        SongDeleter deleter = new SongDeleter(songRepo, cfgRepo, setListRepo);
+        deleter.deleteSong(s2.getId());
+
+        assertThat(songRepo.findById(s2.getId())).isEmpty();
+        SetList updated = setListRepo.findById(sl.getId()).orElseThrow();
+        assertThat(updated.getSongs()).extracting(SetListEntry::getSongId).containsExactly(s1.getId());
+    }
+
+    @Test
+    void keyboardDeleterClearsStaleSetListKeyboardAndConfigRefs() {
+        InMemorySongRepository songRepo = new InMemorySongRepository();
+        InMemoryKeyboardRepository kbRepo = new InMemoryKeyboardRepository();
+        InMemoryKeyboardStyleRepository styleRepo = new InMemoryKeyboardStyleRepository();
+        InMemoryVoiceRepository voiceRepo = new InMemoryVoiceRepository();
+        InMemorySongArrangerConfigRepository cfgRepo = new InMemorySongArrangerConfigRepository();
+        InMemorySetListRepository setListRepo = new InMemorySetListRepository();
+
+        Song song = songRepo.save(Song.builder().userId("u1").title("Grace").build());
+        Keyboard kb1 = kbRepo.save(Keyboard.builder().model("SX700").build());
+        Keyboard kb2 = kbRepo.save(Keyboard.builder().model("CVP305").build());
+
+        SongArrangerConfigCreator creator = new SongArrangerConfigCreator(songRepo, kbRepo, cfgRepo);
+        SongArrangerConfig cfg1 = creator.createConfig(song.getId(),
+                SongArrangerConfig.builder().keyboardId(kb1.getId()).label("K1").isDefault(true).build());
+        SongArrangerConfig cfg2 = creator.createConfig(song.getId(),
+                SongArrangerConfig.builder().keyboardId(kb2.getId()).label("K2").isDefault(true).build());
+
+        SetList sl1 = setListRepo.save(SetList.builder()
+                .userId("u1")
+                .name("Uses KB1")
+                .keyboardId(kb1.getId())
+                .songs(new ArrayList<>(List.of(
+                        new SetListEntry(song.getId(), 0, cfg1.getId()),
+                        new SetListEntry(song.getId(), 1, cfg2.getId())
+                )))
+                .build());
+        SetList sl2 = setListRepo.save(SetList.builder()
+                .userId("u1")
+                .name("Uses KB2")
+                .keyboardId(kb2.getId())
+                .songs(new ArrayList<>(List.of(new SetListEntry(song.getId(), 0, cfg2.getId()))))
+                .build());
+
+        KeyboardDeleter deleter = new KeyboardDeleter(kbRepo, styleRepo, voiceRepo, cfgRepo, setListRepo);
+        deleter.deleteKeyboard(kb1.getId());
+
+        SetList updated1 = setListRepo.findById(sl1.getId()).orElseThrow();
+        assertThat(updated1.getKeyboardId()).isNull();
+        assertThat(updated1.getSongs().get(0).getArrangerConfigId()).isNull();
+        assertThat(updated1.getSongs().get(1).getArrangerConfigId()).isEqualTo(cfg2.getId());
+
+        SetList updated2 = setListRepo.findById(sl2.getId()).orElseThrow();
+        assertThat(updated2.getKeyboardId()).isEqualTo(kb2.getId());
+        assertThat(updated2.getSongs().get(0).getArrangerConfigId()).isEqualTo(cfg2.getId());
+    }
+
+    @Test
+    void tagRenamerAndDeleterUseBatchedSaveAll() {
+        AtomicInteger singleSaveCalls = new AtomicInteger();
+        AtomicInteger batchSaveCalls = new AtomicInteger();
+        InMemorySongRepository repo = new InMemorySongRepository() {
+            @Override
+            public Song save(Song song) {
+                singleSaveCalls.incrementAndGet();
+                return super.save(song);
+            }
+
+            @Override
+            public List<Song> saveAll(List<Song> songs) {
+                batchSaveCalls.incrementAndGet();
+                List<Song> saved = new ArrayList<>(songs.size());
+                for (Song song : songs) {
+                    saved.add(super.save(song));
+                }
+                return saved;
+            }
+        };
+
+        repo.save(Song.builder().userId("u1").title("A").tags(new ArrayList<>(List.of("Xmas", "Hymn"))).build());
+        repo.save(Song.builder().userId("u1").title("B").tags(new ArrayList<>(List.of("xmas"))).build());
+        singleSaveCalls.set(0);
+        batchSaveCalls.set(0);
+
+        SongTagRenamer renamer = new SongTagRenamer(repo);
+        assertThat(renamer.renameTag("u1", "xmas", "Christmas", "admin@test.com")).isEqualTo(2);
+        assertThat(singleSaveCalls.get()).isZero();
+        assertThat(batchSaveCalls.get()).isEqualTo(1);
+
+        SongTagDeleter deleter = new SongTagDeleter(repo);
+        assertThat(deleter.deleteTag("u1", "Christmas", "admin@test.com")).isEqualTo(2);
+        assertThat(singleSaveCalls.get()).isZero();
+        assertThat(batchSaveCalls.get()).isEqualTo(2);
     }
 }

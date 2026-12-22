@@ -73,7 +73,7 @@ public class CoreConfig {
     @Bean public SongProvider songProvider(SongRepository r) { return new SongProvider(r); }
     @Bean public SongsProvider songsProvider(SongRepository r) { return new SongsProvider(r); }
     @Bean public SongSearcher songSearcher(SongRepository r) { return new SongSearcher(r); }
-    @Bean public SongDeleter songDeleter(SongRepository r, SongArrangerConfigRepository cr) { return new SongDeleter(r, cr); }
+    @Bean public SongDeleter songDeleter(SongRepository r, SongArrangerConfigRepository cr, SetListRepository slr) { return new SongDeleter(r, cr, slr); }
     @Bean public TransposedSongProvider transposedSongProvider(SongRepository r, Transposer t) { return new TransposedSongProvider(r, t); }
     @Bean public ChordProConverter chordProConverter() { return new ChordProConverter(); }
     @Bean public SongTagsProvider songTagsProvider(SongRepository r) { return new SongTagsProvider(r); }
@@ -116,8 +116,9 @@ public class CoreConfig {
         return new KeyboardsProvider(kr, sr, vr, cr);
     }
     @Bean public KeyboardDeleter keyboardDeleter(
-            KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr, SongArrangerConfigRepository cr) {
-        return new KeyboardDeleter(kr, sr, vr, cr);
+            KeyboardRepository kr, KeyboardStyleRepository sr, VoiceRepository vr,
+            SongArrangerConfigRepository cr, SetListRepository slr) {
+        return new KeyboardDeleter(kr, sr, vr, cr, slr);
     }
 
     @Bean public KeyboardStyleCreator keyboardStyleCreator(KeyboardRepository kr, KeyboardStyleRepository sr) { return new KeyboardStyleCreator(kr, sr); }

@@ -7,9 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Repository
 @Profile("!local")
@@ -25,6 +28,21 @@ public class AppEngineSetListRepository implements SetListRepository {
     }
 
     @Override
+    public List<SetList> saveAll(List<SetList> setLists) {
+        if (setLists == null || setLists.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<SetListRecord> records = setLists.stream()
+                .map(SetListRecord::fromDomain)
+                .collect(Collectors.toList());
+        List<SetList> saved = new ArrayList<>();
+        for (SetListRecord record : setListRecordRepository.saveAll(records)) {
+            saved.add(record.toDomain());
+        }
+        return saved;
+    }
+
+    @Override
     public Optional<SetList> findById(Long id) {
         return setListRecordRepository.findById(id).map(SetListRecord::toDomain);
     }
@@ -37,6 +55,13 @@ public class AppEngineSetListRepository implements SetListRepository {
     @Override
     public List<SetList> findByUserId(String userId) {
         return setListRecordRepository.findByUserId(userId).stream()
+                .map(SetListRecord::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<SetList> findAll() {
+        return StreamSupport.stream(setListRecordRepository.findAll().spliterator(), false)
                 .map(SetListRecord::toDomain)
                 .collect(Collectors.toList());
     }

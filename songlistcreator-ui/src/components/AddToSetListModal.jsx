@@ -62,7 +62,7 @@ function AddToSetListModal({ songId, onClose }) {
             maxWidthClass="max-w-md"
             alignClass="items-end sm:items-center"
             overlayClass="p-0 sm:p-4"
-            panelClassName="!rounded-t-2xl sm:!rounded-xl p-5 sm:p-6 relative max-h-[85vh] sm:max-h-none text-left"
+            panelClassName="rounded-t-2xl! sm:rounded-xl! p-5 sm:p-6 relative max-h-[85vh] sm:max-h-none text-left"
         >
             <button
                 type="button"
@@ -88,7 +88,7 @@ function AddToSetListModal({ songId, onClose }) {
                         id="add-setlist-arranger-config"
                         value={selectedConfigId}
                         onChange={(e) => setSelectedConfigId(e.target.value)}
-                        className="input-field text-xs sm:text-sm !py-2"
+                        className="input-field text-xs sm:text-sm py-2!"
                     >
                         <option value="">Auto (Use Set List Keyboard Default)</option>
                         {configs.map(dto => (

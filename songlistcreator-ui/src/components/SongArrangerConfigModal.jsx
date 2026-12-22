@@ -238,7 +238,7 @@ function SongArrangerConfigModal({
                                 <button
                                     type="button"
                                     onClick={() => { setShowStylePicker(!showStylePicker); setShowVoicePicker(false) }}
-                                    className="btn-secondary text-xs !py-1.5"
+                                    className="btn-secondary text-xs py-1.5!"
                                     disabled={!keyboardId}
                                 >
                                     {showStylePicker ? 'Hide Style Finder' : (selectedStyle ? 'Change Style' : 'Find Style')}
@@ -313,7 +313,7 @@ function SongArrangerConfigModal({
                                 <button
                                     type="button"
                                     onClick={() => { setShowVoicePicker(!showVoicePicker); setShowStylePicker(false) }}
-                                    className="btn-secondary text-xs !py-1 !px-2.5"
+                                    className="btn-secondary text-xs py-1! px-2.5!"
                                     disabled={!keyboardId}
                                 >
                                     {showVoicePicker ? 'Hide Voice Finder' : '+ Pick from Voice Finder'}
@@ -338,7 +338,7 @@ function SongArrangerConfigModal({
                                         setVoices(next)
                                     }}
                                     aria-label="Voice part"
-                                    className="input-field text-xs w-24 !p-2"
+                                    className="input-field text-xs w-24 p-2!"
                                     placeholder="R1 / Solo"
                                 />
                                 <input
@@ -349,7 +349,7 @@ function SongArrangerConfigModal({
                                         setVoices(next)
                                     }}
                                     aria-label="Voice name"
-                                    className="input-field text-xs flex-1 !p-2"
+                                    className="input-field text-xs flex-1 p-2!"
                                     placeholder="Voice Name"
                                 />
                                 <button

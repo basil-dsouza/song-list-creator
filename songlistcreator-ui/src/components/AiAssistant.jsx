@@ -578,7 +578,7 @@ function AiAssistant({ initialSongId }) {
                                     setStyleCategories([])
                                     setVoiceCategories([])
                                 }}
-                                className="input-field text-xs !py-1.5 !px-2.5 w-auto min-w-[220px]"
+                                className="input-field text-xs py-1.5! px-2.5! w-auto min-w-[220px]"
                             >
                                 {keyboards.length === 0 && <option value="">No keyboards in catalog</option>}
                                 {keyboards.map(({ keyboard }) => (
@@ -608,7 +608,7 @@ function AiAssistant({ initialSongId }) {
                                 <select
                                     value={stylePool}
                                     onChange={e => setStylePool(e.target.value)}
-                                    className="input-field text-xs !py-1.5 !px-2.5"
+                                    className="input-field text-xs py-1.5! px-2.5!"
                                 >
                                     <option value="ALL">Full Compact Catalog ({styles.length})</option>
                                     <option value="FAVORITES">Favorites Only ({styles.filter(s => s.favorite).length})</option>
@@ -640,7 +640,7 @@ function AiAssistant({ initialSongId }) {
                                 <select
                                     value={voicePool}
                                     onChange={e => setVoicePool(e.target.value)}
-                                    className="input-field text-xs !py-1.5 !px-2.5"
+                                    className="input-field text-xs py-1.5! px-2.5!"
                                 >
                                     <option value="OTS_ONLY">Use Style&apos;s Built-in OTS Only</option>
                                     <option value="FAVORITES">Favorites Only ({voices.filter(v => v.favorite).length})</option>
@@ -702,10 +702,10 @@ function AiAssistant({ initialSongId }) {
                             2. Select Songs ({selectedSongIds.length} selected)
                         </h4>
                         <div className="flex gap-2">
-                            <button type="button" onClick={selectAllFiltered} className="btn-secondary text-xs !py-1 !px-2.5">
+                            <button type="button" onClick={selectAllFiltered} className="btn-secondary text-xs py-1! px-2.5!">
                                 Select Filtered ({filteredSongs.length})
                             </button>
-                            <button type="button" onClick={clearSelection} className="btn-secondary text-xs !py-1 !px-2.5">
+                            <button type="button" onClick={clearSelection} className="btn-secondary text-xs py-1! px-2.5!">
                                 Clear
                             </button>
                         </div>
@@ -723,12 +723,12 @@ function AiAssistant({ initialSongId }) {
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
                             placeholder="Search songs by title or artist..."
-                            className="input-field text-xs !py-1.5 flex-1"
+                            className="input-field text-xs py-1.5! flex-1"
                         />
                         <select
                             value={tagFilter}
                             onChange={e => setTagFilter(e.target.value)}
-                            className="input-field text-xs !py-1.5 w-auto min-w-[160px]"
+                            className="input-field text-xs py-1.5! w-auto min-w-[160px]"
                         >
                             <option value="">All tags</option>
                             {tags.map(t => (

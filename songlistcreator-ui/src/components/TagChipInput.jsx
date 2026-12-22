@@ -81,7 +81,7 @@ function TagChipInput({ tags = [], onChange }) {
     return (
         <div ref={containerRef} className="relative">
             <div
-                className="input-field !p-2 flex flex-wrap gap-1.5 items-center min-h-[42px] cursor-text"
+                className="input-field p-2! flex flex-wrap gap-1.5 items-center min-h-[42px] cursor-text"
                 onClick={() => containerRef.current?.querySelector('input')?.focus()}
             >
                 {tags.map(tag => (

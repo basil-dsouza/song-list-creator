@@ -163,7 +163,7 @@ function SongSelectionList({ mode = 'view', selectedSongIds = [], onSongClick })
                                     value={tagSearchText}
                                     onChange={(e) => setTagSearchText(e.target.value)}
                                     placeholder="Type to find tag..."
-                                    className="input-field text-xs !p-1.5"
+                                    className="input-field text-xs p-1.5!"
                                     autoFocus
                                 />
                                 <div className="max-h-48 overflow-y-auto custom-scrollbar space-y-0.5">

@@ -277,14 +277,14 @@ function SongViewer() {
             </div>
 
             {/* Arranger Configs Panel */}
-            <div className="glass-panel mb-6 !p-3 sm:!p-4 space-y-3">
+            <div className="glass-panel mb-6 p-3! sm:p-4! space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Arranger</span>
                         <select
                             value={selectedKeyboard}
                             onChange={(e) => handleKeyboardSelect(e.target.value)}
-                            className="input-field text-xs sm:text-sm !py-1.5 !px-2.5 w-auto min-w-[180px]"
+                            className="input-field text-xs sm:text-sm py-1.5! px-2.5! w-auto min-w-[180px]"
                             aria-label="Select arranger keyboard"
                         >
                             {keyboards.map(({ keyboard }) => (
@@ -300,7 +300,7 @@ function SongViewer() {
                         <button
                             type="button"
                             onClick={() => setConfigModalState({ existingDto: null })}
-                            className="btn-secondary text-xs !py-1.5 !px-3 self-start sm:self-auto"
+                            className="btn-secondary text-xs py-1.5! px-3! self-start sm:self-auto"
                         >
                             + Add Config
                         </button>
@@ -326,7 +326,7 @@ function SongViewer() {
                                             <button
                                                 type="button"
                                                 onClick={() => setConfigModalState({ existingDto: dto })}
-                                                className="btn-secondary text-xs !py-1 !px-2.5"
+                                                className="btn-secondary text-xs py-1! px-2.5!"
                                             >
                                                 Edit
                                             </button>
@@ -347,7 +347,7 @@ function SongViewer() {
             </div>
 
             {/* Transposition & zoom controls */}
-            <div className="glass-panel mb-6 flex flex-wrap gap-4 sm:gap-6 items-center justify-center !p-3 sm:!p-4 sm:sticky sm:top-4 z-10 !bg-navy-900/80 backdrop-blur-md">
+            <div className="glass-panel mb-6 flex flex-wrap gap-4 sm:gap-6 items-center justify-center p-3! sm:p-4! sm:sticky sm:top-4 z-10 bg-navy-900/80! backdrop-blur-md">
                 {!lyricsOnly && (
                     <div className="flex gap-3 items-center">
                         <span className="text-gray-400 uppercase text-xs font-bold tracking-wider">Transpose</span>

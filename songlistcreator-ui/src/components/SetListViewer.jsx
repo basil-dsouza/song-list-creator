@@ -185,7 +185,7 @@ function SetListViewer() {
                 </div>
             )}
             {/* Sticky header — stacks on mobile */}
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 sm:mb-8 glass-panel sm:sticky sm:top-4 z-10 !bg-navy-900/80 backdrop-blur-md">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 sm:mb-8 glass-panel sm:sticky sm:top-4 z-10 bg-navy-900/80! backdrop-blur-md">
                 <div className="min-w-0 text-left">
                     <div className="flex items-center gap-2 flex-wrap">
                         <h2 className="text-xl sm:text-3xl font-heading font-bold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 truncate">{setList.name}</h2>

@@ -49,7 +49,7 @@ function CatalogItemList({
                         aria-label={`Filter ${activeTab}`}
                         value={searchText}
                         onChange={(e) => onChangeSearch(e.target.value)}
-                        className="input-field text-xs !py-2 w-48 sm:w-64"
+                        className="input-field text-xs py-2! w-48 sm:w-64"
                     />
                     {activeTab === 'styles' ? (
                         <button type="button" onClick={onCreateStyle} className="btn-primary text-xs shrink-0">+ Add Style</button>
@@ -60,7 +60,7 @@ function CatalogItemList({
             </div>
 
             {activeTab === 'styles' ? (
-                <div className="glass-panel !p-3 space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar">
+                <div className="glass-panel p-3! space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar">
                     {visibleStyles.length === 0 ? (
                         <p className="text-center py-6 text-gray-500 text-sm">No styles found.</p>
                     ) : visibleStyles.map(s => (
@@ -77,14 +77,14 @@ function CatalogItemList({
                                 </p>
                             </div>
                             <div className="flex gap-2 shrink-0">
-                                <button type="button" onClick={() => onEditStyle(s)} className="btn-secondary text-xs !py-1 !px-2.5">Edit</button>
+                                <button type="button" onClick={() => onEditStyle(s)} className="btn-secondary text-xs py-1! px-2.5!">Edit</button>
                                 <button type="button" onClick={() => onDeleteStyle(s)} className="px-2.5 py-1 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs">Delete</button>
                             </div>
                         </div>
                     ))}
                 </div>
             ) : (
-                <div className="glass-panel !p-3 space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar">
+                <div className="glass-panel p-3! space-y-2 max-h-[500px] overflow-y-auto custom-scrollbar">
                     {visibleVoices.length === 0 ? (
                         <p className="text-center py-6 text-gray-500 text-sm">No voices found.</p>
                     ) : visibleVoices.map(v => (
@@ -99,7 +99,7 @@ function CatalogItemList({
                                 </p>
                             </div>
                             <div className="flex gap-2 shrink-0">
-                                <button type="button" onClick={() => onEditVoice(v)} className="btn-secondary text-xs !py-1 !px-2.5">Edit</button>
+                                <button type="button" onClick={() => onEditVoice(v)} className="btn-secondary text-xs py-1! px-2.5!">Edit</button>
                                 <button type="button" onClick={() => onDeleteVoice(v)} className="px-2.5 py-1 rounded bg-red-900/30 hover:bg-red-900/50 text-red-300 text-xs">Delete</button>
                             </div>
                         </div>

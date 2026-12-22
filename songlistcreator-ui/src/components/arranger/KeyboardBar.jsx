@@ -12,7 +12,7 @@ function KeyboardBar({
     onToggleImport
 }) {
     return (
-        <div className="glass-panel !p-4 space-y-4">
+        <div className="glass-panel p-4! space-y-4">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
                 <div className="flex-1">
                     <label htmlFor="arranger-active-keyboard" className="block text-xs text-amber-200/70 mb-1">Active Keyboard</label>

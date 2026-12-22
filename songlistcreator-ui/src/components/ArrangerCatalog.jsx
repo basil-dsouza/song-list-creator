@@ -173,7 +173,7 @@ function ArrangerCatalog() {
             ) : (
                 <>
                     {selectedKeyboard && (
-                        <div className="glass-panel !p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="glass-panel p-4! flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <h3 className="font-heading font-bold text-lg text-amber-200">

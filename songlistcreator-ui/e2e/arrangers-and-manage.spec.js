@@ -26,7 +26,11 @@ test.describe('Arranger Catalog and Admin Manage Flows', () => {
     await page.getByRole('button', { name: '★ Favorites' }).click()
 
     // Toggle favorite triggers PUT
+    const favPromise = page.waitForRequest(
+      r => r.method() === 'PUT' && new URL(r.url()).pathname === '/api/keyboards/100/styles/302/favorite'
+    )
     await page.getByRole('button', { name: 'Add AcousticPop to favorites' }).click()
+    await favPromise
     expect(
       requests.some(
         r => r.method === 'PUT' && r.pathname === '/api/keyboards/100/styles/302/favorite'

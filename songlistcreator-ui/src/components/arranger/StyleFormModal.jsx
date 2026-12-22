@@ -115,7 +115,7 @@ function StyleFormModal({ mode, form, error, onChange, onSubmit, onClose }) {
                                 value={row.slot}
                                 onChange={(e) => updateOtsRow(idx, { slot: Number(e.target.value) })}
                                 aria-label="OTS slot"
-                                className="input-field text-xs w-24 !p-2"
+                                className="input-field text-xs w-24 p-2!"
                             >
                                 <option value={1}>OTS 1</option>
                                 <option value={2}>OTS 2</option>
@@ -126,14 +126,14 @@ function StyleFormModal({ mode, form, error, onChange, onSubmit, onClose }) {
                                 value={row.part}
                                 onChange={(e) => updateOtsRow(idx, { part: e.target.value })}
                                 aria-label="OTS part"
-                                className="input-field text-xs w-20 !p-2"
+                                className="input-field text-xs w-20 p-2!"
                                 placeholder="R1"
                             />
                             <input
                                 value={row.voiceName}
                                 onChange={(e) => updateOtsRow(idx, { voiceName: e.target.value, voiceId: null })}
                                 aria-label="OTS voice name"
-                                className="input-field text-xs flex-1 !p-2"
+                                className="input-field text-xs flex-1 p-2!"
                                 placeholder="Voice Name"
                             />
                             <button

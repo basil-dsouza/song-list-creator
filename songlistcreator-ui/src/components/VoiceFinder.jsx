@@ -74,7 +74,7 @@ function VoiceFinder({
 
     return (
         <div className="space-y-4 text-left">
-            <div className="glass-panel !p-4 space-y-3">
+            <div className="glass-panel p-4! space-y-3">
                 <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
                         type="text"
@@ -103,7 +103,7 @@ function VoiceFinder({
                         value={bankFilter}
                         onChange={(e) => setBankFilter(e.target.value)}
                         aria-label="Filter by voice category"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Categories</option>
                         {options.banks.map(b => <option key={b} value={b}>{b}</option>)}
@@ -113,7 +113,7 @@ function VoiceFinder({
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
                         aria-label="Filter by voice type"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Voice Types</option>
                         {options.types.map(t => <option key={t} value={t}>{t}</option>)}
@@ -123,7 +123,7 @@ function VoiceFinder({
                         value={tagFilter}
                         onChange={(e) => setTagFilter(e.target.value)}
                         aria-label="Filter by tag"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Tags</option>
                         {options.tags.map(t => <option key={t} value={t}>{t}</option>)}
@@ -155,8 +155,8 @@ function VoiceFinder({
                         return (
                             <div
                                 key={voice.id}
-                                className={`glass-panel !p-4 transition-all ${
-                                    isSelected ? '!border-amber-400/60 !bg-amber-500/10' : 'hover:border-amber-900/50'
+                                className={`glass-panel p-4! transition-all ${
+                                    isSelected ? 'border-amber-400/60! bg-amber-500/10!' : 'hover:border-amber-900/50'
                                 }`}
                             >
                                 <div className="flex justify-between items-start gap-2">
@@ -214,7 +214,7 @@ function VoiceFinder({
                                             <button
                                                 type="button"
                                                 onClick={() => onSelectVoice(voice)}
-                                                className="btn-secondary text-xs !py-1.5 !px-3"
+                                                className="btn-secondary text-xs py-1.5! px-3!"
                                             >
                                                 {isSelected ? 'Selected' : 'Select'}
                                             </button>

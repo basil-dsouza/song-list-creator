@@ -142,7 +142,7 @@ function StyleFinder({
     return (
         <div className="space-y-4 text-left">
             {/* Filter Controls */}
-            <div className="glass-panel !p-4 space-y-3">
+            <div className="glass-panel p-4! space-y-3">
                 <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
                         type="text"
@@ -184,7 +184,7 @@ function StyleFinder({
                         value={genreFilter}
                         onChange={(e) => { setGenreFilter(e.target.value); setSubGenreFilter('') }}
                         aria-label="Filter by genre"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Genres</option>
                         {options.genres.map(g => <option key={g} value={g}>{g}</option>)}
@@ -194,7 +194,7 @@ function StyleFinder({
                         value={subGenreFilter}
                         onChange={(e) => setSubGenreFilter(e.target.value)}
                         aria-label="Filter by sub-genre"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Sub-Genres</option>
                         {options.subGenres.map(sg => <option key={sg} value={sg}>{sg}</option>)}
@@ -204,7 +204,7 @@ function StyleFinder({
                         value={bankFilter}
                         onChange={(e) => setBankFilter(e.target.value)}
                         aria-label="Filter by panel bank"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Panel Banks</option>
                         {options.banks.map(b => <option key={b} value={b}>{b}</option>)}
@@ -214,7 +214,7 @@ function StyleFinder({
                         value={timeSigFilter}
                         onChange={(e) => setTimeSigFilter(e.target.value)}
                         aria-label="Filter by time signature"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Timings</option>
                         {options.timeSigs.map(ts => <option key={ts} value={ts}>{ts}</option>)}
@@ -224,7 +224,7 @@ function StyleFinder({
                         value={feelFilter}
                         onChange={(e) => setFeelFilter(e.target.value)}
                         aria-label="Filter by feel"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Feels</option>
                         {options.feels.map(f => <option key={f} value={f}>{f}</option>)}
@@ -234,7 +234,7 @@ function StyleFinder({
                         value={classFilter}
                         onChange={(e) => setClassFilter(e.target.value)}
                         aria-label="Filter by style class"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Classes</option>
                         {options.classes.map(c => <option key={c} value={c}>{c}</option>)}
@@ -244,7 +244,7 @@ function StyleFinder({
                         value={tagFilter}
                         onChange={(e) => setTagFilter(e.target.value)}
                         aria-label="Filter by energy tag"
-                        className="input-field text-xs !p-2"
+                        className="input-field text-xs p-2!"
                     >
                         <option value="">All Energy Tags</option>
                         {options.tags.map(t => <option key={t} value={t}>{t}</option>)}
@@ -280,8 +280,8 @@ function StyleFinder({
                         return (
                             <div
                                 key={style.id}
-                                className={`glass-panel !p-4 transition-all ${
-                                    isSelected ? '!border-amber-400/60 !bg-amber-500/10' : 'hover:border-amber-900/50'
+                                className={`glass-panel p-4! transition-all ${
+                                    isSelected ? 'border-amber-400/60! bg-amber-500/10!' : 'hover:border-amber-900/50'
                                 }`}
                             >
                                 <div className="flex justify-between items-start gap-3">
@@ -360,7 +360,7 @@ function StyleFinder({
                                             <button
                                                 type="button"
                                                 onClick={() => onSelectStyle(style)}
-                                                className="btn-secondary text-xs !py-1.5 !px-3"
+                                                className="btn-secondary text-xs py-1.5! px-3!"
                                             >
                                                 {isSelected ? 'Selected' : 'Select'}
                                             </button>

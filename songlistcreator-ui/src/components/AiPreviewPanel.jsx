@@ -186,8 +186,8 @@ function MetadataPreview({
                     )}
                 </div>
                 <div className="flex gap-2">
-                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs !py-1 !px-2.5">Select All</button>
-                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs !py-1 !px-2.5">Deselect All</button>
+                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs py-1! px-2.5!">Select All</button>
+                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs py-1! px-2.5!">Deselect All</button>
                 </div>
             </div>
 
@@ -295,7 +295,7 @@ function TagCleanupPreview({ parsed, songsById, existingTags, applying, onApply 
         return raw.map((a, idx) => {
             const op = (a.action || '').toLowerCase()
             let valid = false
-            let summary = ''
+            let summary
             let affectedSongs = 0
             if (op === 'rename' && a.from && a.to) {
                 valid = true
@@ -394,8 +394,8 @@ function TagCleanupPreview({ parsed, songsById, existingTags, applying, onApply 
                     )}
                 </div>
                 <div className="flex gap-2">
-                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs !py-1 !px-2.5">Select All</button>
-                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs !py-1 !px-2.5">Deselect All</button>
+                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs py-1! px-2.5!">Select All</button>
+                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs py-1! px-2.5!">Deselect All</button>
                 </div>
             </div>
 
@@ -608,8 +608,8 @@ function ArrangerConfigPreview({
                     )}
                 </div>
                 <div className="flex gap-2">
-                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs !py-1 !px-2.5">Select All</button>
-                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs !py-1 !px-2.5">Deselect All</button>
+                    <button type="button" onClick={() => setAll(true)} className="btn-secondary text-xs py-1! px-2.5!">Select All</button>
+                    <button type="button" onClick={() => setAll(false)} className="btn-secondary text-xs py-1! px-2.5!">Deselect All</button>
                 </div>
             </div>
 

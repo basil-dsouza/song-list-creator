@@ -145,7 +145,7 @@ function TagManager() {
 
     return (
         <div className="space-y-4 text-left">
-            <div className="glass-panel !p-4 space-y-3">
+            <div className="glass-panel p-4! space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h3 className="text-lg font-heading font-bold text-amber-200">Tag Management</h3>
@@ -160,13 +160,13 @@ function TagManager() {
                             aria-label="Search tags"
                             value={searchText}
                             onChange={(e) => setSearchText(e.target.value)}
-                            className="input-field text-xs !py-2 w-44 sm:w-56"
+                            className="input-field text-xs py-2! w-44 sm:w-56"
                         />
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
                             aria-label="Sort tags"
-                            className="input-field text-xs !py-2 w-32"
+                            className="input-field text-xs py-2! w-32"
                         >
                             <option value="name">Sort: A–Z</option>
                             <option value="count">Sort: Count</option>
@@ -185,7 +185,7 @@ function TagManager() {
                 )}
             </div>
 
-            <div className="glass-panel !p-3 space-y-2 max-h-[520px] overflow-y-auto custom-scrollbar">
+            <div className="glass-panel p-3! space-y-2 max-h-[520px] overflow-y-auto custom-scrollbar">
                 {sortedFilteredTags.length === 0 ? (
                     <p className="text-center py-8 text-gray-500 text-sm">
                         {tags.length === 0 ? 'No tags used across songs yet.' : 'No matching tags.'}
@@ -208,14 +208,14 @@ function TagManager() {
                                                 if (e.key === 'Enter') handleRename(tag)
                                                 if (e.key === 'Escape') setEditingTag(null)
                                             }}
-                                            className="input-field text-sm !py-1.5 flex-1"
+                                            className="input-field text-sm py-1.5! flex-1"
                                             autoFocus
                                         />
                                         <button
                                             type="button"
                                             disabled={busy}
                                             onClick={() => handleRename(tag)}
-                                            className="btn-primary text-xs !py-1.5 !px-3 disabled:opacity-50"
+                                            className="btn-primary text-xs py-1.5! px-3! disabled:opacity-50"
                                         >
                                             Save
                                         </button>
@@ -241,7 +241,7 @@ function TagManager() {
                                                 type="button"
                                                 disabled={busy}
                                                 onClick={() => startEditing(tag)}
-                                                className="btn-secondary text-xs !py-1 !px-2.5 disabled:opacity-50"
+                                                className="btn-secondary text-xs py-1! px-2.5! disabled:opacity-50"
                                             >
                                                 Edit
                                             </button>

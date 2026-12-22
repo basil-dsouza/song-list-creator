@@ -377,7 +377,7 @@ function SetListEditor() {
                                                     <select
                                                         value={song.arrangerConfigId ?? ''}
                                                         onChange={(e) => updateArrangerConfig(sid, e.target.value)}
-                                                        className="input-field text-[11px] sm:text-xs !py-1 !px-2 flex-1"
+                                                        className="input-field text-[11px] sm:text-xs py-1! px-2! flex-1"
                                                     >
                                                         <option value="">Auto (Keyboard Default)</option>
                                                         {songConfigs.map(dto => (

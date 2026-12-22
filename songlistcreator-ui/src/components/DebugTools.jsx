@@ -83,7 +83,7 @@ function DebugTools() {
                     <button
                         onClick={seedDatabase}
                         disabled={seeding}
-                        className={`btn-primary w-full ${seeding ? 'opacity-50 cursor-not-allowed' : ''} ${confirmSeed ? '!bg-red-600 hover:!bg-red-700' : ''}`}
+                        className={`btn-primary w-full ${seeding ? 'opacity-50 cursor-not-allowed' : ''} ${confirmSeed ? 'bg-red-600! hover:bg-red-700!' : ''}`}
                     >
                         {seeding ? 'Seeding...' : confirmSeed ? 'Are you sure? Click again to CONFIRM' : 'Run Top 20 Seeder'}
                     </button>

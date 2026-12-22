@@ -10,7 +10,7 @@ function BulkImportPanel({
     onCommit
 }) {
     return (
-        <div className="glass-panel !p-4 sm:p-6 space-y-4 border-amber-500/30">
+        <div className="glass-panel p-4! sm:p-6 space-y-4 border-amber-500/30">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 className="text-lg font-heading font-bold text-amber-200">Bulk JSON Catalog Import</h3>

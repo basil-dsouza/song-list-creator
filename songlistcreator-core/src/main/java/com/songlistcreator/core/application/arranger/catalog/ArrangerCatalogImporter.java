@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.catalog;
 
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
 import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
 import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.domain.arranger.Keyboard;
@@ -46,6 +47,11 @@ public class ArrangerCatalogImporter {
             UrlValidator.validateAndNormalize(payload.getKeyboard().getReferenceUrl());
         } catch (IllegalArgumentException e) {
             errors.add("keyboard.referenceUrl: " + e.getMessage());
+        }
+        try {
+            KeyboardCapabilitiesValidator.validateOtsCount(payload.getKeyboard().getOtsCount());
+        } catch (IllegalArgumentException e) {
+            errors.add("keyboard.otsCount: " + e.getMessage());
         }
         Optional<Keyboard> existingKeyboardOpt = keyboardRepository.findByModelIgnoreCase(model);
         Keyboard existingKeyboard = existingKeyboardOpt.orElse(null);
@@ -173,6 +179,8 @@ public class ArrangerCatalogImporter {
         String normalizedReferenceUrl = UrlValidator.validateAndNormalize(incomingKeyboard.getReferenceUrl());
         Date now = new Date();
 
+        List<String> cleanedStyleSections = KeyboardCapabilitiesValidator.cleanList(incomingKeyboard.getStyleSections());
+        List<String> cleanedVoiceParts = KeyboardCapabilitiesValidator.cleanList(incomingKeyboard.getVoiceParts());
         Keyboard keyboardToSave;
         if (ctx.existingKeyboard != null) {
             keyboardToSave = ctx.existingKeyboard;
@@ -181,6 +189,9 @@ public class ArrangerCatalogImporter {
             keyboardToSave.setSeries(incomingKeyboard.getSeries());
             keyboardToSave.setReferenceUrl(normalizedReferenceUrl);
             keyboardToSave.setNotes(incomingKeyboard.getNotes());
+            keyboardToSave.setStyleSections(cleanedStyleSections);
+            keyboardToSave.setOtsCount(incomingKeyboard.getOtsCount());
+            keyboardToSave.setVoiceParts(cleanedVoiceParts);
             keyboardToSave.setModified(now);
         } else {
             keyboardToSave = Keyboard.builder()
@@ -189,6 +200,9 @@ public class ArrangerCatalogImporter {
                     .series(incomingKeyboard.getSeries())
                     .referenceUrl(normalizedReferenceUrl)
                     .notes(incomingKeyboard.getNotes())
+                    .styleSections(cleanedStyleSections)
+                    .otsCount(incomingKeyboard.getOtsCount())
+                    .voiceParts(cleanedVoiceParts)
                     .created(now)
                     .modified(now)
                     .build();

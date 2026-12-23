@@ -158,6 +158,9 @@ export function createSeedState({ role = 'ANONYMOUS', devMode = false, googleCli
         series: 'PSR-SX',
         notes: 'Main gig keyboard',
         referenceUrl: 'https://example.com/sx700',
+        styleSections: ['Main A', 'Main B', 'Main C', 'Main D'],
+        otsCount: 4,
+        voiceParts: ['R1', 'R2', 'R3', 'Left'],
       },
       styleCount: styles.length,
       voiceCount: voices.length,
@@ -482,6 +485,19 @@ export async function setupMockApi(page, options = {}) {
     // Keyboards / Styles / Voices
     if (method === 'GET' && pathname === '/api/keyboards') {
       return fulfillJson(route, 200, state.keyboards)
+    }
+    const adminKbMatch = pathname.match(/^\/api\/admin\/keyboards\/(\d+)$/)
+    if (method === 'PUT' && adminKbMatch) {
+      const kbId = Number(adminKbMatch[1])
+      const entry = state.keyboards.find(k => Number(k.keyboard.id) === kbId)
+      if (!entry) return fulfillJson(route, 404, { error: 'Keyboard not found' })
+      entry.keyboard = { ...entry.keyboard, ...body, id: kbId }
+      return fulfillJson(route, 200, entry.keyboard)
+    }
+    if (method === 'POST' && pathname === '/api/admin/keyboards') {
+      const createdKb = { id: 101, ...body }
+      state.keyboards.push({ keyboard: createdKb, styleCount: 0, voiceCount: 0 })
+      return fulfillJson(route, 201, createdKb)
     }
     const styleFavMatch = pathname.match(/^\/api\/keyboards\/(\d+)\/styles\/(\d+)\/favorite$/)
     if (method === 'PUT' && styleFavMatch) {

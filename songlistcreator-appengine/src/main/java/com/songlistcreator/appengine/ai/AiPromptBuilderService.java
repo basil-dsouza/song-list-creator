@@ -2,6 +2,7 @@ package com.songlistcreator.appengine.ai;
 
 import com.songlistcreator.appengine.ai.AiSuggestionDtos.PromptRequest;
 import com.songlistcreator.appengine.ai.AiSuggestionDtos.PromptResponse;
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
 import com.songlistcreator.core.application.arranger.keyboard.get.KeyboardProvider;
 import com.songlistcreator.core.application.arranger.style.list.KeyboardStylesProvider;
 import com.songlistcreator.core.application.arranger.voice.list.VoicesProvider;
@@ -316,19 +317,60 @@ public class AiPromptBuilderService {
             warnings.add("No styles matched the selected Style Pool filter.");
         }
 
+        int maxOts = KeyboardCapabilitiesValidator.effectiveOtsCount(keyboard);
+        List<String> styleSections = keyboard.getStyleSections();
+        List<String> voiceParts = keyboard.getVoiceParts();
+        String exampleVoicePart = (voiceParts != null && !voiceParts.isEmpty()) ? voiceParts.get(0) : "R1";
+        String exampleNotes;
+        if (styleSections != null && styleSections.size() >= 2) {
+            exampleNotes = "Start with " + styleSections.get(0) + ", switch to " + styleSections.get(1) + " on chorus";
+        } else if (styleSections != null && styleSections.size() == 1) {
+            exampleNotes = "Use " + styleSections.get(0) + " with dynamic playing";
+        } else {
+            exampleNotes = "Keep verse sparse, build intensity on chorus";
+        }
+
         StringBuilder sb = new StringBuilder();
         sb.append("You are an arranger keyboard specialist recommending styles, OTS slots, and voices on ")
                 .append(nullToEmpty(keyboard.getManufacturer())).append(" ")
                 .append(keyboard.getModel())
                 .append(" (keyboardId: ").append(keyboard.getId()).append(").\n\n");
 
+        sb.append("## Keyboard Capabilities & Constraints\n");
+        if (maxOts == 0) {
+            sb.append("- OTS Slots: NONE (0) — ALWAYS set `otsSlot` to `null`. Do NOT suggest any OTS slot.\n");
+        } else if (maxOts == 1) {
+            sb.append("- OTS Slots: 1 (ONLY slot 1 exists) — `otsSlot` must be `1` or `null`. NEVER suggest OTS 2, 3, or 4.\n");
+        } else {
+            sb.append("- OTS Slots: 1-").append(maxOts)
+                    .append(" — `otsSlot` must be between 1 and ").append(maxOts).append(", or `null`.\n");
+        }
+        if (styleSections != null && !styleSections.isEmpty()) {
+            sb.append("- Available Style Sections (ONLY these exist on this keyboard): ")
+                    .append(String.join(", ", styleSections)).append("\n");
+            sb.append("- STRICT: In `notes` and `reason`, ONLY reference style sections from the list above. ")
+                    .append("NEVER suggest style sections not listed (e.g., do not suggest Main C, Main D, Intro 2/3, Ending 2/3, or Break unless listed above).\n");
+        }
+        if (voiceParts != null && !voiceParts.isEmpty()) {
+            sb.append("- Supported Voice Parts (ONLY use these for `voices[].part`): ")
+                    .append(String.join(", ", voiceParts)).append("\n");
+            sb.append("- STRICT: Do NOT suggest unsupported voice parts (e.g., R3 if not listed above).\n");
+        }
+        sb.append("\n");
+
         sb.append("## Rules\n");
         sb.append("- Return STRICT JSON ONLY matching the schema below (no prose, no markdown fences).\n");
         sb.append("- Use ONLY exact `keyboardStyleId` (and `styleName`) values from the Styles catalog below.\n");
-        if ("OTS_ONLY".equals(voicePool)) {
-            sb.append("- Prefer picking `otsSlot` (1-4) from the selected style's built-in OTS entries, and leave `voices` as `[]`.\n");
+        if (maxOts == 0) {
+            sb.append("- This keyboard has no OTS slots: set `otsSlot` to `null` and leave `voices` as `[]` unless recommending custom voices from the Voices catalog.\n");
+        } else if ("OTS_ONLY".equals(voicePool)) {
+            String rangeLabel = maxOts == 1 ? "1" : "1-" + maxOts;
+            sb.append("- Prefer picking `otsSlot` (").append(rangeLabel)
+                    .append(") from the selected style's built-in OTS entries, and leave `voices` as `[]`.\n");
         } else {
-            sb.append("- You may pick `otsSlot` (1-4) and/or custom `voices` using ONLY exact `voiceId` and `voiceName` values from the Voices catalog below.\n");
+            String rangeLabel = maxOts == 1 ? "1" : "1-" + maxOts;
+            sb.append("- You may pick `otsSlot` (").append(rangeLabel)
+                    .append(") and/or custom `voices` using ONLY exact `voiceId` and `voiceName` values from the Voices catalog below.\n");
         }
         sb.append("- Provide a short practical `label` (e.g. \"Main Groove\", \"Slow Ballad\"), optional `tempo`, and short playing `notes`.\n");
         sb.append("- Keep `reason` brief (1 sentence).\n\n");
@@ -344,12 +386,12 @@ public class AiPromptBuilderService {
         sb.append("      \"label\": \"Slow 3/4 Hymn\",\n");
         sb.append("      \"keyboardStyleId\": 5630111222333444,\n");
         sb.append("      \"styleName\": \"Exact Style Name\",\n");
-        sb.append("      \"otsSlot\": 1,\n");
+        sb.append("      \"otsSlot\": ").append(maxOts == 0 ? "null" : "1").append(",\n");
         sb.append("      \"voices\": [\n");
-        sb.append("        { \"part\": \"R1\", \"voiceId\": 5634161670881280, \"voiceName\": \"Exact Voice Name\" }\n");
+        sb.append("        { \"part\": \"").append(exampleVoicePart).append("\", \"voiceId\": 5634161670881280, \"voiceName\": \"Exact Voice Name\" }\n");
         sb.append("      ],\n");
         sb.append("      \"tempo\": \"82 BPM\",\n");
-        sb.append("      \"notes\": \"Start with Main A, switch to Main C on final verse\",\n");
+        sb.append("      \"notes\": \"").append(exampleNotes).append("\",\n");
         sb.append("      \"reason\": \"Matches 3/4 feel and slow tempo range\"\n");
         sb.append("    }\n");
         sb.append("  ]\n");

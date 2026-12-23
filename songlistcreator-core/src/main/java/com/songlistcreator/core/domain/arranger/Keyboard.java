@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
 @Builder
@@ -18,6 +19,9 @@ public class Keyboard {
     private String series;
     private String referenceUrl;
     private String notes;
+    private List<String> styleSections;
+    private Integer otsCount;
+    private List<String> voiceParts;
     private Date created;
     private Date modified;
 }

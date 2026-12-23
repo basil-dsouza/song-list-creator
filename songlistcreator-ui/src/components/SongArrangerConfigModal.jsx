@@ -88,11 +88,21 @@ function SongArrangerConfigModal({
         setShowStylePicker(false)
     }
 
+    const selectedKeyboard = keyboards.find(k => String(k.keyboard.id) === String(keyboardId))?.keyboard
+    const maxOts = selectedKeyboard?.otsCount ?? 4
+    const defaultVoicePart = selectedKeyboard?.voiceParts?.[0] || 'R1'
+    const secondaryVoicePart = selectedKeyboard?.voiceParts?.[1] || selectedKeyboard?.voiceParts?.[0] || 'R2'
+    const notesPlaceholder = selectedKeyboard?.styleSections?.length >= 2
+        ? `e.g. ${selectedKeyboard.styleSections[0]} on verse, ${selectedKeyboard.styleSections[1]} on chorus`
+        : selectedKeyboard?.styleSections?.length === 1
+            ? `e.g. Use ${selectedKeyboard.styleSections[0]} with dynamic playing`
+            : 'e.g. Soft intro, build intensity on chorus, Split at F#3'
+
     const handleSelectVoiceFromFinder = (voice) => {
         const key = `v-${nextVoiceRowKeyRef.current++}`
         setVoices(prev => [...prev, {
             _key: key,
-            part: prev.length === 0 ? 'R1' : 'R2',
+            part: prev.length === 0 ? defaultVoicePart : secondaryVoicePart,
             voiceId: voice.id,
             voiceName: voice.name
         }])
@@ -112,7 +122,7 @@ function SongArrangerConfigModal({
             label: label.trim() || null,
             default: isDefault,
             keyboardStyleId: selectedStyle ? selectedStyle.id : null,
-            otsSlot: otsSlot ? Number(otsSlot) : null,
+            otsSlot: maxOts > 0 && otsSlot ? Number(otsSlot) : null,
             voices: voices
                 .filter(v => v.voiceName && v.voiceName.trim())
                 .map(v => ({
@@ -263,24 +273,32 @@ function SongArrangerConfigModal({
                     {/* OTS & Optional Fields */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label className="block text-xs text-amber-200/70 mb-1">Starting OTS Slot</label>
+                            <label htmlFor="cfg-ots-slot" className="block text-xs text-amber-200/70 mb-1">Starting OTS Slot</label>
                             <select
-                                value={otsSlot}
+                                id="cfg-ots-slot"
+                                value={maxOts === 0 ? '' : otsSlot}
                                 onChange={(e) => setOtsSlot(e.target.value)}
-                                className="input-field text-sm"
+                                disabled={maxOts === 0}
+                                className="input-field text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                <option value="">None</option>
-                                {[1, 2, 3, 4].map(slot => {
-                                    const entries = selectedStyle?.otsEntries?.filter(o => o.slot === slot) || []
-                                    const summary = entries.length > 0
-                                        ? ` — ${entries.map(o => o.voiceName).join(' + ')}`
-                                        : ''
-                                    return (
-                                        <option key={slot} value={slot}>
-                                            OTS {slot}{summary}
-                                        </option>
-                                    )
-                                })}
+                                {maxOts === 0 ? (
+                                    <option value="">Not supported on this keyboard</option>
+                                ) : (
+                                    <>
+                                        <option value="">None</option>
+                                        {Array.from({ length: maxOts }, (_, i) => i + 1).map(slot => {
+                                            const entries = selectedStyle?.otsEntries?.filter(o => o.slot === slot) || []
+                                            const summary = entries.length > 0
+                                                ? ` — ${entries.map(o => o.voiceName).join(' + ')}`
+                                                : ''
+                                            return (
+                                                <option key={slot} value={slot}>
+                                                    OTS {slot}{summary}
+                                                </option>
+                                            )
+                                        })}
+                                    </>
+                                )}
                             </select>
                         </div>
 
@@ -320,7 +338,7 @@ function SongArrangerConfigModal({
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => setVoices([...voices, { _key: `v-${nextVoiceRowKeyRef.current++}`, part: 'R1', voiceId: null, voiceName: '' }])}
+                                    onClick={() => setVoices([...voices, { _key: `v-${nextVoiceRowKeyRef.current++}`, part: defaultVoicePart, voiceId: null, voiceName: '' }])}
                                     className="text-xs text-amber-400 hover:text-amber-300"
                                 >
                                     + Add Custom Row
@@ -381,7 +399,7 @@ function SongArrangerConfigModal({
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                             className="input-field text-sm"
-                            placeholder="e.g. Intro 2 -> Main B, Main D on Chorus, Split at F#3"
+                            placeholder={notesPlaceholder}
                         />
                     </div>
 

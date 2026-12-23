@@ -361,4 +361,85 @@ class AiAdminApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.songIdsWithConfig[0]").value(validSong.getId()));
     }
+
+    @Test
+    void arrangerPromptAndApplyEnforceKeyboardHardwareCapabilities() throws Exception {
+        Keyboard kb = keyboardRepository.save(Keyboard.builder()
+                .manufacturer("Yamaha")
+                .model("PSR-E583-CapTest")
+                .series("PSR-E")
+                .styleSections(List.of("Main A", "Main B"))
+                .otsCount(1)
+                .voiceParts(List.of("R1", "R2", "Left"))
+                .build());
+        KeyboardStyle style = styleRepository.save(KeyboardStyle.builder()
+                .keyboardId(kb.getId())
+                .name("8Beat Test")
+                .bankCategory("Pop")
+                .genre("Pop")
+                .timeSig("4/4")
+                .build());
+        Song song = songRepository.save(Song.builder()
+                .userId("default-user")
+                .title("Capability Check Song")
+                .artist("Artist")
+                .key("C")
+                .timeSignature("4/4")
+                .created(new Date())
+                .modified(new Date())
+                .build());
+
+        String promptReq = """
+                {
+                  "mode": "ARRANGER_CONFIG",
+                  "keyboardId": %d,
+                  "songIds": [%d],
+                  "stylePool": "ALL",
+                  "voicePool": "OTS_ONLY"
+                }
+                """.formatted(kb.getId(), song.getId());
+
+        JsonNode promptRes = objectMapper.readTree(
+                mockMvc.perform(post("/api/admin/ai/prompt")
+                                .cookie(adminCookie)
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(promptReq))
+                        .andExpect(status().isOk())
+                        .andReturn().getResponse().getContentAsString());
+
+        String prompt = promptRes.get("prompt").asText();
+        assertThat(prompt)
+                .contains("Main A, Main B")
+                .contains("OTS Slots: 1")
+                .contains("R1, R2, Left")
+                .doesNotContain("switch to Main C");
+
+        String invalidOtsApply = """
+                {
+                  "keyboardId": %d,
+                  "skipExisting": true,
+                  "items": [
+                    {
+                      "songId": %d,
+                      "label": "Invalid OTS",
+                      "keyboardStyleId": %d,
+                      "styleName": "8Beat Test",
+                      "otsSlot": 2
+                    }
+                  ]
+                }
+                """.formatted(kb.getId(), song.getId(), style.getId());
+
+        JsonNode applyRes = objectMapper.readTree(
+                mockMvc.perform(post("/api/admin/ai/apply/arranger-configs")
+                                .cookie(adminCookie)
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(invalidOtsApply))
+                        .andExpect(status().isOk())
+                        .andReturn().getResponse().getContentAsString());
+
+        assertThat(applyRes.get("created").asInt()).isZero();
+        assertThat(applyRes.get("errors").size()).isEqualTo(1);
+        assertThat(applyRes.get("errors").get(0).asText()).contains("between 1 and 1");
+    }
 }

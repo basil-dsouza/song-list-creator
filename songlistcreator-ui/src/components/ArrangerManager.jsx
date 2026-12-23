@@ -16,7 +16,10 @@ const EMPTY_KEYBOARD = {
     model: '',
     series: '',
     referenceUrl: '',
-    notes: ''
+    notes: '',
+    styleSections: [],
+    otsCount: '',
+    voiceParts: []
 }
 
 const EMPTY_STYLE = {
@@ -185,7 +188,10 @@ function ArrangerManager() {
             model: selectedKeyboard.model || '',
             series: selectedKeyboard.series || '',
             referenceUrl: selectedKeyboard.referenceUrl || '',
-            notes: selectedKeyboard.notes || ''
+            notes: selectedKeyboard.notes || '',
+            styleSections: Array.isArray(selectedKeyboard.styleSections) ? [...selectedKeyboard.styleSections] : [],
+            otsCount: selectedKeyboard.otsCount == null ? '' : String(selectedKeyboard.otsCount),
+            voiceParts: Array.isArray(selectedKeyboard.voiceParts) ? [...selectedKeyboard.voiceParts] : []
         })
         setKeyboardFormError(null)
         setKeyboardModal({ mode: 'edit', id: selectedKeyboard.id })
@@ -199,7 +205,10 @@ function ArrangerManager() {
             model: keyboardForm.model.trim(),
             series: keyboardForm.series.trim() || null,
             referenceUrl: keyboardForm.referenceUrl.trim() || null,
-            notes: keyboardForm.notes.trim() || null
+            notes: keyboardForm.notes.trim() || null,
+            styleSections: keyboardForm.styleSections?.length ? keyboardForm.styleSections : null,
+            otsCount: keyboardForm.otsCount === '' ? null : Number(keyboardForm.otsCount),
+            voiceParts: keyboardForm.voiceParts?.length ? keyboardForm.voiceParts : null
         }
         if (payload.referenceUrl && !isSafeHttpUrl(payload.referenceUrl)) {
             setKeyboardFormError('Reference URL must start with http:// or https://.')

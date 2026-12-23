@@ -28,6 +28,9 @@ public class ArrangerCatalogExporter {
                     .series(kb.getSeries())
                     .referenceUrl(kb.getReferenceUrl())
                     .notes(kb.getNotes())
+                    .styleSections(kb.getStyleSections())
+                    .otsCount(kb.getOtsCount())
+                    .voiceParts(kb.getVoiceParts())
                     .build();
 
             List<Voice> cleanVoices = voiceRepository.findByKeyboardId(keyboardId).stream()

@@ -1,5 +1,7 @@
 package com.songlistcreator.core.application.song.arranger;
 
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
+import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import com.songlistcreator.core.domain.song.ConfigVoice;
 import com.songlistcreator.core.domain.song.SongArrangerConfig;
@@ -23,11 +25,12 @@ public class SongArrangerConfigCreator {
         if (songId == null || songRepository.findById(songId).isEmpty()) {
             throw new IllegalArgumentException("Song not found: " + songId);
         }
-        if (config == null || config.getKeyboardId() == null
-                || keyboardRepository.findById(config.getKeyboardId()).isEmpty()) {
+        if (config == null || config.getKeyboardId() == null) {
             throw new IllegalArgumentException("Keyboard not found: " + (config != null ? config.getKeyboardId() : null));
         }
-        validateOtsSlot(config.getOtsSlot());
+        Keyboard keyboard = keyboardRepository.findById(config.getKeyboardId())
+                .orElseThrow(() -> new IllegalArgumentException("Keyboard not found: " + config.getKeyboardId()));
+        validateOtsSlot(config.getOtsSlot(), keyboard);
 
         boolean shouldBeDefault = resolveDefaultAndUnsetSiblings(
                 configRepository, songId, config.getKeyboardId(), null, config.isDefault());
@@ -81,9 +84,17 @@ public class SongArrangerConfigCreator {
         return shouldBeDefault;
     }
 
-    static void validateOtsSlot(Integer otsSlot) {
-        if (otsSlot != null && (otsSlot < 1 || otsSlot > 4)) {
-            throw new IllegalArgumentException("otsSlot must be between 1 and 4.");
+    static void validateOtsSlot(Integer otsSlot, Keyboard keyboard) {
+        if (otsSlot == null) {
+            return;
+        }
+        int maxOts = KeyboardCapabilitiesValidator.effectiveOtsCount(keyboard);
+        if (maxOts == 0) {
+            throw new IllegalArgumentException("Keyboard '" + keyboard.getModel() + "' does not support OTS slots.");
+        }
+        if (otsSlot < 1 || otsSlot > maxOts) {
+            throw new IllegalArgumentException(
+                    "otsSlot must be between 1 and " + maxOts + " for " + keyboard.getModel() + ".");
         }
     }
 

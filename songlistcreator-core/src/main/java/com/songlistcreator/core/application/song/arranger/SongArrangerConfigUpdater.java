@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.song.arranger;
 
+import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
 import com.songlistcreator.core.domain.song.SongArrangerConfig;
 import com.songlistcreator.core.domain.song.SongArrangerConfigRepository;
@@ -16,11 +17,12 @@ public class SongArrangerConfigUpdater {
     private final SongArrangerConfigRepository configRepository;
 
     public Optional<SongArrangerConfig> updateConfig(Long songId, Long configId, SongArrangerConfig updated) {
-        if (updated == null || updated.getKeyboardId() == null
-                || keyboardRepository.findById(updated.getKeyboardId()).isEmpty()) {
+        if (updated == null || updated.getKeyboardId() == null) {
             throw new IllegalArgumentException("Keyboard not found: " + (updated != null ? updated.getKeyboardId() : null));
         }
-        SongArrangerConfigCreator.validateOtsSlot(updated.getOtsSlot());
+        Keyboard keyboard = keyboardRepository.findById(updated.getKeyboardId())
+                .orElseThrow(() -> new IllegalArgumentException("Keyboard not found: " + updated.getKeyboardId()));
+        SongArrangerConfigCreator.validateOtsSlot(updated.getOtsSlot(), keyboard);
 
         return configRepository.findById(configId)
                 .filter(existing -> songId != null && songId.equals(existing.getSongId()))

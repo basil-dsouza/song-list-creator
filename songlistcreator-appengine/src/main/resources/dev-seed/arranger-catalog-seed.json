@@ -5,7 +5,10 @@
       "model": "PSR-E583",
       "series": "PSR-E",
       "referenceUrl": null,
-      "notes": "Sample 61-key portable arranger seed data (edit locally to customize)"
+      "notes": "Sample 61-key portable arranger seed data (edit locally to customize)",
+      "styleSections": ["Main A", "Main B", "Intro", "Ending", "Auto Fill"],
+      "otsCount": 2,
+      "voiceParts": ["R1", "R2", "Left"]
     },
     "voices": [
       {
@@ -203,7 +206,10 @@
       "model": "CVP-305",
       "series": "CVP",
       "referenceUrl": null,
-      "notes": "Sample Clavinova CVP-305 (tab/page-based navigation without slot numbers)"
+      "notes": "Sample Clavinova CVP-305 (tab/page-based navigation without slot numbers)",
+      "styleSections": ["Main A", "Main B", "Main C", "Main D", "Intro 1", "Intro 2", "Intro 3", "Ending 1", "Ending 2", "Ending 3", "Break", "Auto Fill"],
+      "otsCount": 4,
+      "voiceParts": ["R1", "R2", "Left"]
     },
     "voices": [
       {

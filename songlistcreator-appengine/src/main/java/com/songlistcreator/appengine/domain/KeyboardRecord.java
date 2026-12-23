@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 
 import java.util.Date;
+import java.util.List;
 
 @Entity(name = "keyboards")
 @Data
@@ -38,6 +39,18 @@ public class KeyboardRecord {
     private String notes;
 
     @Unindexed
+    @Field(name = "style_sections")
+    private List<String> styleSections;
+
+    @Unindexed
+    @Field(name = "ots_count")
+    private Integer otsCount;
+
+    @Unindexed
+    @Field(name = "voice_parts")
+    private List<String> voiceParts;
+
+    @Unindexed
     private Date created;
 
     @Unindexed
@@ -51,6 +64,9 @@ public class KeyboardRecord {
                 .series(this.series)
                 .referenceUrl(this.referenceUrl)
                 .notes(this.notes)
+                .styleSections(this.styleSections)
+                .otsCount(this.otsCount)
+                .voiceParts(this.voiceParts)
                 .created(this.created)
                 .modified(this.modified)
                 .build();
@@ -64,6 +80,9 @@ public class KeyboardRecord {
                 .series(keyboard.getSeries())
                 .referenceUrl(keyboard.getReferenceUrl())
                 .notes(keyboard.getNotes())
+                .styleSections(keyboard.getStyleSections())
+                .otsCount(keyboard.getOtsCount())
+                .voiceParts(keyboard.getVoiceParts())
                 .created(keyboard.getCreated())
                 .modified(keyboard.getModified())
                 .build();

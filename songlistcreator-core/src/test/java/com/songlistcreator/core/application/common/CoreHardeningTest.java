@@ -1,5 +1,10 @@
 package com.songlistcreator.core.application.common;
 
+import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogExporter;
+import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogImporter;
+import com.songlistcreator.core.application.arranger.catalog.ArrangerCatalogPayload;
+import com.songlistcreator.core.application.arranger.catalog.ArrangerImportPreview;
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
 import com.songlistcreator.core.application.arranger.keyboard.delete.KeyboardDeleter;
 import com.songlistcreator.core.application.arranger.style.ArrangerStyleValidator;
 import com.songlistcreator.core.application.setlist.add_song.SetListSongAdder;
@@ -263,5 +268,64 @@ class CoreHardeningTest {
         assertThat(deleter.deleteTag("u1", "Christmas", "admin@test.com")).isEqualTo(2);
         assertThat(singleSaveCalls.get()).isZero();
         assertThat(batchSaveCalls.get()).isEqualTo(2);
+    }
+
+    @Test
+    void keyboardCapabilitiesValidationConfigEnforcementAndCatalogRoundTrip() {
+        assertThatCode(() -> KeyboardCapabilitiesValidator.validateOtsCount(null)).doesNotThrowAnyException();
+        assertThatCode(() -> KeyboardCapabilitiesValidator.validateOtsCount(0)).doesNotThrowAnyException();
+        assertThatCode(() -> KeyboardCapabilitiesValidator.validateOtsCount(4)).doesNotThrowAnyException();
+        assertThatThrownBy(() -> KeyboardCapabilitiesValidator.validateOtsCount(-1))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> KeyboardCapabilitiesValidator.validateOtsCount(5))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(KeyboardCapabilitiesValidator.cleanList(List.of(" Main A ", "main a", "", "Main B")))
+                .containsExactly("Main A", "Main B");
+
+        InMemorySongRepository songRepo = new InMemorySongRepository();
+        InMemoryKeyboardRepository kbRepo = new InMemoryKeyboardRepository();
+        InMemoryKeyboardStyleRepository styleRepo = new InMemoryKeyboardStyleRepository();
+        InMemoryVoiceRepository voiceRepo = new InMemoryVoiceRepository();
+        InMemorySongArrangerConfigRepository cfgRepo = new InMemorySongArrangerConfigRepository();
+
+        Song song = songRepo.save(Song.builder().userId("u1").title("Grace").build());
+        Keyboard noOtsKb = kbRepo.save(Keyboard.builder().model("NoOTS").otsCount(0).build());
+        Keyboard oneOtsKb = kbRepo.save(Keyboard.builder().model("PSR-E583").otsCount(1).build());
+
+        SongArrangerConfigCreator creator = new SongArrangerConfigCreator(songRepo, kbRepo, cfgRepo);
+        assertThatThrownBy(() -> creator.createConfig(song.getId(),
+                SongArrangerConfig.builder().keyboardId(noOtsKb.getId()).otsSlot(1).build()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("does not support OTS");
+        assertThatThrownBy(() -> creator.createConfig(song.getId(),
+                SongArrangerConfig.builder().keyboardId(oneOtsKb.getId()).otsSlot(2).build()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("between 1 and 1");
+        assertThatCode(() -> creator.createConfig(song.getId(),
+                SongArrangerConfig.builder().keyboardId(oneOtsKb.getId()).otsSlot(1).build()))
+                .doesNotThrowAnyException();
+
+        ArrangerCatalogImporter importer = new ArrangerCatalogImporter(kbRepo, styleRepo, voiceRepo);
+        ArrangerCatalogExporter exporter = new ArrangerCatalogExporter(kbRepo, styleRepo, voiceRepo);
+        ArrangerCatalogPayload badPayload = ArrangerCatalogPayload.builder()
+                .keyboard(Keyboard.builder().model("BadOts").otsCount(5).build())
+                .build();
+        assertThat(importer.preview(badPayload).isValid()).isFalse();
+
+        ArrangerCatalogPayload validPayload = ArrangerCatalogPayload.builder()
+                .keyboard(Keyboard.builder()
+                        .manufacturer("Yamaha")
+                        .model("CapTest")
+                        .styleSections(List.of("Main A", "main a", "Main B"))
+                        .otsCount(2)
+                        .voiceParts(List.of("R1", "R2", "Left"))
+                        .build())
+                .build();
+        ArrangerImportPreview committed = importer.commit(validPayload);
+        assertThat(committed.isValid()).isTrue();
+        ArrangerCatalogPayload exported = exporter.exportCatalog(committed.getKeyboardId()).orElseThrow();
+        assertThat(exported.getKeyboard().getStyleSections()).containsExactly("Main A", "Main B");
+        assertThat(exported.getKeyboard().getOtsCount()).isEqualTo(2);
+        assertThat(exported.getKeyboard().getVoiceParts()).containsExactly("R1", "R2", "Left");
     }
 }

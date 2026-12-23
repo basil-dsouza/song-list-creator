@@ -1,5 +1,6 @@
 package com.songlistcreator.core.application.arranger.keyboard.create;
 
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
 import com.songlistcreator.core.application.common.UrlValidator;
 import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.domain.arranger.KeyboardRepository;
@@ -24,11 +25,14 @@ public class KeyboardCreator {
         }
 
         String normalizedUrl = UrlValidator.validateAndNormalize(keyboard.getReferenceUrl());
+        KeyboardCapabilitiesValidator.validateOtsCount(keyboard.getOtsCount());
 
         Date now = new Date();
         keyboard.setId(null);
         keyboard.setModel(normalizedModel);
         keyboard.setReferenceUrl(normalizedUrl);
+        keyboard.setStyleSections(KeyboardCapabilitiesValidator.cleanList(keyboard.getStyleSections()));
+        keyboard.setVoiceParts(KeyboardCapabilitiesValidator.cleanList(keyboard.getVoiceParts()));
         keyboard.setCreated(now);
         keyboard.setModified(now);
 

@@ -62,6 +62,28 @@ function KeyboardBar({
                     </button>
                 </div>
             </div>
+
+            {selectedKeyboard && (selectedKeyboard.otsCount != null
+                || (selectedKeyboard.styleSections && selectedKeyboard.styleSections.length > 0)
+                || (selectedKeyboard.voiceParts && selectedKeyboard.voiceParts.length > 0)) && (
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-amber-900/20 text-[11px]">
+                    {selectedKeyboard.otsCount != null && (
+                        <span className="px-2 py-0.5 rounded bg-navy-950/70 border border-amber-900/30 text-amber-200 font-mono">
+                            OTS: {selectedKeyboard.otsCount === 0 ? 'None' : selectedKeyboard.otsCount}
+                        </span>
+                    )}
+                    {selectedKeyboard.styleSections && selectedKeyboard.styleSections.length > 0 && (
+                        <span className="px-2 py-0.5 rounded bg-white/5 border border-amber-900/25 text-gray-300">
+                            Sections: {selectedKeyboard.styleSections.join(', ')}
+                        </span>
+                    )}
+                    {selectedKeyboard.voiceParts && selectedKeyboard.voiceParts.length > 0 && (
+                        <span className="px-2 py-0.5 rounded bg-white/5 border border-amber-900/25 text-gray-300">
+                            Parts: {selectedKeyboard.voiceParts.join(', ')}
+                        </span>
+                    )}
+                </div>
+            )}
         </div>
     )
 }

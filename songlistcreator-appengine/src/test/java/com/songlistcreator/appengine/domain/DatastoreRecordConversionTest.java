@@ -242,10 +242,22 @@ class DatastoreRecordConversionTest {
                 .series("PSR")
                 .referenceUrl("https://example.com/sx900")
                 .notes("Primary arranger")
+                .styleSections(List.of("Main A", "Main B", "Main C", "Main D"))
+                .otsCount(4)
+                .voiceParts(List.of("R1", "R2", "R3", "Left"))
                 .created(now)
                 .modified(now)
                 .build();
-        assertThat(converter.read(KeyboardRecord.class, writeEntity("keyboards", keyboard.getId(), keyboard))).isEqualTo(keyboard);
+        Entity kbEntity = writeEntity("keyboards", keyboard.getId(), keyboard);
+        assertThat(kbEntity.getValue("ots_count").excludeFromIndexes()).isTrue();
+        for (String field : List.of("style_sections", "voice_parts")) {
+            Value<?> listVal = kbEntity.getValue(field);
+            assertThat(listVal).isInstanceOf(ListValue.class);
+            for (Value<?> item : ((ListValue) listVal).get()) {
+                assertThat(item.excludeFromIndexes()).as("field %s item", field).isTrue();
+            }
+        }
+        assertThat(converter.read(KeyboardRecord.class, kbEntity)).isEqualTo(keyboard);
 
         VoiceRecord voice = VoiceRecord.builder()
                 .id(3001L)

@@ -9,6 +9,9 @@ test.describe('Arranger Catalog and Admin Manage Flows', () => {
     await page.goto('/arrangers')
     await expect(page.getByRole('heading', { name: 'Arranger Catalog' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Yamaha PSR-SX700' })).toBeVisible()
+    await expect(page.getByText('OTS: 4')).toBeVisible()
+    await expect(page.getByText('Sections: Main A, Main B, Main C, Main D')).toBeVisible()
+    await expect(page.getByText('Parts: R1, R2, R3, Left')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'PianoBallad' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'AcousticPop' })).toBeVisible()
 
@@ -98,9 +101,23 @@ test.describe('Arranger Catalog and Admin Manage Flows', () => {
       requests.some(r => r.method === 'PUT' && r.pathname === '/api/admin/tags/rename')
     ).toBe(true)
 
-    // Arranger Catalog tab renders cleanly
+    // Arranger Catalog tab renders cleanly and edits keyboard capabilities
     await page.getByRole('button', { name: 'Arranger Catalog' }).click()
     await expect(page.getByText('PianoBallad').first()).toBeVisible()
+    await page.getByRole('button', { name: 'Edit Keyboard' }).click()
+    const kbDialog = page.getByRole('dialog')
+    await expect(kbDialog.getByRole('heading', { name: 'Edit Keyboard' })).toBeVisible()
+    await kbDialog.getByLabel('OTS Slots Count').selectOption('1')
+    await kbDialog.getByRole('button', { name: 'Main C', exact: true }).click()
+    await kbDialog.getByRole('button', { name: 'Main D', exact: true }).click()
+    const kbUpdatePromise = page.waitForResponse(
+      r => r.request().method() === 'PUT' && new URL(r.url()).pathname === '/api/admin/keyboards/100'
+    )
+    await kbDialog.getByRole('button', { name: 'Save', exact: true }).click()
+    const kbUpdateRes = await kbUpdatePromise
+    expect(kbUpdateRes.status()).toBe(200)
+    await expect(page.getByText('OTS: 1')).toBeVisible()
+    await expect(page.getByText('Sections: Main A, Main B')).toBeVisible()
 
     // AI Assistant tab renders cleanly
     await page.getByRole('button', { name: 'AI Assistant' }).click()

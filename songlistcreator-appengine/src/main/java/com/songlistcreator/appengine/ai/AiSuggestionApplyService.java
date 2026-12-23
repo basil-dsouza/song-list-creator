@@ -1,7 +1,9 @@
 package com.songlistcreator.appengine.ai;
 
 import com.songlistcreator.appengine.ai.AiSuggestionDtos.*;
+import com.songlistcreator.core.application.arranger.keyboard.KeyboardCapabilitiesValidator;
 import com.songlistcreator.core.application.arranger.keyboard.get.KeyboardProvider;
+import com.songlistcreator.core.domain.arranger.Keyboard;
 import com.songlistcreator.core.application.arranger.style.list.KeyboardStylesProvider;
 import com.songlistcreator.core.application.arranger.voice.list.VoicesProvider;
 import com.songlistcreator.core.application.song.arranger.SongArrangerConfigCreator;
@@ -241,9 +243,9 @@ public class AiSuggestionApplyService {
             throw new IllegalArgumentException("keyboardId is required.");
         }
         Long keyboardId = request.getKeyboardId();
-        if (keyboardProvider.getKeyboard(keyboardId).isEmpty()) {
-            throw new IllegalArgumentException("Keyboard not found: " + keyboardId);
-        }
+        Keyboard keyboard = keyboardProvider.getKeyboard(keyboardId)
+                .orElseThrow(() -> new IllegalArgumentException("Keyboard not found: " + keyboardId));
+        int maxOts = KeyboardCapabilitiesValidator.effectiveOtsCount(keyboard);
         if (request.getItems() == null || request.getItems().isEmpty()) {
             return result;
         }
@@ -295,9 +297,17 @@ public class AiSuggestionApplyService {
                 continue;
             }
 
-            if (item.getOtsSlot() != null && (item.getOtsSlot() < 1 || item.getOtsSlot() > 4)) {
-                result.getErrors().add("Song " + songId + ": otsSlot must be between 1 and 4.");
-                continue;
+            if (item.getOtsSlot() != null) {
+                if (maxOts == 0) {
+                    result.getErrors().add("Song " + songId + ": keyboard '" + keyboard.getModel()
+                            + "' does not support OTS slots.");
+                    continue;
+                }
+                if (item.getOtsSlot() < 1 || item.getOtsSlot() > maxOts) {
+                    result.getErrors().add("Song " + songId + ": otsSlot must be between 1 and "
+                            + maxOts + " for " + keyboard.getModel() + ".");
+                    continue;
+                }
             }
 
             List<ConfigVoice> resolvedVoices = new ArrayList<>();
